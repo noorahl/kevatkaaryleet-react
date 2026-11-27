@@ -5,26 +5,39 @@ const Header = () => {
 
   return (
     <>
-      <div className="header-left">
-        <select name="languages" id="languages" defaultValue="fi">
-          <option value="fi">fi</option>
-          <option value="eng">eng</option>
-        </select>
-      </div>
-      <div className="header-center">
-        <div className="center-top">
-          <h1>Kevätkääryleet</h1>
+      <header>
+        <div className="bg-[#f4901a] flex flex-row justify-between *:text-white font-bold">
+          <div className="header-left">
+            <select
+              name="languages"
+              id="languages"
+              defaultValue="fi"
+              className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer appearance-none"
+            >
+              <option value="fi">fi</option>
+              <option value="eng">eng</option>
+            </select>
+          </div>
+          <div className="header-center flex flex-col items-center">
+            <div className="center-top m-2.5 text-4xl">
+              <h1>Kevätkääryleet</h1>
+            </div>
+            <div className="center-bottom m-2.5 text-2xl flex justify-center gap-8">
+              <a href="#">Koti</a>
+              <a href="#">Menu</a>
+              <a href="#">Yhteystiedot</a>
+            </div>
+          </div>
+          <div className="header-right flex flex-col items-end justify-between">
+            <button className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer">
+              👤 {token ? 'Käyttäjänimi' : 'Kirjaudu'}
+            </button>
+            <button className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer">
+              🛒
+            </button>
+          </div>
         </div>
-        <div className="center-bottom">
-          <a href="#">Koti</a>
-          <a href="#">Menu</a>
-          <a href="#">Yhteystiedot</a>
-        </div>
-      </div>
-      <div className="header-right">
-        <button>👤 {token ? 'Käyttäjänimi' : 'Kirjaudu'}</button>
-        <button>🛒</button>
-      </div>
+      </header>
     </>
   );
 };
