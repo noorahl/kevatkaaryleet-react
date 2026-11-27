@@ -1,8 +1,12 @@
 import './App.css';
+import Footer from './components/Footer';
+import Header from './components/Header';
+
 const App = () => {
   return (
     <>
-      <h1>My App</h1>
+      <Header />
+      <Footer />
     </>
   );
 };
