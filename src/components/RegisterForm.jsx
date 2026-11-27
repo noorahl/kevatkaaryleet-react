@@ -1,7 +1,26 @@
 import React from 'react';
 
 const Register = () => {
-  return <div>Register</div>;
+  return (
+    <>
+      <form onSubmit={() => {}}>
+        <label htmlFor="registerUsername"></label>
+
+        <input type="text" name="registerUsername" onChange={() => {}} />
+
+        <label htmlFor="registerPassword"></label>
+
+        <input
+          type="password"
+          name="registerPassword"
+          id="registerPassword"
+          onChange={() => {}}
+        />
+
+        <button type="submit">Rekisteröidy</button>
+      </form>
+    </>
+  );
 };
 
 export default Register;
