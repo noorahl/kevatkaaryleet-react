@@ -1,6 +1,9 @@
 import React from 'react';
+import {useNavigate} from 'react-router';
 
 const Header = () => {
+  const navigation = useNavigate();
+
   const token = localStorage.getItem('token');
 
   return (
@@ -29,7 +32,12 @@ const Header = () => {
             </div>
           </div>
           <div className="header-right flex flex-col items-end justify-between">
-            <button className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer">
+            <button
+              className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer"
+              onClick={() => {
+                navigation('/login');
+              }}
+            >
               👤 {token ? 'Käyttäjänimi' : 'Kirjaudu'}
             </button>
             <button className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer">
