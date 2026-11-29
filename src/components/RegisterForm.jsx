@@ -8,6 +8,10 @@ const Register = () => {
 
         <input type="text" name="registerUsername" onChange={() => {}} />
 
+        <label htmlFor="registerEmail"></label>
+
+        <input type="email" name="registerEmail" onChange={() => {}} />
+
         <label htmlFor="registerPassword"></label>
 
         <input
