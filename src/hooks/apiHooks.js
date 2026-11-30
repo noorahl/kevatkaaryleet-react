@@ -1,4 +1,5 @@
 import {fetchData} from '../utils/fetchData.js';
+import {useNavigate} from 'react-router';
 
 const AUTH_API = import.meta.env.VITE_AUTH_API;
 
@@ -12,6 +13,8 @@ const AUTH_API = import.meta.env.VITE_AUTH_API;
  * }}
  */
 const useAuth = () => {
+  const navigation = useNavigate();
+
   const postUsernameCheck = async (username) => {
     const fetchOptions = {
       method: 'POST',
@@ -41,6 +44,8 @@ const useAuth = () => {
     const loginResult = await fetchData(AUTH_API + '/login', fetchOptions);
 
     localStorage.setItem('token', loginResult.token);
+
+    navigation('/');
 
     return loginResult;
   };
