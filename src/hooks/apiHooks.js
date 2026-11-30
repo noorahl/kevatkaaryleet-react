@@ -61,6 +61,8 @@ const useAuth = () => {
 
     localStorage.setItem('token', registerResults.token);
 
+    console.log('Saved token:', localStorage.getItem('token'));
+
     return registerResults;
   };
 
