@@ -1,7 +1,11 @@
+import {useState} from 'react';
 import {useForm} from '../hooks/formHooks.js';
 import {useUserContext} from '../hooks/contextHooks.js';
+import {useValidate} from '../hooks/validation.js';
 
 const Login = () => {
+  const [errors, setErrors] = useState();
+
   const initValues = {
     loginUsername: '',
     loginPassword: '',
@@ -9,7 +13,16 @@ const Login = () => {
 
   const {handleLogin} = useUserContext();
 
+  const {validateLogin} = useValidate();
+
   const doLogin = async (formData) => {
+    const errorResponse = validateLogin(formData);
+
+    if (Object.keys(errorResponse).length > 0) {
+      setErrors(errorResponse);
+      return;
+    }
+
     try {
       await handleLogin({
         username: formData.loginUsername,
@@ -38,6 +51,12 @@ const Login = () => {
           className="bg-[#9c9284] rounded-2xl p-1.5"
         />
 
+        {errors?.loginUsername && (
+          <>
+            <p className="text-red-600">{errors.loginUsername}</p>
+          </>
+        )}
+
         <label htmlFor="loginPassword" className="font-bold p-1.5">
           Salasana
         </label>
@@ -50,6 +69,12 @@ const Login = () => {
           required
           className="bg-[#9c9284] rounded-2xl p-1.5"
         />
+
+        {errors?.loginPassword && (
+          <>
+            <p className="text-red-600">{errors.loginPassword}</p>
+          </>
+        )}
 
         <a href="#" className="font-bold underline mb-5 mt-2.5">
           Unohditko salasanasi?
