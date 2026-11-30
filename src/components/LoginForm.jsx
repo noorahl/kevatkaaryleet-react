@@ -37,7 +37,7 @@ const Login = () => {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="flex flex-col">
+      <form onSubmit={handleSubmit} className="flex flex-col w-full">
         <label htmlFor="loginUsername" className="font-bold p-1.5">
           Käyttäjänimi
         </label>
