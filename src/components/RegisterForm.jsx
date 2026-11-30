@@ -1,7 +1,11 @@
+import {useState} from 'react';
 import {useAuth} from '../hooks/apiHooks.js';
 import {useForm} from '../hooks/formHooks.js';
+import {useValidate} from '../hooks/validation.js';
 
 const Register = () => {
+  const [errors, setErrors] = useState();
+
   const initValues = {
     registerUsername: '',
     registerEmail: '',
@@ -10,7 +14,16 @@ const Register = () => {
 
   const {postRegister, postUsernameCheck} = useAuth();
 
+  const {validateRegister} = useValidate();
+
   const doRegister = async (formData) => {
+    const errorResponse = validateRegister(formData);
+
+    if (Object.keys(errorResponse).length > 0) {
+      setErrors(errorResponse);
+      return;
+    }
+
     try {
       const username = formData.registerUsername;
 
@@ -51,6 +64,12 @@ const Register = () => {
           className="bg-[#9c9284] rounded-2xl p-1.5"
         />
 
+        {errors?.registerUsername && (
+          <>
+            <p className="text-red-600">{errors.registerUsername}</p>
+          </>
+        )}
+
         <label htmlFor="registerEmail" className="font-bold p-1.5">
           Sähköposti
         </label>
@@ -64,6 +83,12 @@ const Register = () => {
           className="bg-[#9c9284] rounded-2xl p-1.5"
         />
 
+        {errors?.registerEmails && (
+          <>
+            <p className="text-red-600">{errors.registerEmail}</p>
+          </>
+        )}
+
         <label htmlFor="registerPassword" className="font-bold p-1.5">
           Salasana
         </label>
@@ -76,6 +101,12 @@ const Register = () => {
           required
           className="bg-[#9c9284] rounded-2xl p-1.5"
         />
+
+        {errors?.registerPassword && (
+          <>
+            <p className="text-red-600">{errors.registerPassword}</p>
+          </>
+        )}
 
         <a href="#" className="font-bold underline mb-5 mt-2.5">
           Unohditko salasanasi?
