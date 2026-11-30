@@ -1,5 +1,5 @@
 import {useContext} from 'react';
-import {UserContext} from '../contexts/UserContext';
+import {UserContext} from '../contexts/userContexts.jsx';
 
 const useUserContext = () => {
   const context = useContext(UserContext);
