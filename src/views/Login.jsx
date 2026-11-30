@@ -12,7 +12,7 @@ function Login() {
   return (
     <>
       <div className="m-10 p-5 bg-[#e7e6de] rounded-2xl">
-        <h1 className="font-bold text-2xl text-center">
+        <h1 className="font-bold text-2xl text-center mb-5">
           {showForm === 'login' ? 'Kirjaudu sisään' : 'Rekisteröidy'}
         </h1>
         <div className="flex justify-around">
