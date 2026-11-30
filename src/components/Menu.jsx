@@ -1,8 +1,42 @@
 import {useEffect, useMemo, useState} from 'react';
 import './MenuView.css';
 
-const API_URL = 'http://127.0.0.1:3000/api/v1/menu';
+const API_BASE_URL = import.meta.env.VITE_API_URL;
+const API_URL = `${API_BASE_URL}/api/v1/menu/1`;
 
+/**
+ * A menu item returned by the menu API.
+ *
+ * @typedef {Object} MenuFood
+ * @property {number|string} [food_id] Unique identifier for the dish.
+ * @property {number|string} [category_id] Identifier used to group the dish.
+ * @property {string} [category_name_fi] Finnish category name.
+ * @property {string} [category_name_eng] English category name.
+ * @property {string} [name_fi] Finnish dish name.
+ * @property {string} [name_eng] English dish name.
+ * @property {string} [name] Fallback dish name.
+ * @property {string} [description_fi] Finnish dish description.
+ * @property {string} [description_eng] English dish description.
+ * @property {string} [description] Fallback dish description.
+ * @property {string} [image_url] Optional dish image URL.
+ * @property {Array<string>} [restrictions] Dietary restriction codes.
+ */
+
+/**
+ * A category containing dishes from the menu.
+ *
+ * @typedef {Object} MenuCategory
+ * @property {number|string} categoryId Identifier for the category.
+ * @property {string} name Category display name.
+ * @property {Array<MenuFood>} dishes Dishes belonging to the category.
+ */
+
+/**
+ * Groups menu items by category and supplies category display names.
+ *
+ * @param {Array<MenuFood>} foods Menu items to group.
+ * @returns {Array<MenuCategory>} Menu categories in API result order.
+ */
 function groupByCategory(foods) {
   const categories = new Map();
 
@@ -24,6 +58,15 @@ function groupByCategory(foods) {
   return Array.from(categories.values());
 }
 
+/**
+ * Displays the menu, supports dietary filtering, favorites, and basket quantities.
+ *
+ * The component loads menu data from {@link API_URL} whenever the selected
+ * dietary restriction changes.
+ *
+ * @component
+ * @returns {JSX.Element} Menu view with category navigation and dish cards.
+ */
 export default function MenuView() {
   const [restriction, setRestriction] = useState('');
   const [foods, setFoods] = useState([]);
@@ -78,6 +121,12 @@ export default function MenuView() {
 
   const categories = useMemo(() => groupByCategory(foods), [foods]);
 
+  /**
+   * Adds or removes a dish from the favorite set.
+   *
+   * @param {number|string} foodId Identifier of the dish.
+   * @returns {void}
+   */
   function toggleFavorite(foodId) {
     setFavorites((prev) => {
       const next = new Set(prev);
@@ -90,6 +139,13 @@ export default function MenuView() {
     });
   }
 
+  /**
+   * Updates the basket quantity for a dish.
+   *
+   * @param {number|string} foodId Identifier of the dish.
+   * @param {number} delta Positive or negative quantity change.
+   * @returns {void}
+   */
   function changeQuantity(foodId, delta) {
     setQuantities((prev) => {
       const next = new Map(prev);
@@ -105,6 +161,12 @@ export default function MenuView() {
     });
   }
 
+  /**
+   * Removes a dish completely from the basket quantities.
+   *
+   * @param {number|string} foodId Identifier of the dish.
+   * @returns {void}
+   */
   function removeQuantity(foodId) {
     setQuantities((prev) => {
       const next = new Map(prev);
