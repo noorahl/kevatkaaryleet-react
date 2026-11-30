@@ -38,7 +38,7 @@ const Register = () => {
   return (
     <>
       <form onSubmit={handleSubmit} className="flex flex-col">
-        <label htmlFor="registerUsername" className="font-bold">
+        <label htmlFor="registerUsername" className="font-bold p-1.5">
           Käyttäjänimi
         </label>
 
@@ -48,9 +48,10 @@ const Register = () => {
           id="registerUsername"
           onChange={handleInputChange}
           required
+          className="bg-[#9c9284] rounded-2xl p-1.5"
         />
 
-        <label htmlFor="registerEmail" className="font-bold">
+        <label htmlFor="registerEmail" className="font-bold p-1.5">
           Sähköposti
         </label>
 
@@ -60,9 +61,10 @@ const Register = () => {
           id="registerEmail"
           onChange={handleInputChange}
           required
+          className="bg-[#9c9284] rounded-2xl p-1.5"
         />
 
-        <label htmlFor="registerPassword" className="font-bold">
+        <label htmlFor="registerPassword" className="font-bold p-1.5">
           Salasana
         </label>
 
@@ -72,6 +74,7 @@ const Register = () => {
           id="registerPassword"
           onChange={handleInputChange}
           required
+          className="bg-[#9c9284] rounded-2xl p-1.5"
         />
 
         <button
