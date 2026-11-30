@@ -3,6 +3,7 @@ import {Route, BrowserRouter, Routes} from 'react-router';
 import Login from './views/login';
 import Layout from './components/Layout';
 import Home from './views/Home';
+import Logout from './views/Logout';
 
 const App = () => {
   return (
@@ -11,6 +12,7 @@ const App = () => {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />}></Route>
           <Route path="/login" element={<Login />} />
+          <Route path="/logout" element={<Logout />} />
         </Route>
       </Routes>
     </BrowserRouter>
