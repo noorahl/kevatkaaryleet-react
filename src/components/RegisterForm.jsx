@@ -77,6 +77,10 @@ const Register = () => {
           className="bg-[#9c9284] rounded-2xl p-1.5"
         />
 
+        <a href="#" className="font-bold underline mb-5 mt-2.5">
+          Unohditko salasanasi?
+        </a>
+
         <button
           type="submit"
           className="font-bold text-white bg-[#f4901a] rounded-4xl p-2.5 m-2.5"
