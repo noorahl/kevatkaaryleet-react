@@ -24,8 +24,10 @@ const Login = () => {
 
   return (
     <>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="loginUsername">Username</label>
+      <form onSubmit={handleSubmit} className="flex flex-col">
+        <label htmlFor="loginUsername" className="font-bold">
+          Käyttäjänimi
+        </label>
 
         <input
           type="text"
@@ -35,7 +37,9 @@ const Login = () => {
           required
         />
 
-        <label htmlFor="loginPassword">Password</label>
+        <label htmlFor="loginPassword" className="font-bold">
+          Salasana
+        </label>
 
         <input
           type="password"
@@ -45,7 +49,12 @@ const Login = () => {
           required
         />
 
-        <button type="submit">Kirjaudu</button>
+        <button
+          type="submit"
+          className="font-bold text-white bg-[#f4901a] rounded-4xl p-2.5 m-2.5"
+        >
+          Kirjaudu
+        </button>
       </form>
     </>
   );
