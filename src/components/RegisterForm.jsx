@@ -37,8 +37,10 @@ const Register = () => {
 
   return (
     <>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="registerUsername">Username</label>
+      <form onSubmit={handleSubmit} className="flex flex-col">
+        <label htmlFor="registerUsername" className="font-bold">
+          Käyttäjänimi
+        </label>
 
         <input
           type="text"
@@ -48,7 +50,9 @@ const Register = () => {
           required
         />
 
-        <label htmlFor="registerEmail">Email</label>
+        <label htmlFor="registerEmail" className="font-bold">
+          Sähköposti
+        </label>
 
         <input
           type="email"
@@ -58,7 +62,9 @@ const Register = () => {
           required
         />
 
-        <label htmlFor="registerPassword">Password</label>
+        <label htmlFor="registerPassword" className="font-bold">
+          Salasana
+        </label>
 
         <input
           type="password"
@@ -68,7 +74,12 @@ const Register = () => {
           required
         />
 
-        <button type="submit">Rekisteröidy</button>
+        <button
+          type="submit"
+          className="font-bold text-white bg-[#f4901a] rounded-4xl p-2.5 m-2.5"
+        >
+          Rekisteröidy
+        </button>
       </form>
     </>
   );
