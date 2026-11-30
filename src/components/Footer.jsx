@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <>
       <footer>
-        <div className="footerContainer bg-[#f4901a] *:text-white">
+        <div className="footerContainer bg-[#f4901a] *:text-white pt-5">
           <div className="footer">
             <div className="flex justify-around">
               <div className="footer-heading footer-1 flex flex-col">
