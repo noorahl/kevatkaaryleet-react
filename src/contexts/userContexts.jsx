@@ -15,6 +15,7 @@ const UserProvider = ({children}) => {
     try {
       const userData = await postLogin(credentials);
       setUser(userData.user);
+      navigate('/');
     } catch (e) {
       console.log(e.message);
     }
