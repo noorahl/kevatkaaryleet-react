@@ -40,6 +40,11 @@ const Header = () => {
             >
               👤 {token ? 'Käyttäjänimi' : 'Kirjaudu'}
             </button>
+            {token && (
+              <>
+                <button>Kirjaudu ulos</button>
+              </>
+            )}
             <button className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer">
               🛒
             </button>
