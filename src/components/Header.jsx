@@ -1,8 +1,9 @@
-import React from 'react';
 import {useNavigate} from 'react-router';
+import {useUserContext} from '../hooks/contextHooks.js';
 
 const Header = () => {
   const navigation = useNavigate();
+  const {handleLogout, user} = useUserContext();
 
   const token = localStorage.getItem('token');
 
@@ -42,7 +43,12 @@ const Header = () => {
             </button>
             {token && (
               <>
-                <button>Kirjaudu ulos</button>
+                <button
+                  onClick={handleLogout}
+                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer"
+                >
+                  Kirjaudu ulos
+                </button>
               </>
             )}
             <button className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer">
