@@ -25,7 +25,7 @@ const Login = () => {
   return (
     <>
       <form onSubmit={handleSubmit} className="flex flex-col">
-        <label htmlFor="loginUsername" className="font-bold">
+        <label htmlFor="loginUsername" className="font-bold p-1.5">
           Käyttäjänimi
         </label>
 
@@ -35,9 +35,10 @@ const Login = () => {
           id="loginUsername"
           onChange={handleInputChange}
           required
+          className="bg-[#9c9284] rounded-2xl p-1.5"
         />
 
-        <label htmlFor="loginPassword" className="font-bold">
+        <label htmlFor="loginPassword" className="font-bold p-1.5">
           Salasana
         </label>
 
@@ -47,6 +48,7 @@ const Login = () => {
           id="loginPassword"
           onChange={handleInputChange}
           required
+          className="bg-[#9c9284] rounded-2xl p-1.5"
         />
 
         <button
