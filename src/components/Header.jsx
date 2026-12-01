@@ -62,7 +62,13 @@ const Header = () => {
                       {token ? 'Käyttäjänimi' : 'Kirjaudu'}
                     </Link>
 
-                    <Link to="/logout" onClick={() => setIsOpen(false)}>
+                    <Link
+                      to="/"
+                      onClick={() => {
+                        setIsOpen(false);
+                        handleLogout;
+                      }}
+                    >
                       Kirjaudu ulos
                     </Link>
 
