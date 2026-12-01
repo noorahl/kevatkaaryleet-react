@@ -1,5 +1,4 @@
 import {useEffect, useMemo, useState} from 'react';
-import './MenuView.css';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL;
 const API_URL = `${API_BASE_URL}/api/v1/menu/1`;
