@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from 'react';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL;
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:3000';
 const API_URL = `${API_BASE_URL}/api/v1/menu/1`;
 
 /**
@@ -224,7 +224,13 @@ export default function MenuView() {
               return (
                 <article key={id ?? title} className="dish-card">
                   <div className="dish-media">
-                    {dish.image_url && <img src={dish.image_url} alt={title} />}
+                    {dish.image_url && (
+                      <img
+                        src={`${API_BASE_URL}${dish.image_url}`}
+                        alt={title}
+                        className="menu-card-image"
+                      />
+                    )}
 
                     <button
                       type="button"
