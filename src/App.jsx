@@ -1,14 +1,14 @@
 import './App.css';
 import Footer from './components/Footer';
 import Header from './components/Header';
-import MenuView from './components/Menu';
+import ContactInformation from './views/ContactInformation';
 
 const App = () => {
   return (
     <>
       <Header />
       <main>
-        <MenuView />
+        <ContactInformation />
       </main>
       <Footer />
     </>
