@@ -62,15 +62,19 @@ const Header = () => {
                       {token ? 'Käyttäjänimi' : 'Kirjaudu'}
                     </Link>
 
-                    <Link
-                      to="/"
-                      onClick={() => {
-                        setIsOpen(false);
-                        handleLogout;
-                      }}
-                    >
-                      Kirjaudu ulos
-                    </Link>
+                    {token && (
+                      <>
+                        <Link
+                          to="/"
+                          onClick={() => {
+                            setIsOpen(false);
+                            handleLogout;
+                          }}
+                        >
+                          Kirjaudu ulos
+                        </Link>
+                      </>
+                    )}
 
                     <Link
                       to="/cart"
@@ -97,12 +101,13 @@ const Header = () => {
 
             {token && (
               <>
-                <button
+                <Link
+                  to="/"
                   onClick={handleLogout}
                   className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
                 >
                   Kirjaudu ulos
-                </button>
+                </Link>
               </>
             )}
 
