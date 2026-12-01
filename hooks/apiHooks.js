@@ -3,7 +3,7 @@ import {fetchData} from '../utils/fetchData';
 
 const RESTAURANT_API = import.meta.env.VITE_RESTAURANT_API;
 
-const useContactInfo = () => {
+const useRestaurant = () => {
   const [restaurantArray, setRestaurantArray] = useState([]);
 
   useEffect(() => {
@@ -23,4 +23,4 @@ const useContactInfo = () => {
   return {restaurantArray};
 };
 
-export {useContactInfo};
+export {useRestaurant};
