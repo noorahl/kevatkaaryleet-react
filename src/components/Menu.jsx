@@ -1,7 +1,18 @@
 import {useEffect, useMemo, useState} from 'react';
+import './MenuView.css';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:3000';
-const API_URL = `${API_BASE_URL}/api/v1/menu/1`;
+const DEFAULT_MENU_API_URL = 'http://127.0.0.1:3000/api/v1/menu/1';
+const MENU_API_URL = import.meta.env.VITE_MENU_API || DEFAULT_MENU_API_URL;
+
+function getImageBaseUrl(menuApiUrl) {
+  try {
+    return new URL(menuApiUrl).origin;
+  } catch {
+    return new URL(DEFAULT_MENU_API_URL).origin;
+  }
+}
+
+const IMAGE_BASE_URL = getImageBaseUrl(MENU_API_URL);
 
 /**
  * A menu item returned by the menu API.
@@ -80,7 +91,7 @@ export default function MenuView() {
       setStatus('Ladataan ruokalistaa...');
       setFoods([]);
 
-      const url = new URL(API_URL);
+      const url = new URL(MENU_API_URL);
       if (restriction) {
         url.searchParams.set('restriction', restriction);
       }
@@ -226,7 +237,11 @@ export default function MenuView() {
                   <div className="dish-media">
                     {dish.image_url && (
                       <img
-                        src={`${API_BASE_URL}${dish.image_url}`}
+                        src={
+                          dish.image_url.startsWith('http')
+                            ? dish.image_url
+                            : `${IMAGE_BASE_URL}${dish.image_url}`
+                        }
                         alt={title}
                         className="menu-card-image"
                       />
