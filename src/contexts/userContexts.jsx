@@ -1,13 +1,9 @@
 import {createContext, useState, useEffect} from 'react';
 import {useAuth, useUser} from '../hooks/apiHooks';
 import {useLocation, useNavigate} from 'react-router';
-import {useUserRoleContext} from '../hooks/contextHooks.js';
-
 const UserContext = createContext(null);
 
 const UserProvider = ({children}) => {
-  const {userRole} = useUserRoleContext();
-
   const [user, setUser] = useState(null);
   const {postLogin, postAdminLogin} = useAuth();
   const {getUserByToken} = useUser();
@@ -17,7 +13,7 @@ const UserProvider = ({children}) => {
   const handleLogin = async (credentials) => {
     try {
       let userData;
-      if (userRole === 'admin') {
+      if (location.pathname.includes('/admin')) {
         userData = await postAdminLogin(credentials);
       } else {
         userData = await postLogin(credentials);
