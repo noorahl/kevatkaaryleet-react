@@ -5,18 +5,21 @@ import Login from './views/login';
 import Layout from './components/Layout';
 import Home from './views/Home';
 import Menu from './views/Menu';
+import { RestaurantProvider } from './contexts/restaurantContext';
 
 const App = () => {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <UserProvider>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Home />}></Route>
-            <Route path="/login" element={<Login />} />
-            <Route path="/menu" element={<Menu />} />
-          </Route>
-        </Routes>
+        <RestaurantProvider>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<Home />}></Route>
+              <Route path="/login" element={<Login />} />
+              <Route path="/menu" element={<Menu />} />
+            </Route>
+          </Routes>
+        </RestaurantProvider>
       </UserProvider>
     </BrowserRouter>
   );
