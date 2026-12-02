@@ -1,8 +1,17 @@
 import {useEffect, useMemo, useState} from 'react';
-import './MenuView.css';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:3000';
-const API_URL = `${API_BASE_URL}/api/v1/menu/1`;
+const DEFAULT_MENU_API_URL = 'http://127.0.0.1:3000/api/v1/menu/1';
+const MENU_API_URL = import.meta.env.VITE_MENU_API || DEFAULT_MENU_API_URL;
+
+function getImageBaseUrl(menuApiUrl) {
+  try {
+    return new URL(menuApiUrl).origin;
+  } catch {
+    return new URL(DEFAULT_MENU_API_URL).origin;
+  }
+}
+
+const IMAGE_BASE_URL = getImageBaseUrl(MENU_API_URL);
 
 /**
  * A menu item returned by the menu API.
@@ -81,7 +90,7 @@ export default function MenuView() {
       setStatus('Ladataan ruokalistaa...');
       setFoods([]);
 
-      const url = new URL(API_URL);
+      const url = new URL(MENU_API_URL);
       if (restriction) {
         url.searchParams.set('restriction', restriction);
       }
@@ -176,21 +185,32 @@ export default function MenuView() {
   }
 
   return (
-    <section className="menu-shell" aria-label="Ruokalista">
-      <nav className="menu-tabs" aria-label="Ruokakategoriat">
+    <section
+      className="mx-auto my-6 box-content max-w-[1120px] rounded-[18px] bg-[#ece8e1] px-8 pt-6 pb-10 font-sans text-[#1d1b18]"
+      aria-label="Ruokalista"
+    >
+      <nav
+        className="mb-5 flex flex-wrap justify-center gap-10"
+        aria-label="Ruokakategoriat"
+      >
         {categories.map((cat) => (
-          <a key={cat.categoryId} href={`#category-${cat.categoryId}`}>
+          <a
+            key={cat.categoryId}
+            href={`#category-${cat.categoryId}`}
+            className="text-[1.15rem] font-bold text-[#1d1b18] underline underline-offset-[5px]"
+          >
             {cat.name}
           </a>
         ))}
       </nav>
 
-      <div className="menu-filters">
+      <div className="mb-5 flex items-center justify-end gap-2 text-[0.9rem]">
         <label htmlFor="restriction-select">Ruokavalio:</label>
         <select
           id="restriction-select"
           value={restriction}
           onChange={(e) => setRestriction(e.target.value)}
+          className="rounded-md border border-[#c5beb4] bg-white px-[0.6rem] py-[0.35rem]"
         >
           <option value="">Kaikki</option>
           <option value="L">Laktoositon (L)</option>
@@ -205,11 +225,11 @@ export default function MenuView() {
         <div
           key={cat.categoryId}
           id={`category-${cat.categoryId}`}
-          className="menu-category"
+          className="mt-8"
         >
-          <h2 className="menu-category-title">{cat.name}</h2>
+          <h2 className="mb-4 text-xl font-bold">{cat.name}</h2>
 
-          <div className="dish-grid">
+          <div className="grid grid-cols-1 gap-6 min-[601px]:grid-cols-2 min-[901px]:grid-cols-3">
             {cat.dishes.map((dish) => {
               const id = dish.food_id;
               const qty = quantities.get(id) || 0;
@@ -223,30 +243,36 @@ export default function MenuView() {
                 : [];
 
               return (
-                <article key={id ?? title} className="dish-card">
-                  <div className="dish-media">
+                <article key={id ?? title}>
+                  <div className="relative h-[180px] w-full overflow-hidden rounded-lg bg-[#9e9384]">
                     {dish.image_url && (
                       <img
-                        src={`${API_BASE_URL}${dish.image_url}`}
+                        src={
+                          dish.image_url.startsWith('http')
+                            ? dish.image_url
+                            : `${IMAGE_BASE_URL}${dish.image_url}`
+                        }
                         alt={title}
-                        className="menu-card-image"
+                        className="block h-full w-full object-cover"
                       />
                     )}
 
                     <button
                       type="button"
-                      className={`star-btn${isFav ? ' is-favorite' : ''}`}
+                      className={`absolute top-[0.7rem] left-3 cursor-pointer border-0 bg-transparent p-0 text-[1.35rem] leading-none text-white ${
+                        isFav ? 'text-[#f39c12]' : ''
+                      }`}
                       onClick={() => toggleFavorite(id)}
                       aria-label="Suosikki"
                     >
                       ★
                     </button>
 
-                    <div className="qty-bar">
+                    <div className="absolute bottom-[0.7rem] left-3 inline-flex items-center gap-[0.45rem]">
                       {qty === 0 ? (
                         <button
                           type="button"
-                          className="add-btn"
+                          className="h-8 w-8 cursor-pointer rounded-full border-0 bg-white text-[1.15rem] leading-none font-bold text-[#1d1b18]"
                           onClick={() => changeQuantity(id, 1)}
                           aria-label="Lisää ostoskoriin"
                         >
@@ -254,9 +280,10 @@ export default function MenuView() {
                         </button>
                       ) : (
                         <>
-                          <div className="stepper">
+                          <div className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-[0.7rem] text-[0.9rem] font-bold text-[#1d1b18]">
                             <button
                               type="button"
+                              className="cursor-pointer border-0 bg-transparent px-[0.15rem] text-base font-bold"
                               onClick={() => changeQuantity(id, 1)}
                               aria-label="Lisää määrä"
                             >
@@ -264,6 +291,7 @@ export default function MenuView() {
                             </button>
                             <button
                               type="button"
+                              className="cursor-pointer border-0 bg-transparent px-[0.15rem] text-base font-bold"
                               onClick={() => changeQuantity(id, -1)}
                               aria-label="Vähennä määrä"
                             >
@@ -274,7 +302,7 @@ export default function MenuView() {
 
                           <button
                             type="button"
-                            className="delete-btn"
+                            className="h-8 cursor-pointer rounded-lg border-0 bg-white px-[0.55rem] text-[#1d1b18]"
                             onClick={() => removeQuantity(id)}
                             aria-label="Poista"
                           >
@@ -285,7 +313,7 @@ export default function MenuView() {
                     </div>
 
                     {codes.length > 0 && (
-                      <div className="diet-badges">
+                      <div className="absolute right-3 bottom-[0.7rem] flex gap-[0.35rem]">
                         {codes.map((rawCode) => {
                           const code = String(rawCode).toLowerCase();
                           if (!['l', 'g', 'v'].includes(code)) return null;
@@ -293,7 +321,13 @@ export default function MenuView() {
                           return (
                             <span
                               key={code}
-                              className={`diet-badge diet-badge--${code}`}
+                              className={`inline-flex h-[1.55rem] w-[1.55rem] items-center justify-center rounded-full text-[0.75rem] font-bold text-white uppercase ${
+                                code === 'l'
+                                  ? 'bg-[#2e86de]'
+                                  : code === 'g'
+                                    ? 'bg-[#e67e22]'
+                                    : 'bg-[#58b368]'
+                              }`}
                             >
                               {code.toUpperCase()}
                             </span>
@@ -303,8 +337,14 @@ export default function MenuView() {
                     )}
                   </div>
 
-                  <h3 className="dish-title">{title}</h3>
-                  {desc && <p className="dish-desc">{desc}</p>}
+                  <h3 className="mt-[0.65rem] mb-1 text-base font-bold">
+                    {title}
+                  </h3>
+                  {desc && (
+                    <p className="m-0 text-[0.85rem] leading-[1.4] text-[#5c564e]">
+                      {desc}
+                    </p>
+                  )}
                 </article>
               );
             })}

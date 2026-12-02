@@ -1,0 +1,64 @@
+import {createContext, useState, useEffect} from 'react';
+import {useAuth, useUser} from '../hooks/apiHooks';
+import {useLocation, useNavigate} from 'react-router';
+
+const UserContext = createContext(null);
+
+const UserProvider = ({children}) => {
+  const [user, setUser] = useState(null);
+  const {postLogin} = useAuth();
+  const {getUserByToken} = useUser();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleLogin = async (credentials) => {
+    try {
+      const userData = await postLogin(credentials);
+      setUser(userData.user);
+      navigate('/');
+    } catch (e) {
+      console.log(e.message);
+    }
+  };
+
+  const handleLogout = () => {
+    try {
+      localStorage.clear();
+      setUser(null);
+      navigate('/');
+    } catch (e) {
+      console.log(e.message);
+    }
+  };
+
+  const handleAutoLogin = async () => {
+    try {
+      const token = localStorage.getItem('token');
+      if (token) {
+        const user = await getUserByToken(token);
+        setUser(user);
+
+        navigate(location.pathname);
+      }
+    } catch (e) {
+      console.log(e.message);
+    }
+  };
+
+  useEffect(() => {
+    const autoLogin = async () => {
+      handleAutoLogin();
+    };
+
+    autoLogin();
+  }, []);
+
+  return (
+    <UserContext.Provider
+      value={{user, setUser, handleLogin, handleLogout, handleAutoLogin}}
+    >
+      {children}
+    </UserContext.Provider>
+  );
+};
+export {UserProvider, UserContext};

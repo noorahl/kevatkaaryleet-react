@@ -1,13 +1,19 @@
-import React from 'react';
+import {useNavigate, Link} from 'react-router';
+import {useState} from 'react';
+import {useUserContext} from '../hooks/contextHooks.js';
 
 const Header = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const navigation = useNavigate();
+  const {handleLogout, user} = useUserContext();
+
   const token = localStorage.getItem('token');
 
   return (
     <>
       <header>
-        <div className="bg-[#f4901a] flex flex-row justify-between *:text-white font-bold">
-          <div className="header-left">
+        <div className="bg-[#f4901a] flex flex-row justify-between max-[600px]:flex-col *:text-white font-bold">
+          <div className="header-left max-[600px]:self-center">
             <select
               name="languages"
               id="languages"
@@ -18,21 +24,94 @@ const Header = () => {
               <option value="eng">eng</option>
             </select>
           </div>
+
           <div className="header-center flex flex-col items-center">
-            <div className="center-top m-2.5 text-4xl">
-              <h1>Kevätkääryleet</h1>
+            <div className="center-top m-2.5 text-4xl max-[600px]:text-3xl">
+              <h1>Kevätkääryle</h1>
             </div>
-            <div className="center-bottom m-2.5 text-2xl flex justify-center gap-8">
-              <a href="#">Koti</a>
-              <a href="#">Menu</a>
-              <a href="#">Yhteystiedot</a>
-            </div>
+            <nav>
+              <div className="hidden center-bottom m-2.5 text-2xl min-[601px]:flex justify-center gap-8">
+                <Link to="/">Koti</Link>
+                <Link to="/menu">Menu</Link>
+                <Link to="/contact">Yhteystiedot</Link>
+              </div>
+
+              <div className="min-[601px]:hidden flex flex-col items-center">
+                <button
+                  onClick={() => setIsOpen(!isOpen)}
+                  className="bg-[#b86d14] rounded-xl mb-2.5 px-4 py-1 cursor-pointer"
+                >
+                  {isOpen ? '✕' : '☰'}
+                </button>
+
+                {isOpen && (
+                  <div className="flex flex-col items-center gap-4 mt-4 *: font-bold text-2xl">
+                    <Link to="/" onClick={() => setIsOpen(false)}>
+                      Koti
+                    </Link>
+
+                    <Link to="/menu" onClick={() => setIsOpen(false)}>
+                      Menu
+                    </Link>
+
+                    <Link to="/contact" onClick={() => setIsOpen(false)}>
+                      Yhteystiedot
+                    </Link>
+
+                    <Link to="/login" onClick={() => setIsOpen(false)}>
+                      {token ? 'Käyttäjänimi' : 'Kirjaudu'}
+                    </Link>
+
+                    {token && (
+                      <>
+                        <Link
+                          to="/"
+                          onClick={() => {
+                            setIsOpen(false);
+                            handleLogout;
+                          }}
+                        >
+                          Kirjaudu ulos
+                        </Link>
+                      </>
+                    )}
+
+                    <Link
+                      to="/cart"
+                      onClick={() => setIsOpen(false)}
+                      className="mb-2.5"
+                    >
+                      Ostoskori
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </nav>
           </div>
+
           <div className="header-right flex flex-col items-end justify-between">
-            <button className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer">
+            <button
+              className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
+              onClick={() => {
+                navigation('/login');
+              }}
+            >
               👤 {token ? 'Käyttäjänimi' : 'Kirjaudu'}
             </button>
-            <button className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer">
+
+            {token && (
+              <>
+                <Link
+                  to="/"
+                  onClick={handleLogout}
+                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
+                >
+                  Kirjaudu ulos
+                </Link>
+              </>
+            )}
+
+            <button className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden">
               🛒
             </button>
           </div>

@@ -1,33 +1,101 @@
-import {useState, useEffect} from 'react';
-import {fetchData} from '../utils/fetchData';
 
-const RESTAURANT_API = import.meta.env.VITE_RESTAURANT_API;
+import {fetchData} from '../utils/fetchData.js';
+import {useNavigate} from 'react-router';
+
+const AUTH_API = import.meta.env.VITE_AUTH_API;
 
 /**
- * Custom hook for fetching restaurant data from the API.
+ * Custom hook containing authentication-related API operations.
  *
- * @returns {{restaurantArray: Array<Object>}} Object containing
- * an array of restaurant data.
+ * @returns {{
+ * postUsernameCheck: (username: String) => Promise<Boolean>,
+ * postLogin: (inputs: object) => Promise<Object>,
+ * postRegister: (inputs: object) => Promise<object>,
+ * }}
  */
+const useAuth = () => {
+  const navigation = useNavigate();
 
-const useRestaurant = () => {
-  const [restaurantArray, setRestaurantArray] = useState([]);
-
-  useEffect(() => {
-    const getRestaurant = async () => {
-      try {
-        const restaurantData = await fetchData(RESTAURANT_API);
-
-        setRestaurantArray(restaurantData.data);
-      } catch (error) {
-        console.error('Ravintola datan haku epäonnistui');
-      }
+  const postUsernameCheck = async (username) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({username}),
     };
 
-    getRestaurant();
-  }, []);
+    const usernameAvailable = await fetchData(
+      AUTH_API + '/usernameExists',
+      fetchOptions,
+    );
 
-  return {restaurantArray};
+    return usernameAvailable.available;
+  };
+
+  const postLogin = async (inputs) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    const loginResult = await fetchData(AUTH_API + '/login', fetchOptions);
+
+    localStorage.setItem('token', loginResult.token);
+
+    navigation('/');
+
+    return loginResult;
+  };
+
+  const postRegister = async (inputs) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    const registerResults = await fetchData(
+      AUTH_API + '/register',
+      fetchOptions,
+    );
+
+    localStorage.setItem('token', registerResults.token);
+
+    console.log('Saved token:', localStorage.getItem('token'));
+
+    return registerResults;
+  };
+
+  return {postUsernameCheck, postLogin, postRegister};
 };
 
-export {useRestaurant};
+/**
+ * Custom hook containing user-related API operations.
+ *
+ * @returns {{
+ * getUserByToken: (token: String) => promise<Object>
+ * }}
+ */
+const useUser = () => {
+  const getUserByToken = async (token) => {
+    const data = {
+      method: 'GET',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+
+    return await fetchData(AUTH_API + '/me', data);
+  };
+
+  return {getUserByToken};
+};
+
+export {useAuth, useUser};
+
