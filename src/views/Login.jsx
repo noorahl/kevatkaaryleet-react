@@ -1,8 +1,13 @@
 import {useState} from 'react';
 import LoginForm from '../components/LoginForm.jsx';
 import RegisterForm from '../components/RegisterForm.jsx';
+import {useUserRoleContext} from '../hooks/contextHooks.js';
+
+// TÄNNE JOS KÄYTTÄJÄ ON ADMIN NIIN POISTA REGISTER FORM JA VAIHDA LOGIN LOGIIKKAAN
 
 function Login() {
+  const {userRole} = useUserRoleContext();
+
   const [showForm, changeShowForm] = useState('login');
 
   const changeForm = () => {
