@@ -27,7 +27,7 @@ const Header = () => {
 
           <div className="header-center flex flex-col items-center">
             <div className="center-top m-2.5 text-4xl max-[600px]:text-3xl">
-              <h1>Kevätkääryleet</h1>
+              <h1>Kevätkääryle</h1>
             </div>
             <nav>
               <div className="hidden center-bottom m-2.5 text-2xl min-[601px]:flex justify-center gap-8">
