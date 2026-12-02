@@ -4,9 +4,10 @@ import {fetchData} from '../utils/fetchData';
 const RESTAURANT_API = import.meta.env.VITE_RESTAURANT_API;
 
 /**
- * Custom hook to fetch restaurant data from the API.
+ * Custom hook for fetching restaurant data from the API.
  *
- * @returns
+ * @returns {{restaurantArray: Array<Object>}} Object containing
+ * an array of restaurant data.
  */
 
 const useRestaurant = () => {

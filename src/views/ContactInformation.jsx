@@ -1,6 +1,12 @@
 import {useRestaurant} from '../hooks/apiHooks';
 import ContactInfoCard from '../components/ContactInfoCard';
 
+/**
+ * Displays contact information for all restaurants.
+ *
+ * @returns Contact information page.
+ */
+
 const ContactInformation = () => {
   const {restaurantArray} = useRestaurant();
 
