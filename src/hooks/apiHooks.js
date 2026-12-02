@@ -2,6 +2,7 @@ import {fetchData} from '../utils/fetchData.js';
 import {useNavigate} from 'react-router';
 
 const AUTH_API = import.meta.env.VITE_AUTH_API;
+const ADMIN_AUTH_API = import.meta.env.VITE_ADMIN_AUTH_API;
 
 /**
  * Custom hook containing authentication-related API operations.
@@ -71,7 +72,26 @@ const useAuth = () => {
     return registerResults;
   };
 
-  return {postUsernameCheck, postLogin, postRegister};
+  const postAdminLogin = async (inputs) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    const loginResult = await fetchData(
+      ADMIN_AUTH_API + '/login',
+      fetchOptions,
+    );
+
+    localStorage.setItem('token', loginResult.token);
+
+    return loginResult;
+  };
+
+  return {postUsernameCheck, postLogin, postRegister, postAdminLogin};
 };
 
 /**
