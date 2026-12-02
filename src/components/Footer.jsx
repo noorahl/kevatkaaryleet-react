@@ -100,7 +100,7 @@ const Footer = () => {
 
             <div>
               <p className="p-2.5 text-center">
-                © 2026 Ravintola Kevätkääryleet. Kaikki oikeudet pidätetään.
+                © 2026 Ravintola Kevätkääryle. Kaikki oikeudet pidätetään.
               </p>
             </div>
           </div>
