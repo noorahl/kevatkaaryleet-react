@@ -1,3 +1,4 @@
+
 import {fetchData} from '../utils/fetchData.js';
 import {useNavigate} from 'react-router';
 
@@ -97,3 +98,4 @@ const useUser = () => {
 };
 
 export {useAuth, useUser};
+
