@@ -3,6 +3,12 @@ import {fetchData} from '../utils/fetchData';
 
 const RESTAURANT_API = import.meta.env.VITE_RESTAURANT_API;
 
+/**
+ * Custom hook to fetch restaurant data from the API.
+ *
+ * @returns
+ */
+
 const useRestaurant = () => {
   const [restaurantArray, setRestaurantArray] = useState([]);
 
@@ -11,7 +17,7 @@ const useRestaurant = () => {
       try {
         const restaurantData = await fetchData(RESTAURANT_API);
 
-        setRestaurantArray(restaurantData);
+        setRestaurantArray(restaurantData.data);
       } catch (error) {
         console.error('Ravintola datan haku epäonnistui');
       }
