@@ -12,23 +12,25 @@ import ContactInformation from './views/ContactInformation';
 const App = () => {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <UserProvider>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Home />}></Route>
-            <Route path="/login" element={<Login />} />
-            <Route path="/menu" element={<Menu />} />
-            <Route
-              path="/contactInformation"
-              element={<ContactInformation />}
-            />
+      <UserRoleProvider>
+        <UserProvider>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<Home />}></Route>
+              <Route path="/login" element={<Login />} />
+              <Route path="/menu" element={<Menu />} />
+              <Route
+                path="/contactInformation"
+                element={<ContactInformation />}
+              />
 
-            <Route path="/admin">
-              <Route path="login" element={<Login />} />
+              <Route path="/admin">
+                <Route path="login" element={<Login />} />
+              </Route>
             </Route>
-          </Route>
-        </Routes>
-      </UserProvider>
+          </Routes>
+        </UserProvider>
+      </UserRoleProvider>
     </BrowserRouter>
   );
 };
