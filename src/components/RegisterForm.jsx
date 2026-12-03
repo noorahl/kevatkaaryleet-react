@@ -1,9 +1,14 @@
 import {useState} from 'react';
-import {useAuth} from '../hooks/apiHooks.js';
 import {useForm} from '../hooks/formHooks.js';
 import {useValidate} from '../hooks/validation.js';
+import {useUserContext} from '../hooks/contextHooks.js';
+import {useAuth} from '../hooks/apiHooks.js';
 
 const Register = () => {
+  const {handleRegister} = useUserContext();
+
+  const {postUsernameCheck} = useAuth();
+
   const [errors, setErrors] = useState();
 
   const initValues = {
@@ -11,8 +16,6 @@ const Register = () => {
     registerEmail: '',
     registerPassword: '',
   };
-
-  const {postRegister, postUsernameCheck} = useAuth();
 
   const {validateRegister} = useValidate();
 
@@ -34,7 +37,7 @@ const Register = () => {
         return;
       }
 
-      const userData = await postRegister({
+      const userData = await handleRegister({
         username: formData.registerUsername,
         email: formData.registerEmail,
         password: formData.registerPassword,
@@ -83,7 +86,7 @@ const Register = () => {
           className="bg-[#9c9284] rounded-2xl p-1.5"
         />
 
-        {errors?.registerEmails && (
+        {errors?.registerEmail && (
           <>
             <p className="text-red-600">{errors.registerEmail}</p>
           </>
