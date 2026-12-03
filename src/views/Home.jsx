@@ -1,10 +1,14 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useRestaurant} from '../contexts/restaurantContext';
 import RestaurantInfoColumn from '../components/home/RestaurantInfoColumn';
 import DiscountsColumn from '../components/home/DiscountsColumn';
 import AnnouncementsColumn from '../components/home/AnnouncementsColumn';
 
-const PLACEHOLDER_RESTAURANTS = [
+const DEFAULT_RESTAURANT_API = 'http://127.0.0.1:3000/api/v1/restaurants';
+const RESTAURANT_API_URL =
+  import.meta.env.VITE_RESTAURANT_API || DEFAULT_RESTAURANT_API;
+
+const FALLBACK_RESTAURANTS = [
   {
     restaurant_id: 1,
     name: 'Ravintola 1',
@@ -13,23 +17,72 @@ const PLACEHOLDER_RESTAURANTS = [
     email: 'ravintola1@example.fi',
     opening_hours: 'Ma–Pe 10:30–20:00, La 12:00–20:00',
   },
-  {
-    restaurant_id: 2,
-    name: 'Ravintola 2',
-    address: 'Mallikatu 10, 01300 Vantaa',
-    phone_number: '+358 40 765 4321',
-    email: 'ravintola2@example.fi',
-    opening_hours: 'Ma–Pe 11:00–21:00, La–Su 12:00–21:00',
-  },
 ];
 
 export default function Home() {
   const {selectedRestaurantId, setSelectedRestaurantId} = useRestaurant();
-  const [restaurants] = useState(PLACEHOLDER_RESTAURANTS);
+  const [restaurants, setRestaurants] = useState(FALLBACK_RESTAURANTS);
+  const [loadingRestaurants, setLoadingRestaurants] = useState(true);
+  const [restaurantError, setRestaurantError] = useState('');
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadRestaurants() {
+      setLoadingRestaurants(true);
+      setRestaurantError('');
+
+      try {
+        const res = await fetch(RESTAURANT_API_URL);
+        const payload = await res.json();
+
+        if (ignore) return;
+
+        if (!res.ok) {
+          setRestaurantError(
+            payload.message || 'Ravintoloiden lataus epäonnistui.',
+          );
+          setLoadingRestaurants(false);
+          return;
+        }
+
+        const list = Array.isArray(payload)
+          ? payload
+          : Array.isArray(payload.data)
+            ? payload.data
+            : [];
+
+        if (list.length > 0) {
+          setRestaurants(list);
+          const hasSelected = list.some(
+            (r) => Number(r.restaurant_id) === Number(selectedRestaurantId),
+          );
+          if (!hasSelected) {
+            setSelectedRestaurantId(Number(list[0].restaurant_id));
+          }
+        }
+      } catch (err) {
+        if (!ignore) {
+          console.error('Failed to fetch restaurants:', err);
+          setRestaurantError('Yhteysvirhe ravintolapalvelimeen.');
+        }
+      } finally {
+        if (!ignore) {
+          setLoadingRestaurants(false);
+        }
+      }
+    }
+
+    loadRestaurants();
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const activeRestaurant =
-    restaurants.find((r) => r.restaurant_id === selectedRestaurantId) ||
-    restaurants[0];
+    restaurants.find(
+      (r) => Number(r.restaurant_id) === Number(selectedRestaurantId),
+    ) || restaurants[0];
 
   return (
     <section
@@ -46,6 +99,8 @@ export default function Home() {
           selectedRestaurantId={selectedRestaurantId}
           activeRestaurant={activeRestaurant}
           onSelectRestaurant={setSelectedRestaurantId}
+          loading={loadingRestaurants}
+          error={restaurantError}
         />
         <DiscountsColumn restaurantId={selectedRestaurantId} />
         <AnnouncementsColumn restaurantId={selectedRestaurantId} />
