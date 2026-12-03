@@ -9,6 +9,10 @@ const Header = () => {
 
   const token = localStorage.getItem('token');
 
+  console.log('Header user:', user);
+
+  const name = user && user.username;
+
   return (
     <>
       <header>
@@ -59,7 +63,7 @@ const Header = () => {
                     </Link>
 
                     <Link to="/login" onClick={() => setIsOpen(false)}>
-                      {token ? 'Käyttäjänimi' : 'Kirjaudu'}
+                      {token && name ? `👤 ${name}` : 'Kirjaudu sisään'}
                     </Link>
 
                     {token && (
@@ -96,7 +100,7 @@ const Header = () => {
                 navigation('/login');
               }}
             >
-              👤 {token ? 'Käyttäjänimi' : 'Kirjaudu'}
+              👤 {token && name ? name : 'Kirjaudu sisään'}
             </button>
 
             {token && (
