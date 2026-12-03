@@ -1,21 +1,24 @@
 import {createContext, useState, useEffect} from 'react';
 import {useAuth, useUser} from '../hooks/apiHooks';
 import {useLocation, useNavigate} from 'react-router';
-
 const UserContext = createContext(null);
 
 const UserProvider = ({children}) => {
   const [user, setUser] = useState(null);
-  const {postLogin} = useAuth();
+  const {postLogin, postAdminLogin} = useAuth();
   const {getUserByToken} = useUser();
   const navigate = useNavigate();
   const location = useLocation();
 
   const handleLogin = async (credentials) => {
     try {
-      const userData = await postLogin(credentials);
+      let userData;
+      if (location.pathname.includes('/admin')) {
+        userData = await postAdminLogin(credentials);
+      } else {
+        userData = await postLogin(credentials);
+      }
       setUser(userData.user);
-      navigate('/');
     } catch (e) {
       console.log(e.message);
     }

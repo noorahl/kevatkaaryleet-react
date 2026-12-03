@@ -1,7 +1,12 @@
+import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData.js';
 import {useNavigate} from 'react-router';
 
 const AUTH_API = import.meta.env.VITE_AUTH_API;
+
+const ADMIN_AUTH_API = import.meta.env.VITE_ADMIN_AUTH_API;
+
+const RESTAURANT_API = import.meta.env.VITE_RESTAURANT_API;
 
 /**
  * Custom hook containing authentication-related API operations.
@@ -71,7 +76,26 @@ const useAuth = () => {
     return registerResults;
   };
 
-  return {postUsernameCheck, postLogin, postRegister};
+  const postAdminLogin = async (inputs) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    const loginResult = await fetchData(
+      ADMIN_AUTH_API + '/login',
+      fetchOptions,
+    );
+
+    localStorage.setItem('token', loginResult.token);
+
+    return loginResult;
+  };
+
+  return {postUsernameCheck, postLogin, postRegister, postAdminLogin};
 };
 
 /**
@@ -96,4 +120,31 @@ const useUser = () => {
   return {getUserByToken};
 };
 
-export {useAuth, useUser};
+/**
+ * Custom hook for fetching restaurant data from the API.
+ *
+ * @returns {{restaurantArray: Array<Object>}} Object containing
+ * an array of restaurant data.
+ */
+
+const useRestaurant = () => {
+  const [restaurantArray, setRestaurantArray] = useState([]);
+
+  useEffect(() => {
+    const getRestaurant = async () => {
+      try {
+        const restaurantData = await fetchData(RESTAURANT_API);
+
+        setRestaurantArray(restaurantData.data);
+      } catch (error) {
+        console.error('Ravintola datan haku epäonnistui');
+      }
+    };
+
+    getRestaurant();
+  }, []);
+
+  return {restaurantArray};
+};
+
+export {useAuth, useUser, useRestaurant};

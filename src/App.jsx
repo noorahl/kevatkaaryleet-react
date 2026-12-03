@@ -1,10 +1,13 @@
 import './App.css';
+
 import {Route, BrowserRouter, Routes} from 'react-router';
 import {UserProvider} from './contexts/userContexts';
+import {UserRoleProvider} from './contexts/userRoleContexts';
 import Login from './views/login';
 import Layout from './components/Layout';
 import Home from './views/Home';
 import Menu from './views/Menu';
+import ContactInformation from './views/ContactInformation';
 import { RestaurantProvider } from './contexts/restaurantContext';
 
 const App = () => {
@@ -17,6 +20,14 @@ const App = () => {
               <Route path="/" element={<Home />}></Route>
               <Route path="/login" element={<Login />} />
               <Route path="/menu" element={<Menu />} />
+            <Route
+              path="/contactInformation"
+              element={<ContactInformation />}
+            />
+
+            <Route path="/admin">
+              <Route path="login" element={<Login />} />
+            </Route>
             </Route>
           </Routes>
         </RestaurantProvider>
