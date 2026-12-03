@@ -1,12 +1,15 @@
 import {createContext, useState, useEffect} from 'react';
 import {useAuth, useUser} from '../hooks/apiHooks';
 import {useLocation, useNavigate} from 'react-router';
+import {useUserRoleContext} from '../hooks/contextHooks.js';
+
 const UserContext = createContext(null);
 
 const UserProvider = ({children}) => {
+  const {userRole, setUserRole} = useUserRoleContext();
   const [user, setUser] = useState(null);
-  const {postLogin, postAdminLogin} = useAuth();
-  const {getUserByToken} = useUser();
+  const {postLogin, postAdminLogin, postRegister} = useAuth();
+  const {getUserByToken, getAdminByToken} = useUser();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -15,10 +18,32 @@ const UserProvider = ({children}) => {
       let userData;
       if (location.pathname.includes('/admin')) {
         userData = await postAdminLogin(credentials);
+        setUserRole('admin');
       } else {
         userData = await postLogin(credentials);
+        setUserRole('user');
       }
       setUser(userData.user);
+    } catch (e) {
+      console.log(e.message);
+    }
+  };
+
+  const handleRegister = async (registerData) => {
+    try {
+      const registerResults = await postRegister(registerData);
+
+      setUserRole('user');
+
+      const token = localStorage.getItem('token');
+
+      const currentUser = await getUserByToken(token);
+
+      setUser(currentUser);
+
+      navigate('/');
+
+      return registerResults;
     } catch (e) {
       console.log(e.message);
     }
@@ -28,6 +53,7 @@ const UserProvider = ({children}) => {
     try {
       localStorage.clear();
       setUser(null);
+      setUserRole(null);
       navigate('/');
     } catch (e) {
       console.log(e.message);
@@ -37,11 +63,21 @@ const UserProvider = ({children}) => {
   const handleAutoLogin = async () => {
     try {
       const token = localStorage.getItem('token');
-      if (token) {
-        const user = await getUserByToken(token);
-        setUser(user);
 
-        navigate(location.pathname);
+      if (!token) {
+        return;
+      }
+
+      let currentUser;
+
+      if (userRole === 'user') {
+        currentUser = await getUserByToken(token);
+        setUser(currentUser);
+      } else if (userRole === 'admin') {
+        currentUser = await getAdminByToken(token);
+        setUser(currentUser);
+      } else {
+        return;
       }
     } catch (e) {
       console.log(e.message);
@@ -58,7 +94,14 @@ const UserProvider = ({children}) => {
 
   return (
     <UserContext.Provider
-      value={{user, setUser, handleLogin, handleLogout, handleAutoLogin}}
+      value={{
+        user,
+        setUser,
+        handleLogin,
+        handleLogout,
+        handleAutoLogin,
+        handleRegister,
+      }}
     >
       {children}
     </UserContext.Provider>
