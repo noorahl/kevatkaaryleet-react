@@ -16,7 +16,7 @@ function Login() {
   return (
     <>
       <div
-        className={`${userRole === 'user' ? 'flex items-center justify-center min-h-screen' : 'w-[55%] m-auto mt-10 mb-8 max-[600px]:w-[95%]'} bg-[#e7e6de] rounded-4xl p-5`}
+        className={`${userRole === 'user' ? 'flex items-center justify-center min-h-screen' : 'w-[55%] m-auto mt-10 mb-8 max-[600px]:w-[95%]'}`}
       >
         <div
           className={`${userRole === 'user' ? 'm-10 p-7 bg-[#e7e6de] rounded-4xl max-w-[80%]' : 'm-10 p-7 bg-[#e7e6de] rounded-4xl max-[400px]:m-1.5 max-[400px]:p-2.5'}`}
@@ -26,7 +26,7 @@ function Login() {
           </h1>
           <div className="flex justify-around max-[1200px]:items-center max-[1200px]:flex-col">
             <div
-              className={`${userRole === 'user' ? 'flex flex-col items-center max-w-[50%] max-[1200px]:w-full' : 'w-full max-w-full'}`}
+              className={`${userRole === 'user' ? 'flex flex-col items-center max-w-[50%] max-[1200px]:w-full max-[550px]:max-w-full' : 'w-full max-w-full'}`}
             >
               {showForm === 'login' ? <LoginForm /> : <RegisterForm />}
 
