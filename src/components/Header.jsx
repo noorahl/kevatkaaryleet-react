@@ -1,31 +1,58 @@
 import {useNavigate, Link} from 'react-router';
 import {useState} from 'react';
 import {useUserContext} from '../hooks/contextHooks.js';
+import {useRestaurant} from '../contexts/restaurantContext';
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigation = useNavigate();
   const {handleLogout, user} = useUserContext();
+  const {restaurants, selectedRestaurantId, setSelectedRestaurantId} =
+    useRestaurant();
 
   const token = localStorage.getItem('token');
+
+  function handleRestaurantChange(e) {
+    setSelectedRestaurantId(Number(e.target.value));
+    setIsOpen(false);
+  }
 
   return (
     <>
       <header>
-        <div className="bg-[#f4901a] flex flex-row justify-between max-[600px]:flex-col *:text-white font-bold">
-          <div className="header-left max-[600px]:self-center">
-            <select
-              name="languages"
-              id="languages"
-              defaultValue="fi"
-              className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer appearance-none"
-            >
-              <option value="fi">fi</option>
-              <option value="eng">eng</option>
-            </select>
+        <div className="bg-[#f4901a] grid grid-cols-[1fr_auto_1fr] items-start max-[600px]:flex max-[600px]:flex-col max-[600px]:items-center *:text-white font-bold">
+          <div className="header-left flex flex-wrap items-center justify-self-start max-[600px]:justify-center">
+            <div className="relative m-2.5">
+              <select
+                name="languages"
+                id="languages"
+                defaultValue="fi"
+                className="custom-select rounded-4xl bg-[#b86d14] py-1.5 pl-3 cursor-pointer"
+              >
+                <option value="fi">fi</option>
+                <option value="eng">eng</option>
+              </select>
+            </div>
+
+            <div className="relative m-2.5">
+              <select
+                name="restaurant"
+                id="restaurant"
+                aria-label="Valitse ravintola"
+                value={selectedRestaurantId}
+                onChange={handleRestaurantChange}
+                className="custom-select rounded-4xl bg-[#b86d14] py-1.5 pl-3 cursor-pointer"
+              >
+                {restaurants.map((r) => (
+                  <option key={r.restaurant_id} value={r.restaurant_id}>
+                    {r.name}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
-          <div className="header-center flex flex-col items-center">
+          <div className="header-center flex flex-col items-center justify-self-center">
             <div className="center-top m-2.5 text-4xl max-[600px]:text-3xl">
               <h1>Kevätkääryle</h1>
             </div>
@@ -68,7 +95,7 @@ const Header = () => {
                           to="/"
                           onClick={() => {
                             setIsOpen(false);
-                            handleLogout;
+                            handleLogout();
                           }}
                         >
                           Kirjaudu ulos
@@ -89,7 +116,7 @@ const Header = () => {
             </nav>
           </div>
 
-          <div className="header-right flex flex-col items-end justify-between">
+          <div className="header-right flex flex-col items-end justify-between justify-self-end">
             <button
               className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
               onClick={() => {

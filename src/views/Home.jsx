@@ -95,16 +95,17 @@ export default function Home() {
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
         <RestaurantInfoColumn
-          restaurants={restaurants}
-          selectedRestaurantId={selectedRestaurantId}
           activeRestaurant={activeRestaurant}
-          onSelectRestaurant={setSelectedRestaurantId}
           loading={loadingRestaurants}
           error={restaurantError}
         />
-        <DiscountsColumn restaurantId={selectedRestaurantId} />
-        <AnnouncementsColumn restaurantId={selectedRestaurantId} />
+        <DiscountsColumn
+          restaurantId={selectedRestaurantId}
+          restaurantName={activeRestaurant?.name}
+        />
+        <AnnouncementsColumn/>
       </div>
     </section>
   );
 }
+

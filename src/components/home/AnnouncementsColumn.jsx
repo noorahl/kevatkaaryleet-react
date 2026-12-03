@@ -11,14 +11,13 @@ const PLACEHOLDER_ANNOUNCEMENTS = [
   },
 ];
 
-export default function AnnouncementsColumn({restaurantId}) {
+export default function AnnouncementsColumn() {
   return (
     <section
       className="rounded-2xl bg-[#9c8f82] p-4 text-white"
       aria-label="Tiedotteet"
     >
       <h2 className="mb-1 text-xl font-semibold">Tiedotteet</h2>
-      <p className="mb-3 text-xs text-white/85">Ravintola #{restaurantId}</p>
 
       <div className="max-h-96 overflow-y-auto pr-1">
         {PLACEHOLDER_ANNOUNCEMENTS.map((notice) => (

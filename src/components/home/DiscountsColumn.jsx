@@ -11,14 +11,16 @@ const PLACEHOLDER_DISCOUNTS = [
   },
 ];
 
-export default function DiscountsColumn({restaurantId}) {
+export default function DiscountsColumn({restaurantName}) {
   return (
     <section
       className="rounded-2xl bg-[#9c8f82] p-4 text-white"
       aria-label="Tarjoukset"
     >
       <h2 className="mb-1 text-xl font-semibold">Tarjoukset</h2>
-      <p className="mb-3 text-xs text-white/85">Ravintola #{restaurantId}</p>
+      <p className="mb-3 text-xs text-white/85">
+        Voimassa vain ravintolassa {restaurantName || ''}
+      </p>
 
       <div className="flex flex-col gap-3">
         {PLACEHOLDER_DISCOUNTS.map((item) => (
