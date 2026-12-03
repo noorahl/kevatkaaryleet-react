@@ -33,7 +33,7 @@ const Header = () => {
               <div className="hidden center-bottom m-2.5 text-2xl min-[601px]:flex justify-center gap-8">
                 <Link to="/">Koti</Link>
                 <Link to="/menu">Menu</Link>
-                <Link to="/contact">Yhteystiedot</Link>
+                <Link to="/contactInformation">Yhteystiedot</Link>
               </div>
 
               <div className="min-[601px]:hidden flex flex-col items-center">
