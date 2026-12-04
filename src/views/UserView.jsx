@@ -22,7 +22,7 @@ const UserView = () => {
               <button onClick={() => setShowForm(!showForm)} className="pt-1.5">
                 Muokka tietoja
               </button>
-              <Link to="/" onClick={handleLogout}>
+              <Link to="/" onClick={handleLogout} className="text-center">
                 Kirjaudu ulos
               </Link>
             </div>
