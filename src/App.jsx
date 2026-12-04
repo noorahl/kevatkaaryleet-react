@@ -8,7 +8,8 @@ import Layout from './components/Layout';
 import Home from './views/Home';
 import Menu from './views/Menu';
 import ContactInformation from './views/ContactInformation';
-import { RestaurantProvider } from './contexts/restaurantContext';
+import UserView from './views/UserView';
+import {RestaurantProvider} from './contexts/restaurantContext';
 
 const App = () => {
   return (
@@ -16,22 +17,23 @@ const App = () => {
       <UserRoleProvider>
         <UserProvider>
           <RestaurantProvider>
-          <Routes>
+            <Routes>
               <Route element={<Layout />}>
                 <Route path="/" element={<Home />}></Route>
                 <Route path="/login" element={<Login />} />
                 <Route path="/menu" element={<Menu />} />
-              <Route
-                path="/contactInformation"
-                element={<ContactInformation />}
-              />
+                <Route
+                  path="/contactInformation"
+                  element={<ContactInformation />}
+                />
+                <Route path="/user" element={<UserView />} />
 
-              <Route path="/admin">
-                <Route path="login" element={<Login />} />
-              </Route>
+                <Route path="/admin">
+                  <Route path="login" element={<Login />} />
+                </Route>
               </Route>
             </Routes>
-        </RestaurantProvider>
+          </RestaurantProvider>
         </UserProvider>
       </UserRoleProvider>
     </BrowserRouter>

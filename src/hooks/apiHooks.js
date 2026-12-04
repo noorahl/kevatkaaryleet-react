@@ -1,12 +1,14 @@
 import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData.js';
-import {useNavigate} from 'react-router';
+import {data, useNavigate} from 'react-router';
 
 const AUTH_API = import.meta.env.VITE_AUTH_API;
 
 const ADMIN_AUTH_API = import.meta.env.VITE_ADMIN_AUTH_API;
 
 const RESTAURANT_API = import.meta.env.VITE_RESTAURANT_API;
+
+const USER_API = import.meta.env.VITE_USER_API;
 
 /**
  * Custom hook containing authentication-related API operations.
@@ -127,7 +129,20 @@ const useUser = () => {
     return await fetchData(ADMIN_AUTH_API + '/me', data);
   };
 
-  return {getUserByToken, getAdminByToken};
+  const updateUserData = async (token, userId, userData) => {
+    const data = {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token,
+      },
+      body: JSON.stringify(userData),
+    };
+
+    return await fetchData(USER_API + '/updateUser/' + userId, data);
+  };
+
+  return {getUserByToken, getAdminByToken, updateUserData};
 };
 
 /**
