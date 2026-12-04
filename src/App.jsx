@@ -8,6 +8,7 @@ import Layout from './components/Layout';
 import Home from './views/Home';
 import Menu from './views/Menu';
 import ContactInformation from './views/ContactInformation';
+import UserView from './views/UserView';
 
 const App = () => {
   return (
@@ -23,6 +24,7 @@ const App = () => {
                 path="/contactInformation"
                 element={<ContactInformation />}
               />
+              <Route path="/user" element={<UserView />} />
 
               <Route path="/admin">
                 <Route path="login" element={<Login />} />
