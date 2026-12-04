@@ -117,7 +117,7 @@ const Register = () => {
 
         <button
           type="submit"
-          className="font-bold text-white bg-[#f4901a] rounded-4xl p-2.5 m-2.5"
+          className="font-bold text-white bg-[#f4901a] hover:bg-[#d9790d] transition-colors duration-300 rounded-4xl p-2.5 m-2.5 cursor-pointer"
         >
           Rekisteröidy
         </button>

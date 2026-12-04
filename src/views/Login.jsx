@@ -34,7 +34,7 @@ function Login() {
                 <>
                   <button
                     onClick={changeForm}
-                    className="font-bold text-white bg-[#b86d14] rounded-4xl p-1.5 pl-2.5 pr-2.5 max-[1200px]:w-[90%]"
+                    className="cursor-pointer hover:bg-[#96580f] transition-colors duration-300 font-bold text-white bg-[#b86d14] rounded-4xl p-1.5 pl-2.5 pr-2.5 max-[1200px]:w-[90%]"
                   >
                     {showForm === 'login' ? 'Rekisteröidy' : 'Kirjaudu'}
                   </button>
