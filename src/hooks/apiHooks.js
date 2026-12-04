@@ -71,8 +71,6 @@ const useAuth = () => {
 
     localStorage.setItem('token', registerResults.token);
 
-    console.log('Saved token:', localStorage.getItem('token'));
-
     return registerResults;
   };
 
@@ -99,10 +97,11 @@ const useAuth = () => {
 };
 
 /**
- * Custom hook containing user-related API operations.
+ * Custom hook containing user and admin-related API operations.
  *
  * @returns {{
  * getUserByToken: (token: String) => promise<Object>
+ * getAdminByToken: (token: String) => promise<Object>
  * }}
  */
 const useUser = () => {
@@ -117,7 +116,18 @@ const useUser = () => {
     return await fetchData(AUTH_API + '/me', data);
   };
 
-  return {getUserByToken};
+  const getAdminByToken = async (token) => {
+    const data = {
+      method: 'GET',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+
+    return await fetchData(ADMIN_AUTH_API + '/me', data);
+  };
+
+  return {getUserByToken, getAdminByToken};
 };
 
 /**

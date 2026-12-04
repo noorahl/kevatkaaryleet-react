@@ -21,6 +21,13 @@ function Login() {
         <div
           className={`${userRole === 'user' ? 'm-10 p-7 bg-[#e7e6de] rounded-4xl max-w-[80%]' : 'm-10 p-7 bg-[#e7e6de] rounded-4xl max-[400px]:m-1.5 max-[400px]:p-2.5'}`}
         >
+          {userRole === 'admin' && (
+            <>
+              <h1 className="font-bold text-2xl text-center mb-5">
+                Hei Admin!
+              </h1>
+            </>
+          )}
           <h1 className="font-bold text-2xl text-center mb-5">
             {showForm === 'login' ? 'Kirjaudu sisään' : 'Rekisteröidy'}
           </h1>
@@ -34,7 +41,7 @@ function Login() {
                 <>
                   <button
                     onClick={changeForm}
-                    className="font-bold text-white bg-[#b86d14] rounded-4xl p-1.5 pl-2.5 pr-2.5 max-[1200px]:w-[90%]"
+                    className="cursor-pointer hover:bg-[#96580f] transition-colors duration-300 font-bold text-white bg-[#b86d14] rounded-4xl p-1.5 pl-2.5 pr-2.5 max-[1200px]:w-[90%]"
                   >
                     {showForm === 'login' ? 'Rekisteröidy' : 'Kirjaudu'}
                   </button>

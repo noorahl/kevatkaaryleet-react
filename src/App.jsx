@@ -13,25 +13,27 @@ import { RestaurantProvider } from './contexts/restaurantContext';
 const App = () => {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <UserProvider>
-        <RestaurantProvider>
+      <UserRoleProvider>
+        <UserProvider>
+          <RestaurantProvider>
           <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<Home />}></Route>
-              <Route path="/login" element={<Login />} />
-              <Route path="/menu" element={<Menu />} />
-            <Route
-              path="/contactInformation"
-              element={<ContactInformation />}
-            />
+              <Route element={<Layout />}>
+                <Route path="/" element={<Home />}></Route>
+                <Route path="/login" element={<Login />} />
+                <Route path="/menu" element={<Menu />} />
+              <Route
+                path="/contactInformation"
+                element={<ContactInformation />}
+              />
 
-            <Route path="/admin">
-              <Route path="login" element={<Login />} />
-            </Route>
-            </Route>
-          </Routes>
+              <Route path="/admin">
+                <Route path="login" element={<Login />} />
+              </Route>
+              </Route>
+            </Routes>
         </RestaurantProvider>
-      </UserProvider>
+        </UserProvider>
+      </UserRoleProvider>
     </BrowserRouter>
   );
 };

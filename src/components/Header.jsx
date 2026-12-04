@@ -17,6 +17,10 @@ const Header = () => {
     setIsOpen(false);
   }
 
+  console.log('Header user:', user);
+
+  const name = user?.username;
+
   return (
     <>
       <header>
@@ -86,7 +90,7 @@ const Header = () => {
                     </Link>
 
                     <Link to="/login" onClick={() => setIsOpen(false)}>
-                      {token ? 'Käyttäjänimi' : 'Kirjaudu'}
+                      {token && name ? `👤 ${name}` : 'Kirjaudu sisään'}
                     </Link>
 
                     {token && (
@@ -118,12 +122,12 @@ const Header = () => {
 
           <div className="header-right flex flex-col items-end justify-between justify-self-end">
             <button
-              className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
+              className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
               onClick={() => {
                 navigation('/login');
               }}
             >
-              👤 {token ? 'Käyttäjänimi' : 'Kirjaudu'}
+              👤 {token && name ? name : 'Kirjaudu sisään'}
             </button>
 
             {token && (
@@ -138,7 +142,7 @@ const Header = () => {
               </>
             )}
 
-            <button className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden">
+            <button className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden">
               🛒
             </button>
           </div>

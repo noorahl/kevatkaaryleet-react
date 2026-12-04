@@ -13,12 +13,12 @@
 
 const ContactInfoCard = ({item}) => {
   return (
-    <div className="bg-[#9c9284] text-[#ffffff] rounded-4xl p-5">
-      <h3 className="font-bold text-xl pb-2">{item.name}</h3>
-      <p>Osoite: {item.address}</p>
-      <p>Puhelinnumero: {item.phone_number}</p>
-      <p>Sähköposti: {item.email}</p>
-      <p>Aukiolo: {item.opening_hours}</p>
+    <div className="bg-[#9c9284] text-[#ffffff] rounded-4xl p-5 font-bold ">
+      <h3 className="text-xl pb-2">{item.name}</h3>
+      <p className="p-0.3">Osoite: {item.address}</p>
+      <p className="p-0.3 ">Puhelinnumero: {item.phone_number}</p>
+      <p className="p-0.3">Sähköposti: {item.email}</p>
+      <p className="p-0.3">Aukiolo: {item.opening_hours}</p>
     </div>
   );
 };
