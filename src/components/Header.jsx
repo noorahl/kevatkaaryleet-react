@@ -11,7 +11,7 @@ const Header = () => {
 
   console.log('Header user:', user);
 
-  const name = user && user.username;
+  const name = user?.username;
 
   return (
     <>
