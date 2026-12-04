@@ -84,7 +84,7 @@ const Header = () => {
                           to="/"
                           onClick={() => {
                             setIsOpen(false);
-                            handleLogout;
+                            handleLogout();
                           }}
                         >
                           Kirjaudu ulos
