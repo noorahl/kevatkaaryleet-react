@@ -101,18 +101,13 @@ export default function DiscountsColumn({restaurantId, restaurantName}) {
         <div className="flex flex-col gap-3">
           {discounts.map((item, idx) => {
             const id = item.discount_id ?? item.id ?? idx;
-            const title =
-              item.title_fi ||
-              item.name_fi ||
-              item.title ||
-              item.name ||
-              'Tarjous';
+            const title = item.title || item.title_fi || 'Tarjous';
             const detail =
-              item.description_fi ||
-              item.detail_fi ||
-              item.description ||
-              item.detail ||
-              '';
+              item.start_date && item.end_date
+                ? `Voimassa ${item.start_date} – ${item.end_date}`
+                : item.end_date
+                  ? `Voimassa ${item.end_date} asti`
+                  : item.description_fi || item.description || '';
 
             return (
               <article

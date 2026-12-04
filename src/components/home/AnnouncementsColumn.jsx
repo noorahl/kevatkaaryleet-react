@@ -14,6 +14,13 @@ function getAnnouncementsUrl(restaurantId) {
   return `${apiRoot}/announcement/${restaurantId}`;
 }
 
+function formatFinnishDate(rawDate) {
+  if (!rawDate) return '';
+  const parsed = new Date(rawDate);
+  if (Number.isNaN(parsed.getTime())) return String(rawDate);
+  return parsed.toLocaleDateString('fi-FI');
+}
+
 export default function AnnouncementsColumn({restaurantId}) {
   const [announcements, setAnnouncements] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -91,16 +98,22 @@ export default function AnnouncementsColumn({restaurantId}) {
         <div className="mt-2 max-h-96 overflow-y-auto pr-1">
           {announcements.map((notice, idx) => {
             const id = notice.announcement_id ?? notice.id ?? idx;
-            const dateLabel =
-              notice.date || notice.created_at || notice.published_at || '';
+            const title = notice.title || '';
+            const rawDate =
+              notice.announcement_date ||
+              notice.date ||
+              notice.created_at ||
+              notice.published_at ||
+              '';
+            const dateLabel = formatFinnishDate(rawDate);
             const text =
+              notice.content ||
               notice.text ||
               notice.message_fi ||
               notice.description_fi ||
               notice.content_fi ||
               notice.message ||
               notice.description ||
-              notice.content ||
               '';
 
             return (
@@ -108,8 +121,13 @@ export default function AnnouncementsColumn({restaurantId}) {
                 key={id}
                 className="mb-3.5 border-b border-white/25 pb-3.5 last:mb-0 last:border-b-0 last:pb-0"
               >
-                {dateLabel && (
-                  <div className="mb-1 text-sm font-bold">{dateLabel}</div>
+                {(title || dateLabel) && (
+                  <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+                    {title && <h3 className="text-sm font-bold">{title}</h3>}
+                    {dateLabel && (
+                      <time className="text-xs text-white/80">{dateLabel}</time>
+                    )}
+                  </div>
                 )}
                 <p className="text-sm leading-relaxed">{text}</p>
               </article>
@@ -120,4 +138,3 @@ export default function AnnouncementsColumn({restaurantId}) {
     </section>
   );
 }
-
