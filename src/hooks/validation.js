@@ -50,36 +50,49 @@ const useValidate = () => {
     const errors = {};
 
     if (
-      inputs.updateUsername.trim().length < 3 ||
-      inputs.updateUsername.trim().length > 20
+      inputs.username &&
+      (inputs.updateUsername.trim().length < 3 ||
+        inputs.updateUsername.trim().length > 20)
     ) {
       errors.updateUsername = 'Käyttäjänimen on oltava 3 - 20 merkkiä pitkä';
     }
 
-    if (inputs.updatePassword.trim().length < 8) {
+    if (inputs.updatePassword && inputs.updatePassword.trim().length < 8) {
       errors.updatePassword = 'Salasanan pitää olla vähintään 8 merkkiä pitkä';
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inputs.updateEmail)) {
+    if (
+      inputs.updateEmail &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inputs.updateEmail)
+    ) {
       errors.updateEmail = 'Anna oikea sähköposti';
     }
 
     if (
-      (inputs.updateUsername === '' && !inputs.updateLastname === '') ||
-      (inputs.updateLastname === '' && !inputs.updateName)
+      (inputs.updateName && !inputs.updateLastname) ||
+      (!inputs.updateName && inputs.updateLastname)
     ) {
       errors.updateName = 'Pitää antaa nimi ja sukunimi';
-    } else if (!isNaN(inputs.updateName) || !isNaN(inputs.updateLastname)) {
+    } else if (
+      inputs.updateName &&
+      inputs.updateLastname &&
+      (!isNaN(inputs.updateName) || !isNaN(inputs.updateLastname))
+    ) {
       errors.updateName = 'Nimessä ei voi olla numeroita';
     }
 
-    if (!/^\+?[1-9]\d{6,14}$/.test(inputs.updatePhone)) {
+    if (inputs.updatePhone && !/^\+?[1-9]\d{6,14}$/.test(inputs.updatePhone)) {
       errors.updatePhone = 'Anna oikea puhelinnumero';
     }
 
-    if (!/^[\p{L}0-9\s.,-]{3,100}$/u.test(inputs.updateAddress)) {
+    if (
+      inputs.updateAddress &&
+      !/^[\p{L}0-9\s.,-]{3,100}$/u.test(inputs.updateAddress)
+    ) {
       errors.updateAddress = 'Anna oikea osoite';
     }
+
+    return errors;
   };
 
   return {validateLogin, validateRegister, validateUpdateUser};
