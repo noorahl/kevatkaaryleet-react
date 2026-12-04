@@ -1,11 +1,13 @@
 import {Link} from 'react-router';
 import UserEditForm from '../components/UserEditForm.jsx';
+import ShowLiked from '../components/ShowLiked.jsx';
 import {useUserContext} from '../hooks/contextHooks.js';
 import {useState} from 'react';
 
 const UserView = () => {
   const {user, handleLogout} = useUserContext();
   const [showForm, setShowForm] = useState(false);
+  const [showLiked, setShowLiked] = useState(false);
 
   return (
     <>
@@ -19,8 +21,20 @@ const UserView = () => {
             </div>
 
             <div className="flex flex-col">
-              <button onClick={() => setShowForm(!showForm)} className="pt-1.5">
+              <button
+                onClick={() => {
+                  (setShowForm(!showForm), setShowLiked(false));
+                }}
+                className="pt-1.5"
+              >
                 Muokka tietoja
+              </button>
+              <button
+                onClick={() => {
+                  (setShowLiked(!showLiked), setShowForm(false));
+                }}
+              >
+                Tykätyt ruuat
               </button>
               <Link to="/" onClick={handleLogout} className="text-center">
                 Kirjaudu ulos
@@ -31,6 +45,7 @@ const UserView = () => {
 
         <section className="w-1/2 mx-auto max-[600px]:w-full">
           {showForm && <UserEditForm />}
+          {showLiked && <ShowLiked />}
         </section>
       </div>
     </>
