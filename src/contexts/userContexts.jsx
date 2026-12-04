@@ -7,7 +7,9 @@ const UserContext = createContext(null);
 
 const UserProvider = ({children}) => {
   const {userRole, setUserRole} = useUserRoleContext();
+
   const [user, setUser] = useState(null);
+
   const {postLogin, postAdminLogin, postRegister} = useAuth();
   const {getUserByToken, getAdminByToken} = useUser();
   const navigate = useNavigate();
@@ -39,7 +41,7 @@ const UserProvider = ({children}) => {
 
       const currentUser = await getUserByToken(token);
 
-      setUser(currentUser);
+      setUser(currentUser.user);
 
       navigate('/');
 
@@ -73,9 +75,11 @@ const UserProvider = ({children}) => {
       if (userRole === 'user') {
         currentUser = await getUserByToken(token);
         setUser(currentUser);
+        navigate(location.pathname);
       } else if (userRole === 'admin') {
         currentUser = await getAdminByToken(token);
         setUser(currentUser);
+        navigate(location.pathname);
       } else {
         return;
       }
