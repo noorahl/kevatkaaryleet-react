@@ -103,7 +103,10 @@ export default function Home() {
           restaurantId={selectedRestaurantId}
           restaurantName={activeRestaurant?.name}
         />
-        <AnnouncementsColumn/>
+        <AnnouncementsColumn
+          restaurantId={selectedRestaurantId}
+          restaurantName={activeRestaurant?.name}
+        />
       </div>
     </section>
   );
