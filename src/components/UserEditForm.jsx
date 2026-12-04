@@ -1,0 +1,171 @@
+import {useForm} from '../hooks/formHooks';
+import {useUserContext} from '../hooks/contextHooks';
+import {useValidate} from '../hooks/validation';
+import {useState} from 'react';
+
+const UserEditForm = () => {
+  const [errors, setErrors] = useState({});
+
+  const initValues = {
+    updateUsername: '',
+    updateEmail: '',
+    updatePassword: '',
+    updateName: '',
+    updateLastname: '',
+    updateAddress: '',
+    updatePhone: '',
+  };
+
+  const {validateUpdateUser} = useValidate();
+
+  const {handleUpdateUser} = useUserContext();
+
+  const doPost = async (formData) => {
+    try {
+      const errorResponse = validateUpdateUser(formData);
+
+      if (Object.keys(errorResponse).length > 0) {
+        setErrors(errorResponse);
+        return;
+      }
+
+      setErrors({});
+
+      await handleUpdateUser(formData);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const {handleInputChange, handleSubmit} = useForm(doPost, initValues);
+
+  return (
+    <>
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col bg-[#e7e6de] rounded-4xl p-5 "
+      >
+        <h1 className="font-bold text-2xl m-2.5 text-center">
+          Muokkaa tietoja
+        </h1>
+
+        <label htmlFor="updateUsername" className="font-bold p-1.5">
+          Käyttäjänimi
+        </label>
+
+        <input
+          type="text"
+          name="updateUsername"
+          id="updateUsername"
+          onChange={handleInputChange}
+          className="bg-[#9c9284] rounded-2xl p-1.5"
+        />
+
+        {errors?.updateUsername && (
+          <>
+            <p className="text-red-600">{errors.updateUsername}</p>
+          </>
+        )}
+
+        <label htmlFor="updateEmail" className="font-bold p-1.5">
+          Sähköposti
+        </label>
+        <input
+          type="email"
+          name="updateEmail"
+          id="updateEmail"
+          onChange={handleInputChange}
+          className="bg-[#9c9284] rounded-2xl p-1.5"
+        />
+
+        {errors?.updateEmail && (
+          <>
+            <p className="text-red-600">{errors.updateEmail}</p>
+          </>
+        )}
+
+        <label htmlFor="updatePassword" className="font-bold p-1.5">
+          Salasana
+        </label>
+        <input
+          type="password"
+          name="updatePassword"
+          id="updatePassword"
+          onChange={handleInputChange}
+          className="bg-[#9c9284] rounded-2xl p-1.5"
+        />
+
+        <label htmlFor="updateName" className="font-bold p-1.5">
+          Nimi
+        </label>
+        <input
+          type="text"
+          name="updateName"
+          id="updateName"
+          onChange={handleInputChange}
+          className="bg-[#9c9284] rounded-2xl p-1.5"
+        />
+
+        <label htmlFor="updateLastname" className="font-bold p-1.5">
+          Sukunimi
+        </label>
+        <input
+          type="text"
+          name="updateLastname"
+          id="updateLastname"
+          onChange={handleInputChange}
+          className="bg-[#9c9284] rounded-2xl p-1.5"
+        />
+
+        {errors?.updateName && (
+          <>
+            <p className="text-red-600">{errors.updateName}</p>
+          </>
+        )}
+
+        <label htmlFor="updateAddress" className="font-bold p-1.5">
+          Osoite
+        </label>
+        <input
+          type="text"
+          name="updateAddress"
+          id="updateAddress"
+          onChange={handleInputChange}
+          className="bg-[#9c9284] rounded-2xl p-1.5"
+        />
+
+        {errors?.updateAddress && (
+          <>
+            <p className="text-red-600">{errors.updateAddress}</p>
+          </>
+        )}
+
+        <label htmlFor="updatePhone" className="font-bold p-1.5">
+          Puhelinnumero
+        </label>
+        <input
+          type="text"
+          name="updatePhone"
+          id="updatePhone"
+          onChange={handleInputChange}
+          className="bg-[#9c9284] rounded-2xl p-1.5"
+        />
+
+        {errors?.updatePhone && (
+          <>
+            <p className="text-red-600">{errors.updatePhone}</p>
+          </>
+        )}
+
+        <button
+          type="submit"
+          className="font-bold text-white bg-[#f4901a] hover:bg-[#d9790d] transition-colors duration-300 rounded-4xl p-2.5 m-2.5 cursor-pointer"
+        >
+          Muuta tietoja
+        </button>
+      </form>
+    </>
+  );
+};
+
+export default UserEditForm;
