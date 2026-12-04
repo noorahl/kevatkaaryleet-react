@@ -11,7 +11,7 @@ const UserProvider = ({children}) => {
   const [user, setUser] = useState(null);
 
   const {postLogin, postAdminLogin, postRegister} = useAuth();
-  const {getUserByToken, getAdminByToken} = useUser();
+  const {getUserByToken, getAdminByToken, updateUserData} = useUser();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -96,6 +96,18 @@ const UserProvider = ({children}) => {
     autoLogin();
   }, []);
 
+  const handleUpdateUser = async (userData) => {
+    try {
+      const token = localStorage.getItem('token');
+
+      const answer = await updateUserData(token, user.user_id, userData);
+
+      console.log(answer);
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
   return (
     <UserContext.Provider
       value={{
@@ -105,6 +117,7 @@ const UserProvider = ({children}) => {
         handleLogout,
         handleAutoLogin,
         handleRegister,
+        handleUpdateUser,
       }}
     >
       {children}
