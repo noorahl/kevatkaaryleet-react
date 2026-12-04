@@ -24,6 +24,7 @@ const UserProvider = ({children}) => {
       } else {
         userData = await postLogin(credentials);
         setUserRole('user');
+        navigate('/user');
       }
       setUser(userData.user);
     } catch (e) {
@@ -41,9 +42,9 @@ const UserProvider = ({children}) => {
 
       const currentUser = await getUserByToken(token);
 
-      setUser(currentUser.user);
+      setUser(currentUser);
 
-      navigate('/');
+      navigate('/user');
 
       return registerResults;
     } catch (e) {
@@ -102,7 +103,12 @@ const UserProvider = ({children}) => {
 
       const answer = await updateUserData(token, user.user_id, userData);
 
-      console.log(answer);
+      setUser((previousUser) => ({
+        ...previousUser,
+        ...userData,
+      }));
+
+      return answer;
     } catch (error) {
       console.log(error.message);
     }
