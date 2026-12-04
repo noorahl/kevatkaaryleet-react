@@ -62,9 +62,21 @@ const Header = () => {
                       Yhteystiedot
                     </Link>
 
-                    <Link to="/login" onClick={() => setIsOpen(false)}>
-                      {token && name ? `👤 ${name}` : 'Kirjaudu sisään'}
-                    </Link>
+                    {token && name && (
+                      <>
+                        <Link to="/user" onClick={() => setIsOpen(false)}>
+                          👤 {name}
+                        </Link>
+                      </>
+                    )}
+
+                    {!token && (
+                      <>
+                        <Link to="/login" onClick={() => setIsOpen(false)}>
+                          Kirjaudu sisään
+                        </Link>
+                      </>
+                    )}
 
                     {token && (
                       <>
@@ -94,14 +106,27 @@ const Header = () => {
           </div>
 
           <div className="header-right flex flex-col items-end justify-between">
-            <button
-              className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
-              onClick={() => {
-                navigation('/login');
-              }}
-            >
-              👤 {token && name ? name : 'Kirjaudu sisään'}
-            </button>
+            {token && name && (
+              <>
+                <Link
+                  to="/user"
+                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+                >
+                  👤 {name}
+                </Link>
+              </>
+            )}
+
+            {!token && (
+              <>
+                <Link
+                  to="/login"
+                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+                >
+                  Kirjaudu sisään
+                </Link>
+              </>
+            )}
 
             {token && (
               <>
