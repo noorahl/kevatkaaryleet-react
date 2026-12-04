@@ -5,6 +5,7 @@ import {useState} from 'react';
 
 const UserEditForm = () => {
   const [errors, setErrors] = useState({});
+  const [message, updateMessage] = useState();
 
   const initValues = {
     updateUsername: '',
@@ -20,7 +21,7 @@ const UserEditForm = () => {
 
   const {handleUpdateUser} = useUserContext();
 
-  const doPost = async (formData) => {
+  const doPut = async (formData) => {
     try {
       const errorResponse = validateUpdateUser(formData);
 
@@ -31,13 +32,31 @@ const UserEditForm = () => {
 
       setErrors({});
 
-      await handleUpdateUser(formData);
+      const data = {
+        username: formData.updateUsername,
+        email: formData.updateEmail,
+        password: formData.updatePassword,
+        address: formData.updateAddress,
+        lastname: formData.updateLastname,
+        name: formData.updateName,
+        phone_number: formData.updatePhone,
+      };
+
+      for (const key in data) {
+        if (data[key] === '' || data[key] === null || data[key] === undefined) {
+          delete data[key];
+        }
+      }
+
+      const response = await handleUpdateUser(data);
+
+      updateMessage(response.message);
     } catch (error) {
       console.log(error);
     }
   };
 
-  const {handleInputChange, handleSubmit} = useForm(doPost, initValues);
+  const {handleInputChange, handleSubmit} = useForm(doPut, initValues);
 
   return (
     <>
@@ -48,6 +67,8 @@ const UserEditForm = () => {
         <h1 className="font-bold text-2xl m-2.5 text-center">
           Muokkaa tietoja
         </h1>
+
+        <p className="text-center">{message}</p>
 
         <label htmlFor="updateUsername" className="font-bold p-1.5">
           Käyttäjänimi
