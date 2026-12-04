@@ -11,6 +11,8 @@ const Register = () => {
 
   const [errors, setErrors] = useState();
 
+  const [message, setMessage] = useState();
+
   const initValues = {
     registerUsername: '',
     registerEmail: '',
@@ -34,6 +36,7 @@ const Register = () => {
 
       if (!usernameAvailable) {
         console.log('Username is not available.');
+        setMessage('Username is not available');
         return;
       }
 
@@ -42,6 +45,8 @@ const Register = () => {
         email: formData.registerEmail,
         password: formData.registerPassword,
       });
+
+      setMessage(userData.message);
 
       console.log('Register user data', userData);
     } catch (error) {
@@ -54,6 +59,8 @@ const Register = () => {
   return (
     <>
       <form onSubmit={handleSubmit} className="flex flex-col w-full">
+        <p className="text-center">{message}</p>
+
         <label htmlFor="registerUsername" className="font-bold p-1.5">
           Käyttäjänimi
         </label>
