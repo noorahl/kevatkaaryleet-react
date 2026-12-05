@@ -190,7 +190,7 @@ export default function MenuView() {
                 : [];
 
               return (
-                <article key={id ?? title}>
+                <article key={id ?? title} data-food-id={id}>
                   <div className="relative h-[180px] w-full overflow-hidden rounded-lg bg-[#9e9384]">
                     {dish.image_url && (
                       <img
