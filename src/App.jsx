@@ -10,6 +10,8 @@ import Menu from './views/Menu';
 import ContactInformation from './views/ContactInformation';
 import UserView from './views/UserView';
 import {RestaurantProvider} from './contexts/restaurantContext';
+import CartView from './views/CartView';
+import OrderStatusView from './views/OrderStatusView';
 
 const App = () => {
   return (
@@ -27,6 +29,8 @@ const App = () => {
                   element={<ContactInformation />}
                 />
                 <Route path="/user" element={<UserView />} />
+                < Route path="/cart" element={<CartView />} />
+                <Route path="/order-status" element={<OrderStatusView/>} />
 
                 <Route path="/admin">
                   <Route path="login" element={<Login />} />

@@ -17,8 +17,6 @@ const Header = () => {
     setIsOpen(false);
   }
 
-  console.log('Header user:', user);
-
   const name = user?.username;
 
   return (
@@ -64,6 +62,7 @@ const Header = () => {
               <div className="hidden center-bottom m-2.5 text-2xl min-[601px]:flex justify-center gap-8">
                 <Link to="/">Koti</Link>
                 <Link to="/menu">Menu</Link>
+                <Link to="/order-status">Seuraa tilausta</Link>
                 <Link to="/contactInformation">Yhteystiedot</Link>
               </div>
 
@@ -76,7 +75,7 @@ const Header = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="flex flex-col items-center gap-4 mt-4 *: font-bold text-2xl">
+                  <div className="flex flex-col items-center gap-4 mt-4 font-bold text-2xl">
                     <Link to="/" onClick={() => setIsOpen(false)}>
                       Koti
                     </Link>
@@ -85,38 +84,39 @@ const Header = () => {
                       Menu
                     </Link>
 
-                    <Link to="/contact" onClick={() => setIsOpen(false)}>
+                    <Link to="/order-status" onClick={() => setIsOpen(false)}>
+                      Seuraa tilausta
+                    </Link>
+
+                    <Link
+                      to="/contactInformation"
+                      onClick={() => setIsOpen(false)}
+                    >
                       Yhteystiedot
                     </Link>
 
                     {token && name && (
-                      <>
-                        <Link to="/user" onClick={() => setIsOpen(false)}>
-                          👤 {name}
-                        </Link>
-                      </>
+                      <Link to="/user" onClick={() => setIsOpen(false)}>
+                        👤 {name}
+                      </Link>
                     )}
 
                     {!token && (
-                      <>
-                        <Link to="/login" onClick={() => setIsOpen(false)}>
-                          Kirjaudu sisään
-                        </Link>
-                      </>
+                      <Link to="/login" onClick={() => setIsOpen(false)}>
+                        Kirjaudu sisään
+                      </Link>
                     )}
 
                     {token && (
-                      <>
-                        <Link
-                          to="/"
-                          onClick={() => {
-                            setIsOpen(false);
-                            handleLogout();
-                          }}
-                        >
-                          Kirjaudu ulos
-                        </Link>
-                      </>
+                      <Link
+                        to="/"
+                        onClick={() => {
+                          setIsOpen(false);
+                          handleLogout();
+                        }}
+                      >
+                        Kirjaudu ulos
+                      </Link>
                     )}
 
                     <Link
@@ -134,40 +134,39 @@ const Header = () => {
 
           <div className="header-right flex flex-col items-end justify-between">
             {token && name && (
-              <>
-                <Link
-                  to="/user"
-                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
-                >
-                  👤 {name}
-                </Link>
-              </>
+              <Link
+                to="/user"
+                className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+              >
+                👤 {name}
+              </Link>
             )}
 
             {!token && (
-              <>
-                <Link
-                  to="/login"
-                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
-                >
-                  Kirjaudu sisään
-                </Link>
-              </>
+              <Link
+                to="/login"
+                className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+              >
+                Kirjaudu sisään
+              </Link>
             )}
 
             {token && (
-              <>
-                <Link
-                  to="/"
-                  onClick={handleLogout}
-                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
-                >
-                  Kirjaudu ulos
-                </Link>
-              </>
+              <Link
+                to="/"
+                onClick={handleLogout}
+                className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
+              >
+                Kirjaudu ulos
+              </Link>
             )}
 
-            <button className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden">
+            <button
+              type="button"
+              onClick={() => navigation('/cart')}
+              aria-label="Ostoskori"
+              className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+            >
               🛒
             </button>
           </div>
