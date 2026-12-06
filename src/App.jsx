@@ -8,6 +8,8 @@ import Layout from './components/Layout';
 import Home from './views/Home';
 import Menu from './views/Menu';
 import ContactInformation from './views/ContactInformation';
+
+import Settings from './views/Settings';
 import UserView from './views/UserView';
 import {RestaurantProvider} from './contexts/restaurantContext';
 
@@ -28,9 +30,9 @@ const App = () => {
                 />
                 <Route path="/user" element={<UserView />} />
 
-                <Route path="/admin">
-                  <Route path="login" element={<Login />} />
-                </Route>
+              <Route path="/admin">
+                <Route path="login" element={<Login />} />
+                <Route path="settings" element={<Settings />} />
               </Route>
             </Routes>
           </RestaurantProvider>

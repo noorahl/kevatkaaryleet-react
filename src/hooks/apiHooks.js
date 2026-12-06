@@ -8,7 +8,12 @@ const ADMIN_AUTH_API = import.meta.env.VITE_ADMIN_AUTH_API;
 
 const RESTAURANT_API = import.meta.env.VITE_RESTAURANT_API;
 
+const ANNOUNCEMENT_API = import.meta.env.VITE_ANNOUNCEMENT_API;
+
+const MENU_API = import.meta.env.VITE_MENU_API;
+
 const USER_API = import.meta.env.VITE_USER_API;
+
 
 /**
  * Custom hook containing authentication-related API operations.
@@ -169,7 +174,121 @@ const useRestaurant = () => {
     getRestaurant();
   }, []);
 
-  return {restaurantArray};
+  const putRestaurant = async (id, inputs) => {
+    const fetchOptions = {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    return await fetchData(RESTAURANT_API + '/' + id, fetchOptions);
+  };
+
+  return {restaurantArray, putRestaurant};
 };
 
-export {useAuth, useUser, useRestaurant};
+const useAnnouncement = () => {
+  const [announcementArray, setAnnouncementArray] = useState([]);
+
+  useEffect(() => {
+    const getAnnouncement = async () => {
+      try {
+        const AnnouncementData = await fetchData(ANNOUNCEMENT_API + '/1');
+
+        setAnnouncementArray(AnnouncementData.data);
+      } catch (error) {
+        console.error('Tiedote datan haku epäonnistui');
+      }
+    };
+
+    getAnnouncement();
+  }, []);
+
+  const deleteAnnouncement = async (id) => {
+    const fetchOptions = {
+      method: 'DELETE',
+    };
+
+    await fetchData(ANNOUNCEMENT_API + '/' + id, fetchOptions);
+
+    setAnnouncementArray(
+      announcementArray.filter(
+        (announcement) => announcement.announcement_id !== id,
+      ),
+    );
+  };
+
+  const postAnnouncement = async (inputs) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    await fetchData(ANNOUNCEMENT_API + '/1', fetchOptions);
+
+    const announcements = await fetchData(ANNOUNCEMENT_API + '/1');
+
+    setAnnouncementArray(announcements.data);
+  };
+  console.log(announcementArray);
+  return {announcementArray, deleteAnnouncement, postAnnouncement};
+};
+
+const useMenu = () => {
+  const [menuArray, setMenuArray] = useState([]);
+
+  useEffect(() => {
+    const getMenu = async () => {
+      try {
+        const menuData = await fetchData(MENU_API + '/1');
+
+        setMenuArray(menuData.data);
+      } catch (error) {
+        console.error('Menu datan haku epäonnistui');
+      }
+    };
+
+    getMenu();
+  }, []);
+
+  const deleteMenu = async (foodId) => {
+    const fetchOptions = {
+      method: 'DELETE',
+    };
+
+    await fetchData(MENU_API + '/1/food/' + foodId, fetchOptions);
+
+    setMenuArray(menuArray.filter((food) => food.food_id !== foodId));
+  };
+
+  const postMenu = async (formData) => {
+    const fetchOptions = {
+      method: 'POST',
+      body: formData,
+    };
+
+    await fetchData(MENU_API + '/1', fetchOptions);
+
+    const foods = await fetchData(MENU_API + '/1');
+
+    setMenuArray(foods.data);
+  };
+
+  const putMenu = async (foodId, formData) => {
+    const fetchOptions = {
+      method: 'PUT',
+      body: formData,
+    };
+
+    await fetchData(MENU_API + '/food/' + foodId, fetchOptions);
+  };
+  console.log(menuArray);
+  return {menuArray, deleteMenu, postMenu, putMenu};
+};
+
+export {useAuth, useUser, useRestaurant, useAnnouncement, useMenu};
