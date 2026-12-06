@@ -4,10 +4,10 @@ const UserDataView = () => {
   const {user} = useUserContext();
 
   if (!user) {
-    return <p>Ladataan käyttäjän tietoja...</p>;
+    return (
+      <p className="font-bold text-center">Ladataan käyttäjän tietoja...</p>
+    );
   }
-
-  console.log(user);
 
   return (
     <div className="bg-[#e7e6de] rounded-4xl p-5">
