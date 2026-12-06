@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useState} from 'react';
-import {useNavigate} from 'react-router';
+import {Link} from 'react-router';
 import {useCart} from '../contexts/cartContext';
 import {useRestaurant} from '../contexts/restaurantContext';
 
@@ -44,7 +44,6 @@ export default function CartView({
   onSubmitOrder,
   onGoToOrderHistory,
 }) {
-  const navigate = useNavigate();
   const {items, changeQuantity, clearCart} = useCart();
   const {selectedRestaurantId} = useRestaurant();
 
@@ -61,7 +60,9 @@ export default function CartView({
     }
   }, [propUser]);
 
-  const [customerName, setCustomerName] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
   const [address, setAddress] = useState('');
   const [postalCode, setPostalCode] = useState('');
   const [city, setCity] = useState('');
@@ -71,6 +72,7 @@ export default function CartView({
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [orderSubmitted, setOrderSubmitted] = useState(false);
+  const [submittedOrderId, setSubmittedOrderId] = useState(null);
 
   const isLoggedIn = Boolean(user);
 
@@ -86,7 +88,11 @@ export default function CartView({
 
   useEffect(() => {
     if (!user) return;
-    setCustomerName((prev) => prev || user.name || user.full_name || '');
+    setFirstName(
+      (prev) => prev || user.first_name || user.name || user.full_name || '',
+    );
+    setLastName((prev) => prev || user.last_name || user.lastname || '');
+    setEmail((prev) => prev || user.email || '');
     setAddress((prev) => prev || user.address || user.street_address || '');
     setPostalCode((prev) => prev || user.postal_code || user.zip || '');
     setCity((prev) => prev || user.city || '');
@@ -95,7 +101,9 @@ export default function CartView({
 
   function handleAutofillFromProfile() {
     if (!user) return;
-    setCustomerName(user.name || user.full_name || '');
+    setFirstName(user.first_name || user.name || user.full_name || '');
+    setLastName(user.last_name || user.lastname || '');
+    setEmail(user.email || '');
     setAddress(user.address || user.street_address || '');
     setPostalCode(user.postal_code || user.zip || '');
     setCity(user.city || '');
@@ -113,8 +121,16 @@ export default function CartView({
       return;
     }
 
-    if (!customerName.trim() || !address.trim() || !city.trim()) {
-      setFormError('Täytä vähintään nimi, katuosoite ja postitoimipaikka.');
+    if (
+      !firstName.trim() ||
+      !lastName.trim() ||
+      !email.trim() ||
+      !address.trim() ||
+      !city.trim()
+    ) {
+      setFormError(
+        'Täytä etunimi, sukunimi, sähköposti, katuosoite ja postitoimipaikka.',
+      );
       return;
     }
 
@@ -129,7 +145,10 @@ export default function CartView({
       restaurantId: Number(selectedRestaurantId || 1),
       items: mappedItems,
       totalPrice,
-      customerName: customerName.trim(),
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      email: email.trim(),
+      customerName: `${firstName.trim()} ${lastName.trim()}`,
       address: address.trim(),
       postalCode: postalCode.trim(),
       city: city.trim(),
@@ -171,8 +190,8 @@ export default function CartView({
       }
 
       clearCart();
+      setSubmittedOrderId(orderId == null ? null : String(orderId));
       setOrderSubmitted(true);
-      navigate('/order-status');
     } catch (err) {
       setFormError(err?.message || 'Tilauksen lähetys epäonnistui.');
     } finally {
@@ -185,8 +204,21 @@ export default function CartView({
       <section className="mx-auto my-6 max-w-xl rounded-2xl bg-[#9c8f82] p-6 text-white">
         <h1 className="mb-2 text-2xl font-semibold">Kiitos tilauksesta!</h1>
         <p className="mb-5 text-sm leading-relaxed text-white/95">
-          Voit seurata tilauksesi kulkua tilausseurannassa tai
-          tilaushistoriassa.
+        Tilaustiedot on lähetetty sähköpostiisi tai viestillä puhelinnumeroosi.
+        </p>
+        <p className="mb-5 text-sm leading-relaxed text-white/95">
+          Tilausnumerosi:{' '}
+          <strong>{submittedOrderId || 'Tilausnumeroa ei saatu'}</strong>
+        </p>
+        <p className="mb-5 text-sm leading-relaxed text-white/95">
+          Seuraa tilaustasi{' '}
+          <Link
+            to={`/order-status?orderId=${encodeURIComponent(submittedOrderId ?? '')}`}
+            className="font-semibold underline underline-offset-2"
+          >
+            täältä
+          </Link>
+          .
         </p>
         {onGoToOrderHistory && (
           <button
@@ -272,7 +304,7 @@ export default function CartView({
         {isLoggedIn && (
           <div className="mb-4 rounded-xl bg-[#dedad3] p-3 text-[#222222]">
             <p className="mb-2 text-xs font-medium">
-              Olet kirjautunut sisään. Täytetäänkö nimi ja osoitetiedot
+              Olet kirjautunut sisään. Täytetäänkö yhteys- ja osoitetiedot
               profiilistasi?
             </p>
             <button
@@ -288,23 +320,53 @@ export default function CartView({
         )}
 
         <div className="flex flex-col gap-2.5 text-sm">
+          <div className="grid grid-cols-2 gap-2">
+            <input
+              type="text"
+              name="firstName"
+              autoComplete="given-name"
+              placeholder="Etunimi *"
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              required
+              className="rounded-lg bg-[#dedad3] px-3 py-2 text-[#222222] placeholder-[#555555]"
+            />
+            <input
+              type="text"
+              name="lastName"
+              autoComplete="family-name"
+              placeholder="Sukunimi *"
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+              required
+              className="rounded-lg bg-[#dedad3] px-3 py-2 text-[#222222] placeholder-[#555555]"
+            />
+          </div>
           <input
-            type="text"
-            placeholder="Nimi *"
-            value={customerName}
-            onChange={(e) => setCustomerName(e.target.value)}
+            type="email"
+            name="email"
+            autoComplete="email"
+            placeholder="Sähköposti *"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
             className="rounded-lg bg-[#dedad3] px-3 py-2 text-[#222222] placeholder-[#555555]"
           />
           <input
             type="text"
+            name="address"
+            autoComplete="street-address"
             placeholder="Katuosoite *"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
+            required
             className="rounded-lg bg-[#dedad3] px-3 py-2 text-[#222222] placeholder-[#555555]"
           />
           <div className="grid grid-cols-2 gap-2">
             <input
               type="text"
+              name="postalCode"
+              autoComplete="postal-code"
               placeholder="Postinumero"
               value={postalCode}
               onChange={(e) => setPostalCode(e.target.value)}
@@ -312,14 +374,19 @@ export default function CartView({
             />
             <input
               type="text"
+              name="city"
+              autoComplete="address-level2"
               placeholder="Kaupunki *"
               value={city}
               onChange={(e) => setCity(e.target.value)}
+              required
               className="rounded-lg bg-[#dedad3] px-3 py-2 text-[#222222] placeholder-[#555555]"
             />
           </div>
           <input
             type="tel"
+            name="phone"
+            autoComplete="tel"
             placeholder="Puhelinnumero"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}

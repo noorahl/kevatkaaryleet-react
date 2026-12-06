@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import {useLocation} from 'react-router';
 
 const DEFAULT_API_BASE = 'http://127.0.0.1:3000/api/v1';
 
@@ -7,8 +8,14 @@ const DEFAULT_API_BASE = 'http://127.0.0.1:3000/api/v1';
  * @param {{ initialOrderId?: string | number }} props
  */
 export default function OrderStatusView({initialOrderId = ''}) {
+  const {search} = useLocation();
+  const queryOrderId = new URLSearchParams(search).get('orderId');
   const [orderIdInput, setOrderIdInput] = useState(
-    String(initialOrderId || localStorage.getItem('lastOrderId') || ''),
+    String(
+      queryOrderId !== null
+        ? queryOrderId
+        : initialOrderId || localStorage.getItem('lastOrderId') || '',
+    ),
   );
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(false);

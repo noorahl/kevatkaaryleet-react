@@ -5,6 +5,7 @@ import {useRestaurant} from '../contexts/restaurantContext';
 import {useCart} from '../contexts/cartContext';
 
 const CART_ICON_SRC = '/shopping-cart.svg';
+const USER_ICON_SRC = '/user.svg';
 
 function CartBadge({count}) {
   if (!count || count <= 0) return null;
@@ -113,8 +114,18 @@ const Header = () => {
                     </Link>
 
                     {token && name && (
-                      <Link to="/user" onClick={() => setIsOpen(false)}>
-                        👤 {name}
+                      <Link
+                        to="/user"
+                        onClick={() => setIsOpen(false)}
+                        className="inline-flex items-center gap-1.5"
+                      >
+                        <img
+                          src={USER_ICON_SRC}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-5 w-5 brightness-0 invert"
+                        />
+                        <span>{name}</span>
                       </Link>
                     )}
 
@@ -160,9 +171,15 @@ const Header = () => {
             {token && name && (
               <Link
                 to="/user"
-                className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+                className="inline-flex items-center gap-1.5 p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
               >
-                👤 {name}
+                <img
+                  src={USER_ICON_SRC}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-4 w-4 brightness-0 invert"
+                />
+                <span>{name}</span>
               </Link>
             )}
 
