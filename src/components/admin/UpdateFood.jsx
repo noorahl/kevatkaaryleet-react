@@ -126,7 +126,6 @@ const UpdateFood = ({food, onClose}) => {
           name="name_fi"
           type="text"
           id="name_fi"
-          required
           value={inputs.name_fi}
           onChange={handleInputChange}
         />
@@ -139,7 +138,6 @@ const UpdateFood = ({food, onClose}) => {
           name="name_eng"
           type="text"
           id="name_eng"
-          required
           value={inputs.name_eng}
           onChange={handleInputChange}
         />
@@ -177,7 +175,6 @@ const UpdateFood = ({food, onClose}) => {
           name="price"
           type="number"
           id="price"
-          required
           value={inputs.price}
           onChange={handleInputChange}
         />
@@ -226,7 +223,6 @@ const UpdateFood = ({food, onClose}) => {
               value="1"
               name="is_available"
               onChange={handleInputChange}
-              required
             />{' '}
             Saatavilla{' '}
           </label>
@@ -237,7 +233,6 @@ const UpdateFood = ({food, onClose}) => {
               value="0"
               name="is_available"
               onChange={handleInputChange}
-              required
             />{' '}
             Ei saatavilla{' '}
           </label>
@@ -253,7 +248,6 @@ const UpdateFood = ({food, onClose}) => {
               value="1"
               name="category_id"
               onChange={handleInputChange}
-              required
             />{' '}
             Alkupalat{' '}
           </label>
@@ -264,7 +258,6 @@ const UpdateFood = ({food, onClose}) => {
               value="2"
               name="category_id"
               onChange={handleInputChange}
-              required
             />{' '}
             Pääruuat{' '}
           </label>
@@ -275,7 +268,6 @@ const UpdateFood = ({food, onClose}) => {
               value="3"
               name="category_id"
               onChange={handleInputChange}
-              required
             />{' '}
             Jälkiruuat{' '}
           </label>
@@ -286,7 +278,6 @@ const UpdateFood = ({food, onClose}) => {
               value="4"
               name="category_id"
               onChange={handleInputChange}
-              required
             />{' '}
             Juomat{' '}
           </label>
@@ -307,7 +298,6 @@ const UpdateFood = ({food, onClose}) => {
           id="file"
           accept="image/*"
           onChange={handleFileChange}
-          required
         />
         <img
           className="mx-auto block"
