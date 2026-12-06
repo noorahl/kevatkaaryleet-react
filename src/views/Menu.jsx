@@ -1,5 +1,6 @@
 import {useEffect, useMemo, useState} from 'react';
 import {useRestaurant} from '../contexts/restaurantContext';
+import {useCart} from '../contexts/cartContext';
 
 const DEFAULT_MENU_API_URL = 'http://127.0.0.1:3000/api/v1/menu/1';
 const RAW_MENU_API = import.meta.env.VITE_MENU_API || DEFAULT_MENU_API_URL;
@@ -36,13 +37,65 @@ function groupByCategory(foods) {
   return Array.from(categories.values());
 }
 
+function getRestrictionCodes(dish) {
+  const found = new Set();
+
+  const addToken = (val) => {
+    if (val == null) return;
+    const str = String(val).trim().toLowerCase();
+    if (!str) return;
+
+    if (str === 'l' || str.includes('lactose') || str.includes('laktoosi')) {
+      found.add('l');
+    } else if (str === 'g' || str.includes('gluten') || str.includes('gluteeni')) {
+      found.add('g');
+    } else if (str === 'v' || str.includes('vegan') || str.includes('vegaani')) {
+      found.add('v');
+    } else if (/^[lgv]+$/i.test(str)) {
+      for (const ch of str) found.add(ch);
+    }
+  };
+
+  const rawList =
+    dish.restrictions ?? dish.dietary_restrictions ?? dish.dietary ?? null;
+
+  if (Array.isArray(rawList)) {
+    for (const item of rawList) {
+      if (typeof item === 'string') {
+        item.split(/[\s,;|/]+/).forEach(addToken);
+      } else if (item && typeof item === 'object') {
+        addToken(item.code ?? item.restriction ?? item.name);
+      } else {
+        addToken(item);
+      }
+    }
+  } else if (typeof rawList === 'string') {
+    rawList.split(/[\s,;|/]+/).forEach(addToken);
+  }
+
+  if (Boolean(dish.lactose_free ?? dish.is_lactose_free)) found.add('l');
+  if (Boolean(dish.gluten_free ?? dish.is_gluten_free)) found.add('g');
+  if (Boolean(dish.vegan ?? dish.is_vegan)) found.add('v');
+
+  return Array.from(found);
+}
+
 export default function MenuView() {
   const {selectedRestaurantId} = useRestaurant();
+  const {items, changeQuantity, removeItem} = useCart();
+
   const [restriction, setRestriction] = useState('');
   const [foods, setFoods] = useState([]);
   const [status, setStatus] = useState('Ladataan ruokalistaa...');
   const [favorites, setFavorites] = useState(() => new Set());
-  const [quantities, setQuantities] = useState(() => new Map());
+
+  const quantities = useMemo(() => {
+    const map = new Map();
+    for (const item of items) {
+      map.set(Number(item.food_id), item.quantity);
+    }
+    return map;
+  }, [items]);
 
   useEffect(() => {
     let ignore = false;
@@ -108,29 +161,6 @@ export default function MenuView() {
     });
   }
 
-  function changeQuantity(foodId, delta) {
-    setQuantities((prev) => {
-      const next = new Map(prev);
-      const current = next.get(foodId) || 0;
-      const updated = current + delta;
-
-      if (updated <= 0) {
-        next.delete(foodId);
-      } else {
-        next.set(foodId, updated);
-      }
-      return next;
-    });
-  }
-
-  function removeQuantity(foodId) {
-    setQuantities((prev) => {
-      const next = new Map(prev);
-      next.delete(foodId);
-      return next;
-    });
-  }
-
   return (
     <section
       className="mx-auto my-6 box-content max-w-[1120px] rounded-[18px] bg-[#ece8e1] px-8 pt-6 pb-10 font-sans text-[#1d1b18]"
@@ -179,15 +209,13 @@ export default function MenuView() {
           <div className="grid grid-cols-1 gap-6 min-[601px]:grid-cols-2 min-[901px]:grid-cols-3">
             {cat.dishes.map((dish) => {
               const id = dish.food_id;
-              const qty = quantities.get(id) || 0;
+              const qty = quantities.get(Number(id)) || 0;
               const isFav = favorites.has(id);
               const title =
                 dish.name_fi || dish.name_eng || dish.name || 'Ruoka';
               const desc =
                 dish.description_fi || dish.description_eng || dish.description;
-              const codes = Array.isArray(dish.restrictions)
-                ? dish.restrictions
-                : [];
+              const codes = getRestrictionCodes(dish);
 
               return (
                 <article key={id ?? title} data-food-id={id}>
@@ -220,7 +248,7 @@ export default function MenuView() {
                         <button
                           type="button"
                           className="h-8 w-8 cursor-pointer rounded-full border-0 bg-white text-[1.15rem] leading-none font-bold text-[#1d1b18]"
-                          onClick={() => changeQuantity(id, 1)}
+                          onClick={() => changeQuantity(id, 1, dish)}
                           aria-label="Lisää ostoskoriin"
                         >
                           +
@@ -231,7 +259,7 @@ export default function MenuView() {
                             <button
                               type="button"
                               className="cursor-pointer border-0 bg-transparent px-[0.15rem] text-base font-bold"
-                              onClick={() => changeQuantity(id, 1)}
+                              onClick={() => changeQuantity(id, 1, dish)}
                               aria-label="Lisää määrä"
                             >
                               +
@@ -239,7 +267,7 @@ export default function MenuView() {
                             <button
                               type="button"
                               className="cursor-pointer border-0 bg-transparent px-[0.15rem] text-base font-bold"
-                              onClick={() => changeQuantity(id, -1)}
+                              onClick={() => changeQuantity(id, -1, dish)}
                               aria-label="Vähennä määrä"
                             >
                               -
@@ -250,7 +278,7 @@ export default function MenuView() {
                           <button
                             type="button"
                             className="h-8 cursor-pointer rounded-lg border-0 bg-white px-[0.55rem] text-[#1d1b18]"
-                            onClick={() => removeQuantity(id)}
+                            onClick={() => removeItem(id)}
                             aria-label="Poista"
                           >
                             🗑
@@ -284,9 +312,14 @@ export default function MenuView() {
                     )}
                   </div>
 
-                  <h3 className="mt-[0.65rem] mb-1 text-base font-bold">
-                    {title}
-                  </h3>
+                  <div className="mt-[0.65rem] mb-1 flex items-baseline justify-between gap-2">
+                    <h3 className="text-base font-bold">{title}</h3>
+                    {dish.price != null && (
+                      <span className="shrink-0 text-sm font-bold">
+                        {Number(dish.price).toFixed(2)} €
+                      </span>
+                    )}
+                  </div>
                   {desc && (
                     <p className="m-0 text-[0.85rem] leading-[1.4] text-[#5c564e]">
                       {desc}
