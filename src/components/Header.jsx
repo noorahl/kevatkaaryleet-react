@@ -22,8 +22,8 @@ const Header = () => {
   return (
     <>
       <header>
-        <div className="bg-[#f4901a] grid grid-cols-[1fr_auto_1fr] items-start max-[600px]:flex max-[600px]:flex-col max-[600px]:items-center *:text-white font-bold">
-          <div className="header-left flex flex-wrap items-center justify-self-start max-[600px]:justify-center">
+        <div className="bg-[#f4901a] grid grid-cols-[1fr_auto_1fr] items-start max-[750px]:flex max-[750px]:flex-col max-[750px]:items-center *:text-white font-bold">
+          <div className="header-left flex flex-wrap items-center justify-self-start max-[750px]:justify-center">
             <div className="relative m-2.5">
               <select
                 name="languages"
@@ -55,17 +55,17 @@ const Header = () => {
           </div>
 
           <div className="header-center flex flex-col items-center justify-self-center">
-            <div className="center-top m-2.5 text-4xl max-[600px]:text-3xl">
+            <div className="center-top m-2.5 text-4xl max-[750px]:text-3xl">
               <h1>Kevätkääryle</h1>
             </div>
             <nav>
-              <div className="hidden center-bottom m-2.5 text-2xl min-[601px]:flex justify-center gap-8">
+              <div className="hidden center-bottom m-2.5 text-2xl min-[751px]:flex justify-center gap-8">
                 <Link to="/">Koti</Link>
                 <Link to="/menu">Menu</Link>
                 <Link to="/contactInformation">Yhteystiedot</Link>
               </div>
 
-              <div className="min-[601px]:hidden flex flex-col items-center">
+              <div className="min-[751px]:hidden flex flex-col items-center">
                 <button
                   onClick={() => setIsOpen(!isOpen)}
                   className="bg-[#b86d14] rounded-xl mb-2.5 px-4 py-1 cursor-pointer"
@@ -135,7 +135,7 @@ const Header = () => {
               <>
                 <Link
                   to="/user"
-                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[750px]:hidden"
                 >
                   👤 {name}
                 </Link>
@@ -146,7 +146,7 @@ const Header = () => {
               <>
                 <Link
                   to="/login"
-                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[750px]:hidden"
                 >
                   Kirjaudu sisään
                 </Link>
@@ -158,14 +158,14 @@ const Header = () => {
                 <Link
                   to="/"
                   onClick={handleLogout}
-                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
+                  className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[750px]:hidden"
                 >
                   Kirjaudu ulos
                 </Link>
               </>
             )}
 
-            <button className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden">
+            <button className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[750px]:hidden">
               🛒
             </button>
           </div>
