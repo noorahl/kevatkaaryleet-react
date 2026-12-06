@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData.js';
 import {data, useNavigate} from 'react-router';
+import {useUserContext} from './contextHooks';
 
 const AUTH_API = import.meta.env.VITE_AUTH_API;
 
@@ -13,7 +14,6 @@ const ANNOUNCEMENT_API = import.meta.env.VITE_ANNOUNCEMENT_API;
 const MENU_API = import.meta.env.VITE_MENU_API;
 
 const USER_API = import.meta.env.VITE_USER_API;
-
 
 /**
  * Custom hook containing authentication-related API operations.
@@ -203,11 +203,15 @@ const useRestaurant = () => {
 
 const useAnnouncement = () => {
   const [announcementArray, setAnnouncementArray] = useState([]);
+  const {user} = useUserContext();
+  const restaurantId = user?.restaurant_id;
 
   useEffect(() => {
     const getAnnouncement = async () => {
       try {
-        const AnnouncementData = await fetchData(ANNOUNCEMENT_API + '/1');
+        const AnnouncementData = await fetchData(
+          ANNOUNCEMENT_API + '/' + restaurantId,
+        );
 
         setAnnouncementArray(AnnouncementData.data);
       } catch (error) {
@@ -243,7 +247,9 @@ const useAnnouncement = () => {
 
     await fetchData(ANNOUNCEMENT_API + '/1', fetchOptions);
 
-    const announcements = await fetchData(ANNOUNCEMENT_API + '/1');
+    const announcements = await fetchData(
+      ANNOUNCEMENT_API + '/' + restaurantId,
+    );
 
     setAnnouncementArray(announcements.data);
   };
@@ -264,11 +270,13 @@ const useAnnouncement = () => {
 
 const useMenu = () => {
   const [menuArray, setMenuArray] = useState([]);
+  const {user} = useUserContext();
+  const restaurantId = user?.restaurant_id;
 
   useEffect(() => {
     const getMenu = async () => {
       try {
-        const menuData = await fetchData(MENU_API + '/1');
+        const menuData = await fetchData(MENU_API + '/' + restaurantId);
 
         setMenuArray(menuData.data);
       } catch (error) {
@@ -284,7 +292,10 @@ const useMenu = () => {
       method: 'DELETE',
     };
 
-    await fetchData(MENU_API + '/1/food/' + foodId, fetchOptions);
+    await fetchData(
+      MENU_API + '/' + restaurantId + '/food/' + foodId,
+      fetchOptions,
+    );
 
     setMenuArray(menuArray.filter((food) => food.food_id !== foodId));
   };
@@ -295,9 +306,9 @@ const useMenu = () => {
       body: formData,
     };
 
-    await fetchData(MENU_API + '/1', fetchOptions);
+    await fetchData(MENU_API + '/' + restaurantId, fetchOptions);
 
-    const foods = await fetchData(MENU_API + '/1');
+    const foods = await fetchData(MENU_API + '/' + restaurantId);
 
     setMenuArray(foods.data);
   };
