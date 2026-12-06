@@ -29,6 +29,7 @@ const App = () => {
                   element={<ContactInformation />}
                 />
                 <Route path="/user" element={<UserView />} />
+              </Route>
 
               <Route path="/admin">
                 <Route path="login" element={<Login />} />
