@@ -1,5 +1,11 @@
 import {useState} from 'react';
-import {useMenu} from '../hooks/apiHooks';
+import {useMenu} from '../../hooks/apiHooks';
+
+/**
+ * Component for adding new menu items.
+ *
+ * @returns Menu item form.
+ */
 
 const AddMenu = () => {
   const {postMenu} = useMenu();
