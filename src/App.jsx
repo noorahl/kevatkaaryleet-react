@@ -29,11 +29,11 @@ const App = () => {
                   element={<ContactInformation />}
                 />
                 <Route path="/user" element={<UserView />} />
-              </Route>
 
-              <Route path="/admin">
-                <Route path="login" element={<Login />} />
-                <Route path="settings" element={<Settings />} />
+                <Route path="/admin">
+                  <Route path="login" element={<Login />} />
+                  <Route path="settings" element={<Settings />} />
+                </Route>
               </Route>
             </Routes>
           </RestaurantProvider>
