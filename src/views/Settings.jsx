@@ -38,6 +38,22 @@ const Settings = () => {
               Lisää ruokalistaan
             </button>
           </li>
+          <li>
+            <button
+              className="hover:underline font-bold p-1 text-xl"
+              onClick={() => setActiveView('discount')}
+            >
+              Tarjoukset
+            </button>
+          </li>
+          <li>
+            <button
+              className="hover:underline font-bold p-1 text-xl"
+              onClick={() => setActiveView('addDiscount')}
+            >
+              Lisää tarjous
+            </button>
+          </li>
 
           <li>
             <button
