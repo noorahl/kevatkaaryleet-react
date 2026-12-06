@@ -21,7 +21,7 @@ const App = () => {
           <RestaurantProvider>
             <Routes>
               <Route element={<Layout />}>
-                <Route path="/" element={<Home />}></Route>
+                <Route path="/" element={<Home />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/menu" element={<Menu />} />
                 <Route
@@ -30,9 +30,8 @@ const App = () => {
                 />
                 <Route path="/user" element={<UserView />} />
 
-              <Route path="/admin">
-                <Route path="login" element={<Login />} />
-                <Route path="settings" element={<Settings />} />
+                <Route path="/admin/login" element={<Login />} />
+                <Route path="/admin/settings" element={<Settings />} />
               </Route>
             </Routes>
           </RestaurantProvider>
