@@ -1,5 +1,15 @@
 import {SquarePen, Trash2} from 'lucide-react';
 
+/**
+ * Displays a single menu item card with update and delete buttons.
+ *
+ * @component
+ * @param {Object} props.item - Menu item data.
+ * @param {Function} props.onDelete - Callback for deleting a menu item.
+ * @param {Function} props.onUpdate - Callback for opening the update form.
+ * @returns Menu item card.
+ */
+
 const MenuCard = ({item, onDelete, onUpdate}) => {
   console.log(item.title);
 

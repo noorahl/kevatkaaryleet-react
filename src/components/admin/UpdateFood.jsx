@@ -1,5 +1,14 @@
 import {useEffect, useState} from 'react';
-import {useMenu} from '../hooks/apiHooks';
+import {useMenu} from '../../hooks/apiHooks';
+
+/**
+ * Component for updating an existing menu item.
+ *
+ * @component
+ * @param {Object} props.food - The food item being edited.
+ * @param {Function} props.onClose - Callback for returning to the menu view.
+ * @returns Food update form.
+ */
 
 const UpdateFood = ({food, onClose}) => {
   const {putMenu} = useMenu();

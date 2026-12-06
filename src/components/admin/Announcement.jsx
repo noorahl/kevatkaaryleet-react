@@ -1,5 +1,18 @@
 import {Trash2} from 'lucide-react';
 
+/**
+ * Displays a single announcement with its publication date and content.
+ *
+ * @component
+ * @param {Object} props - Component props.
+ * @param {Object} props.item - Announcement data.
+ * @param {number} props.item.announcement_id - Announcement ID.
+ * @param {string} props.item.content - Announcement content.
+ * @param {string} props.item.announcement_date - Announcement date.
+ * @param {Function} props.onDelete - Callback for deleting an announcement.
+ * @returns Announcement card.
+ */
+
 const Announcement = ({item, onDelete}) => {
   console.log(item.title);
 

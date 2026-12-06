@@ -1,7 +1,14 @@
 import {useState} from 'react';
-import {useMenu} from '../hooks/apiHooks';
+import {useMenu} from '../../hooks/apiHooks';
 import MenuCard from './MenuCard';
 import UpdateFood from './UpdateFood';
+
+/**
+ * Component for viewing, updating, and deleting restaurant menu items.
+ *
+ * @component
+ * @returns Menu management interface.
+ */
 
 const UpdateMenu = () => {
   const [activeView, setActiveView] = useState('appetizer');
