@@ -10,7 +10,7 @@ import Menu from './views/Menu';
 import ContactInformation from './views/ContactInformation';
 
 import Settings from './views/Settings';
-import UserView from './views/UserView';
+import ChangeUserView from './views/ChangeUserView';
 import {RestaurantProvider} from './contexts/restaurantContext';
 
 const App = () => {
@@ -28,14 +28,12 @@ const App = () => {
                   path="/contactInformation"
                   element={<ContactInformation />}
                 />
-                <Route path="/user" element={<UserView />} />
-
+                <Route path="/user" element={<ChangeUserView />} />
 
                 <Route path="/admin">
                   <Route path="login" element={<Login />} />
                   <Route path="settings" element={<Settings />} />
                 </Route>
-
               </Route>
             </Routes>
           </RestaurantProvider>

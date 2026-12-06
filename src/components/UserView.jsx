@@ -1,8 +1,8 @@
-import {Link} from 'react-router';
-import UserEditForm from '../components/UserEditForm.jsx';
-import ShowLiked from '../components/ShowLiked.jsx';
-import {useUserContext} from '../hooks/contextHooks.js';
+import {useUserContext} from '../hooks/contextHooks';
 import {useState} from 'react';
+import {Link} from 'react-router';
+import UserEditForm from './UserEditForm';
+import ShowLiked from './ShowLiked';
 
 const UserView = () => {
   const {user, handleLogout} = useUserContext();
