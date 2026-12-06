@@ -1,7 +1,9 @@
 import {useEffect, useMemo, useState} from 'react';
+import {useRestaurant} from '../contexts/restaurantContext';
 
 const DEFAULT_MENU_API_URL = 'http://127.0.0.1:3000/api/v1/menu/1';
-const MENU_API_URL = import.meta.env.VITE_MENU_API || DEFAULT_MENU_API_URL;
+const RAW_MENU_API = import.meta.env.VITE_MENU_API || DEFAULT_MENU_API_URL;
+const MENU_BASE_URL = RAW_MENU_API.replace(/\/\d+\/?$/, '');
 
 function getImageBaseUrl(menuApiUrl) {
   try {
@@ -11,41 +13,8 @@ function getImageBaseUrl(menuApiUrl) {
   }
 }
 
-const IMAGE_BASE_URL = getImageBaseUrl(MENU_API_URL);
+const IMAGE_BASE_URL = getImageBaseUrl(MENU_BASE_URL);
 
-/**
- * A menu item returned by the menu API.
- *
- * @typedef {Object} MenuFood
- * @property {number|string} [food_id] Unique identifier for the dish.
- * @property {number|string} [category_id] Identifier used to group the dish.
- * @property {string} [category_name_fi] Finnish category name.
- * @property {string} [category_name_eng] English category name.
- * @property {string} [name_fi] Finnish dish name.
- * @property {string} [name_eng] English dish name.
- * @property {string} [name] Fallback dish name.
- * @property {string} [description_fi] Finnish dish description.
- * @property {string} [description_eng] English dish description.
- * @property {string} [description] Fallback dish description.
- * @property {string} [image_url] Optional dish image URL.
- * @property {Array<string>} [restrictions] Dietary restriction codes.
- */
-
-/**
- * A category containing dishes from the menu.
- *
- * @typedef {Object} MenuCategory
- * @property {number|string} categoryId Identifier for the category.
- * @property {string} name Category display name.
- * @property {Array<MenuFood>} dishes Dishes belonging to the category.
- */
-
-/**
- * Groups menu items by category and supplies category display names.
- *
- * @param {Array<MenuFood>} foods Menu items to group.
- * @returns {Array<MenuCategory>} Menu categories in API result order.
- */
 function groupByCategory(foods) {
   const categories = new Map();
 
@@ -67,16 +36,8 @@ function groupByCategory(foods) {
   return Array.from(categories.values());
 }
 
-/**
- * Displays the menu, supports dietary filtering, favorites, and basket quantities.
- *
- * The component loads menu data from {@link API_URL} whenever the selected
- * dietary restriction changes.
- *
- * @component
- * @returns {JSX.Element} Menu view with category navigation and dish cards.
- */
 export default function MenuView() {
+  const {selectedRestaurantId} = useRestaurant();
   const [restriction, setRestriction] = useState('');
   const [foods, setFoods] = useState([]);
   const [status, setStatus] = useState('Ladataan ruokalistaa...');
@@ -90,7 +51,7 @@ export default function MenuView() {
       setStatus('Ladataan ruokalistaa...');
       setFoods([]);
 
-      const url = new URL(MENU_API_URL);
+      const url = new URL(`${MENU_BASE_URL}/${selectedRestaurantId}`);
       if (restriction) {
         url.searchParams.set('restriction', restriction);
       }
@@ -106,7 +67,12 @@ export default function MenuView() {
           return;
         }
 
-        const list = Array.isArray(payload.data) ? payload.data : [];
+        const list = Array.isArray(payload)
+          ? payload
+          : Array.isArray(payload.data)
+            ? payload.data
+            : [];
+
         if (list.length === 0) {
           setStatus('Valinnalla ei löytynyt ruokia.');
           return;
@@ -126,16 +92,10 @@ export default function MenuView() {
     return () => {
       ignore = true;
     };
-  }, [restriction]);
+  }, [selectedRestaurantId, restriction]);
 
   const categories = useMemo(() => groupByCategory(foods), [foods]);
 
-  /**
-   * Adds or removes a dish from the favorite set.
-   *
-   * @param {number|string} foodId Identifier of the dish.
-   * @returns {void}
-   */
   function toggleFavorite(foodId) {
     setFavorites((prev) => {
       const next = new Set(prev);
@@ -148,13 +108,6 @@ export default function MenuView() {
     });
   }
 
-  /**
-   * Updates the basket quantity for a dish.
-   *
-   * @param {number|string} foodId Identifier of the dish.
-   * @param {number} delta Positive or negative quantity change.
-   * @returns {void}
-   */
   function changeQuantity(foodId, delta) {
     setQuantities((prev) => {
       const next = new Map(prev);
@@ -170,12 +123,6 @@ export default function MenuView() {
     });
   }
 
-  /**
-   * Removes a dish completely from the basket quantities.
-   *
-   * @param {number|string} foodId Identifier of the dish.
-   * @returns {void}
-   */
   function removeQuantity(foodId) {
     setQuantities((prev) => {
       const next = new Map(prev);
@@ -243,7 +190,7 @@ export default function MenuView() {
                 : [];
 
               return (
-                <article key={id ?? title}>
+                <article key={id ?? title} data-food-id={id}>
                   <div className="relative h-[180px] w-full overflow-hidden rounded-lg bg-[#9e9384]">
                     {dish.image_url && (
                       <img
@@ -259,8 +206,8 @@ export default function MenuView() {
 
                     <button
                       type="button"
-                      className={`absolute top-[0.7rem] left-3 cursor-pointer border-0 bg-transparent p-0 text-[1.35rem] leading-none text-white ${
-                        isFav ? 'text-[#f39c12]' : ''
+                      className={`absolute top-[0.7rem] left-3 cursor-pointer border-0 bg-transparent p-0 text-[1.35rem] leading-none ${
+                        isFav ? 'text-[#f39c12]' : 'text-white'
                       }`}
                       onClick={() => toggleFavorite(id)}
                       aria-label="Suosikki"
