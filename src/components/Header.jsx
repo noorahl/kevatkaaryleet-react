@@ -17,8 +17,6 @@ const Header = () => {
     setIsOpen(false);
   }
 
-  console.log('Header user:', user);
-
   const name = user?.username;
 
   return (
