@@ -12,6 +12,9 @@ import ContactInformation from './views/ContactInformation';
 import Settings from './views/Settings';
 import ChangeUserView from './views/ChangeUserView';
 import {RestaurantProvider} from './contexts/restaurantContext';
+import CartView from './views/CartView';
+import OrderStatusView from './views/OrderStatusView';
+import { CartProvider } from './contexts/cartContext';
 
 const App = () => {
   return (
@@ -19,23 +22,27 @@ const App = () => {
       <UserRoleProvider>
         <UserProvider>
           <RestaurantProvider>
-            <Routes>
-              <Route element={<Layout />}>
-                <Route path="/" element={<Home />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/menu" element={<Menu />} />
-                <Route
-                  path="/contactInformation"
-                  element={<ContactInformation />}
-                />
-                <Route path="/user" element={<ChangeUserView />} />
+            <CartProvider>
+              <Routes>
+                <Route element={<Layout />}>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/menu" element={<Menu />} />
+                  <Route
+                    path="/contactInformation"
+                    element={<ContactInformation />}
+                  />
+                  <Route path="/user" element={<ChangeUserView />} />
+                  <Route path="/cart" element={<CartView />} />
+                  <Route path="/order-status" element={<OrderStatusView />} />
 
-                <Route path="/admin">
-                  <Route path="login" element={<Login />} />
-                  <Route path="settings" element={<Settings />} />
+                  <Route path="/admin">
+                    <Route path="login" element={<Login />} />
+                    <Route path="settings" element={<Settings />} />
                 </Route>
-              </Route>
-            </Routes>
+                </Route>
+              </Routes>
+            </CartProvider>
           </RestaurantProvider>
         </UserProvider>
       </UserRoleProvider>
