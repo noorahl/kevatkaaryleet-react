@@ -21,6 +21,7 @@ const UserProvider = ({children}) => {
       if (location.pathname.includes('/admin')) {
         userData = await postAdminLogin(credentials);
         setUserRole('admin');
+        navigate('/admin/settings');
       } else {
         userData = await postLogin(credentials);
         setUserRole('user');

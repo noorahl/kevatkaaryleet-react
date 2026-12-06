@@ -30,8 +30,12 @@ const App = () => {
                 />
                 <Route path="/user" element={<UserView />} />
 
-                <Route path="/admin/login" element={<Login />} />
-                <Route path="/admin/settings" element={<Settings />} />
+
+                <Route path="/admin">
+                  <Route path="login" element={<Login />} />
+                  <Route path="settings" element={<Settings />} />
+                </Route>
+
               </Route>
             </Routes>
           </RestaurantProvider>
