@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData.js';
 import {data, useNavigate} from 'react-router';
+import {useUserContext} from './contextHooks';
 
 const AUTH_API = import.meta.env.VITE_AUTH_API;
 
@@ -13,7 +14,6 @@ const ANNOUNCEMENT_API = import.meta.env.VITE_ANNOUNCEMENT_API;
 const MENU_API = import.meta.env.VITE_MENU_API;
 
 const USER_API = import.meta.env.VITE_USER_API;
-
 
 /**
  * Custom hook containing authentication-related API operations.
@@ -151,10 +151,12 @@ const useUser = () => {
 };
 
 /**
- * Custom hook for fetching restaurant data from the API.
+ * Custom hook for for managing restaurant contact information.
  *
- * @returns {{restaurantArray: Array<Object>}} Object containing
- * an array of restaurant data.
+ * @returns {{
+ *   restaurantArray: Array<Object>,
+ *   putRestaurant: (id: Number, inputs: Object) => Promise<Object>
+ * }}
  */
 
 const useRestaurant = () => {
@@ -189,13 +191,27 @@ const useRestaurant = () => {
   return {restaurantArray, putRestaurant};
 };
 
+/**
+ * Custom hook for managing restaurant announcements.
+ *
+ * @returns {{
+ *   announcementArray: Array<Object>,
+ *   deleteAnnouncement: (id: Number) => Promise<void>,
+ *   postAnnouncement: (inputs: Object) => Promise<void>
+ * }}
+ */
+
 const useAnnouncement = () => {
   const [announcementArray, setAnnouncementArray] = useState([]);
+  const {user} = useUserContext();
+  const restaurantId = user?.restaurant_id;
 
   useEffect(() => {
     const getAnnouncement = async () => {
       try {
-        const AnnouncementData = await fetchData(ANNOUNCEMENT_API + '/1');
+        const AnnouncementData = await fetchData(
+          ANNOUNCEMENT_API + '/' + restaurantId,
+        );
 
         setAnnouncementArray(AnnouncementData.data);
       } catch (error) {
@@ -231,7 +247,9 @@ const useAnnouncement = () => {
 
     await fetchData(ANNOUNCEMENT_API + '/1', fetchOptions);
 
-    const announcements = await fetchData(ANNOUNCEMENT_API + '/1');
+    const announcements = await fetchData(
+      ANNOUNCEMENT_API + '/' + restaurantId,
+    );
 
     setAnnouncementArray(announcements.data);
   };
@@ -239,13 +257,26 @@ const useAnnouncement = () => {
   return {announcementArray, deleteAnnouncement, postAnnouncement};
 };
 
+/**
+ * Custom hook for managing restaurant menu items.
+ *
+ * @returns {{
+ *   menuArray: Array<Object>,
+ *   deleteMenu: (foodId: Number) => Promise<void>,
+ *   postMenu: (formData: FormData) => Promise<void>,
+ *   putMenu: (foodId: Number, formData: FormData) => Promise<void>
+ * }}
+ */
+
 const useMenu = () => {
   const [menuArray, setMenuArray] = useState([]);
+  const {user} = useUserContext();
+  const restaurantId = user?.restaurant_id;
 
   useEffect(() => {
     const getMenu = async () => {
       try {
-        const menuData = await fetchData(MENU_API + '/1');
+        const menuData = await fetchData(MENU_API + '/' + restaurantId);
 
         setMenuArray(menuData.data);
       } catch (error) {
@@ -261,7 +292,10 @@ const useMenu = () => {
       method: 'DELETE',
     };
 
-    await fetchData(MENU_API + '/1/food/' + foodId, fetchOptions);
+    await fetchData(
+      MENU_API + '/' + restaurantId + '/food/' + foodId,
+      fetchOptions,
+    );
 
     setMenuArray(menuArray.filter((food) => food.food_id !== foodId));
   };
@@ -272,9 +306,9 @@ const useMenu = () => {
       body: formData,
     };
 
-    await fetchData(MENU_API + '/1', fetchOptions);
+    await fetchData(MENU_API + '/' + restaurantId, fetchOptions);
 
-    const foods = await fetchData(MENU_API + '/1');
+    const foods = await fetchData(MENU_API + '/' + restaurantId);
 
     setMenuArray(foods.data);
   };

@@ -1,5 +1,12 @@
 import {useEffect, useState} from 'react';
-import {useRestaurant} from '../hooks/apiHooks';
+import {useRestaurant} from '../../hooks/apiHooks';
+
+/**
+ * Component for viewing and updating restaurant contact information.
+ *
+ * @component
+ * @returns Restaurant contact information form.
+ */
 
 const UpdateContactInfo = () => {
   const {restaurantArray, putRestaurant} = useRestaurant();

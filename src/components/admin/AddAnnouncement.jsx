@@ -1,5 +1,14 @@
 import {useState} from 'react';
 
+/**
+ * Component for adding new announcements.
+ *
+ * @component
+ * @param {Object} props - Component props.
+ * @param {Function} props.postAnnouncement - Function for creating a new announcement.
+ * @returns Announcement form.
+ */
+
 const AddAnnouncement = ({postAnnouncement}) => {
   const [inputs, setInputs] = useState({
     title: '',

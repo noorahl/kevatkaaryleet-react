@@ -1,10 +1,17 @@
 import {useState} from 'react';
 import {useAnnouncement} from '../hooks/apiHooks';
-import Announcement from '../components/Announcement';
-import AddAnnouncement from '../components/AddAnnouncement';
-import UpdateContactInfo from '../components/UpdateContactInfo';
-import AddMenu from '../components/AddMenu';
-import UpdateMenu from '../components/UpdateMenu';
+import Announcement from '../components/admin/Announcement';
+import AddAnnouncement from '../components/admin/AddAnnouncement';
+import UpdateContactInfo from '../components/admin/UpdateContactInfo';
+import AddMenu from '../components/admin/AddMenu';
+import UpdateMenu from '../components/admin/UpdateMenu';
+
+/**
+ * Admin page for managing and updating restaurant settings.
+ *
+ * @component
+ * @returns Restaurant settings interface.
+ */
 
 const Settings = () => {
   const [activeView, setActiveView] = useState('menu');
