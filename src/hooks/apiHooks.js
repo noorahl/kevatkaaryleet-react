@@ -135,10 +135,12 @@ const useUser = () => {
 };
 
 /**
- * Custom hook for fetching restaurant data from the API.
+ * Custom hook for for managing restaurant contact information.
  *
- * @returns {{restaurantArray: Array<Object>}} Object containing
- * an array of restaurant data.
+ * @returns {{
+ *   restaurantArray: Array<Object>,
+ *   putRestaurant: (id: Number, inputs: Object) => Promise<Object>
+ * }}
  */
 
 const useRestaurant = () => {
@@ -172,6 +174,16 @@ const useRestaurant = () => {
 
   return {restaurantArray, putRestaurant};
 };
+
+/**
+ * Custom hook for managing restaurant announcements.
+ *
+ * @returns {{
+ *   announcementArray: Array<Object>,
+ *   deleteAnnouncement: (id: Number) => Promise<void>,
+ *   postAnnouncement: (inputs: Object) => Promise<void>
+ * }}
+ */
 
 const useAnnouncement = () => {
   const [announcementArray, setAnnouncementArray] = useState([]);
@@ -222,6 +234,17 @@ const useAnnouncement = () => {
   console.log(announcementArray);
   return {announcementArray, deleteAnnouncement, postAnnouncement};
 };
+
+/**
+ * Custom hook for managing restaurant menu items.
+ *
+ * @returns {{
+ *   menuArray: Array<Object>,
+ *   deleteMenu: (foodId: Number) => Promise<void>,
+ *   postMenu: (formData: FormData) => Promise<void>,
+ *   putMenu: (foodId: Number, formData: FormData) => Promise<void>
+ * }}
+ */
 
 const useMenu = () => {
   const [menuArray, setMenuArray] = useState([]);
