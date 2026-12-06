@@ -1,0 +1,145 @@
+import {useState} from 'react';
+import {useMenu} from '../hooks/apiHooks';
+import MenuCard from './MenuCard';
+import UpdateFood from './UpdateFood';
+
+const UpdateMenu = () => {
+  const [activeView, setActiveView] = useState('appetizer');
+  const {menuArray, deleteMenu} = useMenu();
+  const [selectedFood, setSelectedFood] = useState(null);
+
+  const appetizers = menuArray.filter((item) => item.category_id === 1);
+
+  const mainCourses = menuArray.filter((item) => item.category_id === 2);
+
+  const desserts = menuArray.filter((item) => item.category_id === 3);
+
+  const drinks = menuArray.filter((item) => item.category_id === 4);
+
+  return (
+    <div className=" ">
+      <div className="text-2xl font-bold text-[#ffffff]">
+        <ul className="flex justify-evenly w-full">
+          <li>
+            <button
+              className="hover:underline font-bold p-1 text-xl"
+              onClick={() => setActiveView('appetizer')}
+            >
+              Alkupalat
+            </button>
+          </li>
+          <li>
+            <button
+              className="hover:underline font-bold p-1 text-xl"
+              onClick={() => setActiveView('mainCourse')}
+            >
+              Pääruuat
+            </button>
+          </li>
+
+          <li>
+            <button
+              className="hover:underline font-bold p-1 text-xl"
+              onClick={() => setActiveView('dessert')}
+            >
+              Jälkiruuat
+            </button>
+          </li>
+          <li>
+            <button
+              className="hover:underline font-bold p-1 text-xl"
+              onClick={() => setActiveView('drink')}
+            >
+              Juomat
+            </button>
+          </li>
+        </ul>
+      </div>
+      <div className="">
+        <div className="flex-1">
+          {activeView === 'appetizer' && (
+            <div>
+              {selectedFood ? (
+                <UpdateFood
+                  food={selectedFood}
+                  onClose={() => setSelectedFood(null)}
+                />
+              ) : (
+                appetizers.map((item) => (
+                  <MenuCard
+                    key={item.food_id}
+                    item={item}
+                    onDelete={deleteMenu}
+                    onUpdate={setSelectedFood}
+                  />
+                ))
+              )}
+            </div>
+          )}
+
+          {activeView === 'mainCourse' && (
+            <div>
+              {selectedFood ? (
+                <UpdateFood
+                  food={selectedFood}
+                  onClose={() => setSelectedFood(null)}
+                />
+              ) : (
+                mainCourses.map((item) => (
+                  <MenuCard
+                    key={item.food_id}
+                    item={item}
+                    onDelete={deleteMenu}
+                    onUpdate={setSelectedFood}
+                  />
+                ))
+              )}
+            </div>
+          )}
+
+          {activeView === 'dessert' && (
+            <div>
+              {selectedFood ? (
+                <UpdateFood
+                  food={selectedFood}
+                  onClose={() => setSelectedFood(null)}
+                />
+              ) : (
+                desserts.map((item) => (
+                  <MenuCard
+                    key={item.food_id}
+                    item={item}
+                    onDelete={deleteMenu}
+                    onUpdate={setSelectedFood}
+                  />
+                ))
+              )}
+            </div>
+          )}
+
+          {activeView === 'drink' && (
+            <div>
+              {selectedFood ? (
+                <UpdateFood
+                  food={selectedFood}
+                  onClose={() => setSelectedFood(null)}
+                />
+              ) : (
+                drinks.map((item) => (
+                  <MenuCard
+                    key={item.food_id}
+                    item={item}
+                    onDelete={deleteMenu}
+                    onUpdate={setSelectedFood}
+                  />
+                ))
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default UpdateMenu;
