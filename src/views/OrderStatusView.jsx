@@ -57,7 +57,7 @@ export default function OrderStatusView({initialOrderId = ''}) {
   }
 
   return (
-    <section className="mx-auto max-w-lg rounded-2xl bg-[#9c8f82] p-6 text-white">
+    <section className="mx-auto my-6 max-w-lg rounded-2xl bg-[#9c8f82] p-6 text-white">
       <h1 className="mb-1 text-xl font-semibold">Seuraa tilausta</h1>
       <p className="mb-4 text-xs text-white/85">
         Syötä tilausnumero, jonka sait tilausvahvistuksen yhteydessä.

@@ -2,6 +2,22 @@ import {useNavigate, Link} from 'react-router';
 import {useState} from 'react';
 import {useUserContext} from '../hooks/contextHooks.js';
 import {useRestaurant} from '../contexts/restaurantContext';
+import {useCart} from '../contexts/cartContext';
+
+const CART_ICON_SRC = '/shopping-cart.svg';
+
+function CartBadge({count}) {
+  if (!count || count <= 0) return null;
+
+  return (
+    <span
+      aria-label={`${count} tuotetta ostoskorissa`}
+      className="ml-1.5 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-white px-1.5 text-xs leading-none font-bold text-[#b86d14]"
+    >
+      {count}
+    </span>
+  );
+}
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,6 +25,7 @@ const Header = () => {
   const {handleLogout, user} = useUserContext();
   const {restaurants, selectedRestaurantId, setSelectedRestaurantId} =
     useRestaurant();
+  const {totalItems} = useCart();
 
   const token = localStorage.getItem('token');
 
@@ -122,9 +139,16 @@ const Header = () => {
                     <Link
                       to="/cart"
                       onClick={() => setIsOpen(false)}
-                      className="mb-2.5"
+                      className="mb-2.5 inline-flex items-center gap-1.5"
                     >
-                      Ostoskori
+                      <img
+                        src={CART_ICON_SRC}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-5 w-5 brightness-0 invert"
+                      />
+                      <span>Ostoskori</span>
+                      <CartBadge count={totalItems} />
                     </Link>
                   </div>
                 )}
@@ -165,9 +189,15 @@ const Header = () => {
               type="button"
               onClick={() => navigation('/cart')}
               aria-label="Ostoskori"
-              className="p-1.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+              className="inline-flex items-center p-2 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
             >
-              🛒
+              <img
+                src={CART_ICON_SRC}
+                alt=""
+                aria-hidden="true"
+                className="h-5 w-5 brightness-0 invert"
+              />
+              <CartBadge count={totalItems} />
             </button>
           </div>
         </div>

@@ -1,20 +1,26 @@
-import {useMemo, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
+import {useNavigate} from 'react-router';
+import {useCart} from '../contexts/cartContext';
+import {useRestaurant} from '../contexts/restaurantContext';
+
+const ORDERS_API_URL =
+  import.meta.env.VITE_ORDERS_API || 'http://127.0.0.1:3000/api/v1/orders';
 
 const PAYMENT_METHODS = [
   {
     id: 'mobilepay',
     label: 'MobilePay',
-    detail: 'Maksa nopeasti puhelinnumerolla (simuloitu)',
+    detail: 'Maksa nopeasti puhelinnumerolla',
   },
   {
     id: 'card',
     label: 'Maksukortti (Visa / Mastercard)',
-    detail: 'Pankki- tai luottokortti (simuloitu)',
+    detail: 'Pankki- tai luottokortti',
   },
   {
     id: 'online-bank',
     label: 'Verkkopankki',
-    detail: 'Nordea, OP, Danske Bank, S-Pankki (simuloitu)',
+    detail: 'Nordea, OP, Danske Bank, S-Pankki',
   },
   {
     id: 'cash-pickup',
@@ -23,25 +29,38 @@ const PAYMENT_METHODS = [
   },
 ];
 
-/**
- * Shopping cart and simulated checkout view.
- * @param {{
- *   items?: Array<{ id: number|string, name: string, price: number, quantity: number }>,
- *   user?: { name?: string, full_name?: string, address?: string, street_address?: string, postal_code?: string, city?: string, phone?: string } | null,
- *   onUpdateQuantity?: (id: number|string, delta: number) => void,
- *   onClearCart?: () => void,
- *   onSubmitOrder?: (orderPayload: object) => Promise<void> | void,
- *   onGoToOrderHistory?: () => void,
- * }} props
- */
+function getItemId(item) {
+  return item?.food_id ?? item?.id;
+}
+
+function getItemName(item) {
+  return (
+    item?.name_fi || item?.name_eng || item?.name || `Tuote #${getItemId(item)}`
+  );
+}
+
 export default function CartView({
-  items = [],
-  user = null,
-  onUpdateQuantity,
-  onClearCart,
+  user: propUser = null,
   onSubmitOrder,
   onGoToOrderHistory,
 }) {
+  const navigate = useNavigate();
+  const {items, changeQuantity, clearCart} = useCart();
+  const {selectedRestaurantId} = useRestaurant();
+
+  // Safely read logged-in user from localStorage/context if not passed as prop
+  const user = useMemo(() => {
+    if (propUser) return propUser;
+    try {
+      const storedUser =
+        localStorage.getItem('user') ||
+        localStorage.getItem('kevatkaaryle_user');
+      return storedUser ? JSON.parse(storedUser) : null;
+    } catch {
+      return null;
+    }
+  }, [propUser]);
+
   const [customerName, setCustomerName] = useState('');
   const [address, setAddress] = useState('');
   const [postalCode, setPostalCode] = useState('');
@@ -64,6 +83,15 @@ export default function CartView({
       ),
     [items],
   );
+
+  useEffect(() => {
+    if (!user) return;
+    setCustomerName((prev) => prev || user.name || user.full_name || '');
+    setAddress((prev) => prev || user.address || user.street_address || '');
+    setPostalCode((prev) => prev || user.postal_code || user.zip || '');
+    setCity((prev) => prev || user.city || '');
+    setPhone((prev) => prev || user.phone || user.phone_number || '');
+  }, [user]);
 
   function handleAutofillFromProfile() {
     if (!user) return;
@@ -90,25 +118,61 @@ export default function CartView({
       return;
     }
 
+    const mappedItems = items.map((item) => ({
+      food_id: Number(getItemId(item)),
+      quantity: Number(item.quantity || 1),
+      price: Number(item.price || 0),
+    }));
+
+    const payload = {
+      userId: user?.user_id ?? user?.id ?? null,
+      restaurantId: Number(selectedRestaurantId || 1),
+      items: mappedItems,
+      totalPrice,
+      customerName: customerName.trim(),
+      address: address.trim(),
+      postalCode: postalCode.trim(),
+      city: city.trim(),
+      phone: phone.trim(),
+      paymentMethod,
+    };
+
     setSubmitting(true);
     try {
+      let createdOrder = null;
+
       if (onSubmitOrder) {
-        await onSubmitOrder({
-          items,
-          totalPrice,
-          customerName: customerName.trim(),
-          address: address.trim(),
-          postalCode: postalCode.trim(),
-          city: city.trim(),
-          phone: phone.trim(),
-          paymentMethod,
+        createdOrder = await onSubmitOrder(payload);
+      } else {
+        const res = await fetch(ORDERS_API_URL, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          credentials: 'include',
+          body: JSON.stringify(payload),
         });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.message || 'Tilauksen lähetys epäonnistui.');
+        }
+        createdOrder = data;
       }
 
-      if (onClearCart) {
-        onClearCart();
+      const orderId =
+        createdOrder?.order_id ??
+        createdOrder?.id ??
+        createdOrder?.order?.order_id ??
+        createdOrder?.order?.id ??
+        createdOrder?.data?.order_id ??
+        createdOrder?.data?.id;
+
+      if (orderId != null) {
+        localStorage.setItem('lastOrderId', String(orderId));
       }
+
+      clearCart();
       setOrderSubmitted(true);
+      navigate('/order-status');
     } catch (err) {
       setFormError(err?.message || 'Tilauksen lähetys epäonnistui.');
     } finally {
@@ -118,10 +182,11 @@ export default function CartView({
 
   if (orderSubmitted) {
     return (
-      <section className="mx-auto max-w-xl rounded-2xl bg-[#9c8f82] p-6 text-white">
+      <section className="mx-auto my-6 max-w-xl rounded-2xl bg-[#9c8f82] p-6 text-white">
         <h1 className="mb-2 text-2xl font-semibold">Kiitos tilauksesta!</h1>
         <p className="mb-5 text-sm leading-relaxed text-white/95">
-          Voit seurata tilauksesi kulkua sähköpostistasi tai tilaushistoriasta.
+          Voit seurata tilauksesi kulkua tilausseurannassa tai
+          tilaushistoriassa.
         </p>
         {onGoToOrderHistory && (
           <button
@@ -137,7 +202,7 @@ export default function CartView({
   }
 
   return (
-    <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+    <div className="mx-auto my-6 grid max-w-4xl gap-6 md:grid-cols-2">
       {/* Left column: Cart items */}
       <section className="rounded-2xl bg-[#9c8f82] p-5 text-white">
         <h1 className="mb-3 text-xl font-semibold">Ostoskori</h1>
@@ -147,45 +212,46 @@ export default function CartView({
         ) : (
           <>
             <ul className="flex flex-col gap-3">
-              {items.map((item) => (
-                <li
-                  key={item.id}
-                  className="flex items-center justify-between rounded-xl bg-[#dedad3] p-3 text-[#222222]"
-                >
-                  <div>
-                    <p className="font-semibold">{item.name}</p>
-                    <p className="text-xs text-[#444444]">
-                      {Number(item.price).toFixed(2)} € / kpl
-                    </p>
-                  </div>
+              {items.map((item) => {
+                const id = getItemId(item);
+                const name = getItemName(item);
 
-                  <div className="flex items-center gap-2">
-                    {onUpdateQuantity && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => onUpdateQuantity(item.id, -1)}
-                          className="h-7 w-7 rounded-lg bg-[#9c8f82] font-bold text-white"
-                          aria-label={`Vähennä ${item.name}`}
-                        >
-                          −
-                        </button>
-                        <span className="w-6 text-center text-sm font-semibold">
-                          {item.quantity}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => onUpdateQuantity(item.id, 1)}
-                          className="h-7 w-7 rounded-lg bg-[#9c8f82] font-bold text-white"
-                          aria-label={`Lisää ${item.name}`}
-                        >
-                          +
-                        </button>
-                      </>
-                    )}
-                  </div>
-                </li>
-              ))}
+                return (
+                  <li
+                    key={id ?? name}
+                    className="flex items-center justify-between rounded-xl bg-[#dedad3] p-3 text-[#222222]"
+                  >
+                    <div>
+                      <p className="font-semibold">{name}</p>
+                      <p className="text-xs text-[#444444]">
+                        {Number(item.price || 0).toFixed(2)} € / kpl
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => changeQuantity(id, -1)}
+                        className="h-7 w-7 rounded-lg bg-[#9c8f82] font-bold text-white"
+                        aria-label={`Vähennä ${name}`}
+                      >
+                        −
+                      </button>
+                      <span className="w-6 text-center text-sm font-semibold">
+                        {item.quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => changeQuantity(id, 1)}
+                        className="h-7 w-7 rounded-lg bg-[#9c8f82] font-bold text-white"
+                        aria-label={`Lisää ${name}`}
+                      >
+                        +
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
 
             <div className="mt-4 flex items-center justify-between border-t border-white/25 pt-3 text-base font-semibold">

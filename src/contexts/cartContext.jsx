@@ -5,8 +5,14 @@ const CART_STORAGE_KEY = 'kevatkaaryle_cart';
 
 const CartContext = createContext(null);
 
+function normalizeId(value) {
+  const num = Number(value);
+  return Number.isInteger(num) && num > 0 ? num : null;
+}
+
 export const CartProvider = ({children}) => {
   const {selectedRestaurantId} = useRestaurant();
+  const normalizedRestaurantId = normalizeId(selectedRestaurantId);
 
   const [cartState, setCartState] = useState(() => {
     try {
@@ -15,7 +21,7 @@ export const CartProvider = ({children}) => {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed.items)) {
           return {
-            restaurantId: parsed.restaurantId ?? selectedRestaurantId,
+            restaurantId: normalizeId(parsed.restaurantId),
             items: parsed.items,
           };
         }
@@ -23,18 +29,29 @@ export const CartProvider = ({children}) => {
     } catch {
       // Ignore malformed storage
     }
-    return {restaurantId: selectedRestaurantId, items: []};
+    return {restaurantId: null, items: []};
   });
 
-  // Reset cart if user switches restaurants
+  // Reset cart only when switching between two known, different restaurants
   useEffect(() => {
+    if (normalizedRestaurantId === null) return;
+
     setCartState((prev) => {
-      if (Number(prev.restaurantId) === Number(selectedRestaurantId)) {
+      if (prev.restaurantId === null) {
+        return {
+          restaurantId: normalizedRestaurantId,
+          items: prev.items,
+        };
+      }
+      if (prev.restaurantId === normalizedRestaurantId) {
         return prev;
       }
-      return {restaurantId: selectedRestaurantId, items: []};
+      return {
+        restaurantId: normalizedRestaurantId,
+        items: [],
+      };
     });
-  }, [selectedRestaurantId]);
+  }, [normalizedRestaurantId]);
 
   // Persist cart to localStorage
   useEffect(() => {
@@ -46,16 +63,20 @@ export const CartProvider = ({children}) => {
   }, [cartState]);
 
   function addItem(dish) {
-    const id = dish.food_id ?? dish.id;
+    const id = normalizeId(dish?.food_id ?? dish?.id);
+    if (id === null) return;
+
     setCartState((prev) => {
+      const activeRestaurantId = normalizedRestaurantId ?? prev.restaurantId;
       const existing = prev.items.find(
-        (item) => Number(item.food_id) === Number(id),
+        (item) => normalizeId(item.food_id) === id,
       );
+
       if (existing) {
         return {
-          ...prev,
+          restaurantId: activeRestaurantId,
           items: prev.items.map((item) =>
-            Number(item.food_id) === Number(id)
+            normalizeId(item.food_id) === id
               ? {...item, quantity: item.quantity + 1}
               : item,
           ),
@@ -63,7 +84,7 @@ export const CartProvider = ({children}) => {
       }
 
       return {
-        restaurantId: selectedRestaurantId,
+        restaurantId: activeRestaurantId,
         items: [
           ...prev.items,
           {
@@ -79,25 +100,30 @@ export const CartProvider = ({children}) => {
   }
 
   function changeQuantity(foodId, delta, dishFallback = null) {
+    const id = normalizeId(foodId);
+    const step = Number(delta);
+    if (id === null || !Number.isFinite(step) || step === 0) return;
+
     setCartState((prev) => {
+      const activeRestaurantId = normalizedRestaurantId ?? prev.restaurantId;
       const existing = prev.items.find(
-        (item) => Number(item.food_id) === Number(foodId),
+        (item) => normalizeId(item.food_id) === id,
       );
 
-      if (!existing && delta > 0 && dishFallback) {
+      if (!existing && step > 0 && dishFallback) {
         return {
-          restaurantId: selectedRestaurantId,
+          restaurantId: activeRestaurantId,
           items: [
             ...prev.items,
             {
-              food_id: foodId,
+              food_id: id,
               name_fi:
                 dishFallback.name_fi ||
                 dishFallback.name_eng ||
                 dishFallback.name ||
-                `Tuote #${foodId}`,
+                `Tuote #${id}`,
               price: Number(dishFallback.price || 0),
-              quantity: delta,
+              quantity: step,
             },
           ],
         };
@@ -105,38 +131,47 @@ export const CartProvider = ({children}) => {
 
       const nextItems = prev.items
         .map((item) =>
-          Number(item.food_id) === Number(foodId)
-            ? {...item, quantity: item.quantity + delta}
+          normalizeId(item.food_id) === id
+            ? {...item, quantity: item.quantity + step}
             : item,
         )
         .filter((item) => item.quantity > 0);
 
-      return {...prev, items: nextItems};
+      return {
+        restaurantId: activeRestaurantId,
+        items: nextItems,
+      };
     });
   }
 
   function removeItem(foodId) {
+    const id = normalizeId(foodId);
+    if (id === null) return;
+
     setCartState((prev) => ({
       ...prev,
-      items: prev.items.filter(
-        (item) => Number(item.food_id) !== Number(foodId),
-      ),
+      items: prev.items.filter((item) => normalizeId(item.food_id) !== id),
     }));
   }
 
   function clearCart() {
-    setCartState({restaurantId: selectedRestaurantId, items: []});
+    setCartState({restaurantId: normalizedRestaurantId, items: []});
   }
 
   const totalItems = useMemo(
-    () => cartState.items.reduce((sum, item) => sum + item.quantity, 0),
+    () =>
+      cartState.items.reduce(
+        (sum, item) => sum + Number(item.quantity || 0),
+        0,
+      ),
     [cartState.items],
   );
 
   const totalPrice = useMemo(
     () =>
       cartState.items.reduce(
-        (sum, item) => sum + Number(item.price || 0) * item.quantity,
+        (sum, item) =>
+          sum + Number(item.price || 0) * Number(item.quantity || 0),
         0,
       ),
     [cartState.items],

@@ -277,11 +277,16 @@ export default function MenuView() {
 
                           <button
                             type="button"
-                            className="h-8 cursor-pointer rounded-lg border-0 bg-white px-[0.55rem] text-[#1d1b18]"
+                            className="inline-flex h-8 cursor-pointer items-center justify-center rounded-lg border-0 bg-white px-[0.55rem] text-[#1d1b18]"
                             onClick={() => removeItem(id)}
                             aria-label="Poista"
                           >
-                            🗑
+                            <img
+                              src="/trash.svg"
+                              alt=""
+                              aria-hidden="true"
+                              className="h-4 w-4 object-contain"
+                            />
                           </button>
                         </>
                       )}
