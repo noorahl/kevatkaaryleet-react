@@ -1,6 +1,6 @@
 import {useUserContext} from '../hooks/contextHooks';
 import {useState} from 'react';
-import {Link} from 'react-router';
+import {Link, useLocation} from 'react-router';
 import UserEditForm from './UserEditForm';
 import ShowLiked from './ShowLiked';
 import UserDataView from './UserDataView';
@@ -13,9 +13,11 @@ import UserDataView from './UserDataView';
  */
 const UserView = () => {
   const {user, handleLogout} = useUserContext();
-  const [showForm, setShowForm] = useState(false);
+  const {state} = useLocation();
+  const openEditForm = state?.openEditForm === true;
+  const [showForm, setShowForm] = useState(openEditForm);
   const [showLiked, setShowLiked] = useState(false);
-  const [showUserData, setShowUserData] = useState(true);
+  const [showUserData, setShowUserData] = useState(!openEditForm);
 
   return (
     <>

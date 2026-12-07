@@ -7,6 +7,8 @@ import {useCart} from '../contexts/cartContext';
 
 const CART_ICON_SRC = '/shopping-cart.svg';
 const USER_ICON_SRC = '/user.svg';
+const NAV_LINK_CLASS =
+  "relative inline-block after:absolute after:bottom-[-0.3rem] after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-current after:content-[''] after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none";
 
 /**
  * Displays the number of items in the shopping cart.
@@ -108,10 +110,18 @@ const Header = () => {
             </div>
             <nav>
               <div className="center-bottom m-2 hidden justify-center gap-[clamp(0.75rem,1.5vw,2rem)] text-[clamp(1rem,1.6vw,1.5rem)] min-[1024px]:flex">
-                <Link to="/">Koti</Link>
-                <Link to="/menu">Menu</Link>
-                <Link to="/order-status">Seuraa tilausta</Link>
-                <Link to="/contactInformation">Yhteystiedot</Link>
+                <Link to="/" className={NAV_LINK_CLASS}>
+                  Koti
+                </Link>
+                <Link to="/menu" className={NAV_LINK_CLASS}>
+                  Menu
+                </Link>
+                <Link to="/order-status" className={NAV_LINK_CLASS}>
+                  Seuraa tilausta
+                </Link>
+                <Link to="/contactInformation" className={NAV_LINK_CLASS}>
+                  Yhteystiedot
+                </Link>
               </div>
 
               <div className="flex flex-col items-center min-[1024px]:hidden">
@@ -142,21 +152,34 @@ const Header = () => {
 
                 {isOpen && (
                   <div className="mt-2 flex w-full flex-col items-center gap-3 pb-2 text-center text-lg font-bold sm:text-xl">
-                    <Link to="/" onClick={() => setIsOpen(false)}>
+                    <Link
+                      to="/"
+                      onClick={() => setIsOpen(false)}
+                      className={NAV_LINK_CLASS}
+                    >
                       Koti
                     </Link>
 
-                    <Link to="/menu" onClick={() => setIsOpen(false)}>
+                    <Link
+                      to="/menu"
+                      onClick={() => setIsOpen(false)}
+                      className={NAV_LINK_CLASS}
+                    >
                       Menu
                     </Link>
 
-                    <Link to="/order-status" onClick={() => setIsOpen(false)}>
+                    <Link
+                      to="/order-status"
+                      onClick={() => setIsOpen(false)}
+                      className={NAV_LINK_CLASS}
+                    >
                       Seuraa tilausta
                     </Link>
 
                     <Link
                       to="/contactInformation"
                       onClick={() => setIsOpen(false)}
+                      className={NAV_LINK_CLASS}
                     >
                       Yhteystiedot
                     </Link>
