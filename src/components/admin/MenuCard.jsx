@@ -11,8 +11,6 @@ import {SquarePen, Trash2} from 'lucide-react';
  */
 
 const MenuCard = ({item, onDelete, onUpdate}) => {
-  console.log(item.title);
-
   return (
     <div className=" bg-[#e7e6de] relative w-full p-2 rounded-4xl  mt-4 mb-7">
       <div className="pr-8 pt-4 pb-4 pl-4">

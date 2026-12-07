@@ -1,10 +1,12 @@
 import {useState} from 'react';
-import {useAnnouncement} from '../hooks/apiHooks';
+import {useAnnouncement, useDiscount} from '../hooks/apiHooks';
 import Announcement from '../components/admin/Announcement';
 import AddAnnouncement from '../components/admin/AddAnnouncement';
 import UpdateContactInfo from '../components/admin/UpdateContactInfo';
 import AddMenu from '../components/admin/AddMenu';
 import UpdateMenu from '../components/admin/UpdateMenu';
+import Discount from '../components/admin/Discount';
+import AddDiscount from '../components/admin/AddDiscount';
 
 /**
  * Admin page for managing and updating restaurant settings.
@@ -17,6 +19,7 @@ const Settings = () => {
   const [activeView, setActiveView] = useState('menu');
   const {announcementArray, deleteAnnouncement, postAnnouncement} =
     useAnnouncement();
+  const {discountArray, deleteDiscount, postDiscount} = useDiscount();
 
   return (
     <div className="m-10 bg-[#e7e6de] rounded-4xl max-w-[90%] mx-auto flex justify-center gap-16 p-10">
@@ -36,6 +39,22 @@ const Settings = () => {
               onClick={() => setActiveView('addMenu')}
             >
               Lisää ruokalistaan
+            </button>
+          </li>
+          <li>
+            <button
+              className="hover:underline font-bold p-1 text-xl"
+              onClick={() => setActiveView('discount')}
+            >
+              Tarjoukset
+            </button>
+          </li>
+          <li>
+            <button
+              className="hover:underline font-bold p-1 text-xl"
+              onClick={() => setActiveView('addDiscount')}
+            >
+              Lisää tarjous
             </button>
           </li>
 
@@ -80,6 +99,22 @@ const Settings = () => {
                 Lisää ruokalistaan
               </h2>
               <AddMenu />
+            </div>
+          )}
+
+          {activeView === 'discount' && (
+            <div>
+              <h2 className="text-2xl font-bold text-[#ffffff]">Alennukset</h2>
+              <Discount />
+            </div>
+          )}
+
+          {activeView === 'addDiscount' && (
+            <div>
+              <h2 className="text-2xl font-bold text-[#ffffff']">
+                Lisää alennus
+              </h2>
+              <AddDiscount postDiscount={postDiscount} />
             </div>
           )}
 
