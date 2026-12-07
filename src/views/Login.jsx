@@ -2,8 +2,11 @@ import {useState} from 'react';
 import LoginForm from '../components/LoginForm.jsx';
 import RegisterForm from '../components/RegisterForm.jsx';
 
-// TÄNNE JOS KÄYTTÄJÄ ON ADMIN NIIN POISTA REGISTER FORM JA VAIHDA LOGIN LOGIIKKAAN
-
+/**
+ * Displays the login and registration forms based on the user's role.
+ *
+ * @returns {JSX.Element} The login or registration page.
+ */
 function Login() {
   const userRole = location.pathname.includes('/admin') ? 'admin' : 'user';
 
