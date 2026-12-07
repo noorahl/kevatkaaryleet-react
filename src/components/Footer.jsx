@@ -1,6 +1,15 @@
 import {Link} from 'react-router';
 import {useState} from 'react';
 
+/**
+ * Displays the website footer with navigation links, social media links,
+ * and copyright information.
+ *
+ * The footer has separate desktop and mobile layouts. On mobile devices,
+ * navigation sections can be expanded or collapsed individually.
+ *
+ * @returns {JSX.Element} The responsive website footer.
+ */
 const Footer = () => {
   const [openSection, setOpenSection] = useState(null);
 
