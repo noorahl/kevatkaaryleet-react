@@ -1,11 +1,21 @@
 import {useStatus} from '../../hooks/apiHooks';
 import {useState, useEffect} from 'react';
 
+/**
+ * Displays a dropdown for filtering orders by status.
+ *
+ * @param {Object} props - Component props.
+ * @param {Function} props.onStatusChange - Callback triggered when the selected status changes.
+ * @returns {JSX.Element} The order status filter dropdown.
+ */
 const StatusOrderFilter = ({onStatusChange}) => {
   const [statuses, setStatuses] = useState([]);
 
   const {fetchStatus} = useStatus();
 
+  /**
+   * Fetches available order statuses and updates the statuses state.
+   */
   const getSelectStatusOptions = async () => {
     try {
       const data = await fetchStatus();
@@ -18,6 +28,9 @@ const StatusOrderFilter = ({onStatusChange}) => {
     }
   };
 
+  /**
+   * Fetches order statuses when the component mounts.
+   */
   useEffect(() => {
     getSelectStatusOptions();
   }, []);
