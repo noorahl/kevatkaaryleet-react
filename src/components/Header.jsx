@@ -8,6 +8,13 @@ import {useCart} from '../contexts/cartContext';
 const CART_ICON_SRC = '/shopping-cart.svg';
 const USER_ICON_SRC = '/user.svg';
 
+/**
+ * Displays the number of items in the shopping cart.
+ *
+ * @param {Object} props - Component props.
+ * @param {number} props.count - Number of items in the cart.
+ * @returns {JSX.Element|null} The cart badge or null if the cart is empty.
+ */
 function CartBadge({count}) {
   if (!count || count <= 0) return null;
 
@@ -21,6 +28,12 @@ function CartBadge({count}) {
   );
 }
 
+/**
+ * Displays the website header with navigation, restaurant selection,
+ * user authentication links, and shopping cart.
+ *
+ * @returns {JSX.Element} The header component.
+ */
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigation = useNavigate();
@@ -31,6 +44,12 @@ const Header = () => {
   const {totalItems} = useCart();
 
   const token = localStorage.getItem('token');
+
+  /**
+   * Updates the selected restaurant and closes the mobile menu.
+   *
+   * @param {React.ChangeEvent<HTMLSelectElement>} e - Select change event.
+   */
 
   function handleRestaurantChange(e) {
     setSelectedRestaurantId(Number(e.target.value));
