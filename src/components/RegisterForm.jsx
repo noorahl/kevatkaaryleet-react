@@ -62,8 +62,6 @@ const Register = () => {
       });
 
       setMessage(userData.message);
-
-      console.log('Register user data', userData);
     } catch (error) {
       console.log('Error: ', error);
     }
