@@ -1,10 +1,7 @@
 /**
  * Custom hook containing form validation functions.
  *
- * @returns {{
- *   validateLogin: (inputs: object) => object,
- *   validateRegister: (inputs: object) => object
- * }}
+ * @returns {Object} Form validation functions for login, registration, and user updates.
  */
 const useValidate = () => {
   const validateLogin = (inputs) => {
