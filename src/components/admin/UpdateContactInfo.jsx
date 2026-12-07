@@ -9,7 +9,7 @@ import {useRestaurant} from '../../hooks/apiHooks';
  */
 
 const UpdateContactInfo = () => {
-  const {restaurantArray, putRestaurant} = useRestaurant();
+  const {restaurant, putRestaurant} = useRestaurant();
 
   const [inputs, setInputs] = useState({
     name: '',
@@ -32,7 +32,7 @@ const UpdateContactInfo = () => {
     evt.preventDefault();
 
     try {
-      await putRestaurant(restaurantArray[0].restaurant_id, inputs);
+      await putRestaurant(restaurant.restaurant_id, inputs);
 
       alert('Yhteystiedot päivitetty');
     } catch (error) {
@@ -41,18 +41,18 @@ const UpdateContactInfo = () => {
   };
 
   useEffect(() => {
-    if (restaurantArray.length > 0) {
+    if (restaurant) {
       setInputs({
-        name: restaurantArray[0].name || '',
-        info_text_fi: restaurantArray[0].info_text_fi || '',
-        info_text_eng: restaurantArray[0].info_text_eng || '',
-        phone_number: restaurantArray[0].phone_number || '',
-        address: restaurantArray[0].address || '',
-        email: restaurantArray[0].email || '',
-        opening_hours: restaurantArray[0].opening_hours || '',
+        name: restaurant.name || '',
+        info_text_fi: restaurant.info_text_fi || '',
+        info_text_eng: restaurant.info_text_eng || '',
+        phone_number: restaurant.phone_number || '',
+        address: restaurant.address || '',
+        email: restaurant.email || '',
+        opening_hours: restaurant.opening_hours || '',
       });
     }
-  }, [restaurantArray]);
+  }, [restaurant]);
 
   return (
     <div>
