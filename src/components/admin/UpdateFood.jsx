@@ -16,6 +16,12 @@ const UpdateFood = ({food, onClose}) => {
 
   useEffect(() => {
     if (food) {
+      const restrictionMap = {
+        L: 1,
+        G: 2,
+        V: 3,
+      };
+
       setInputs({
         name_fi: food.name_fi || '',
         name_eng: food.name_eng || '',
@@ -24,7 +30,9 @@ const UpdateFood = ({food, onClose}) => {
         price: food.price || '',
         is_available: String(food.is_available),
         category_id: String(food.category_id),
-        restrictions: food.restrictions || [],
+        restrictions: (food.restrictions || [])
+          .map((restriction) => restrictionMap[restriction])
+          .filter((id) => id !== undefined),
       });
     }
   }, [food]);
@@ -188,6 +196,7 @@ const UpdateFood = ({food, onClose}) => {
               type="checkbox"
               name="Vegan"
               value="3"
+              checked={inputs.restrictions.includes(3)}
               onChange={handleRestrictionChange}
             />{' '}
             Vegaani{' '}
@@ -198,6 +207,7 @@ const UpdateFood = ({food, onClose}) => {
               type="checkbox"
               name="lactos-free"
               value="1"
+              checked={inputs.restrictions.includes(1)}
               onChange={handleRestrictionChange}
             />{' '}
             Laktoositon{' '}
@@ -208,6 +218,7 @@ const UpdateFood = ({food, onClose}) => {
               type="checkbox"
               name="gluten-free"
               value="2"
+              checked={inputs.restrictions.includes(2)}
               onChange={handleRestrictionChange}
             />{' '}
             Gluteeniton{' '}
