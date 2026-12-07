@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import {Link} from 'react-router';
 import {useRestaurant} from '../contexts/restaurantContext';
 import RestaurantInfoColumn from '../components/home/RestaurantInfoColumn';
 import DiscountsColumn from '../components/home/DiscountsColumn';
@@ -99,10 +100,27 @@ export default function Home() {
           loading={loadingRestaurants}
           error={restaurantError}
         />
-        <DiscountsColumn
-          restaurantId={selectedRestaurantId}
-          restaurantName={activeRestaurant?.name}
-        />
+        <div className="flex flex-col gap-5">
+          <DiscountsColumn
+            restaurantId={selectedRestaurantId}
+            restaurantName={activeRestaurant?.name}
+          />
+          <Link
+            to="/menu"
+            className="block w-full overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4901a]"
+          >
+            <img
+              src="/tilaa-nyt.jpg"
+              alt="Tilaa nyt – siirry ruokalistaan"
+              className="block h-auto w-full"
+            />
+          </Link>
+          <img
+            src="/ravintola.jpg"
+            alt="Ruoka Ravintola Kevätkääryleessä"
+            className="block h-auto w-full rounded-xl"
+          />
+        </div>
         <AnnouncementsColumn
           restaurantId={selectedRestaurantId}
           restaurantName={activeRestaurant?.name}
