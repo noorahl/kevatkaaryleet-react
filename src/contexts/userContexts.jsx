@@ -128,6 +128,57 @@ const UserProvider = ({children}) => {
     autoLogin();
   }, []);
 
+  // Automaattinen kirjautuminen
+  useEffect(() => {
+    const autoLogin = async () => {
+      handleAutoLogin();
+    };
+
+    autoLogin();
+  }, []);
+
+  // Automaattinen uloskirjautuminen 30 minuutin käyttämättömyyden jälkeen
+  useEffect(() => {
+    if (!user) return;
+
+    let timeout;
+
+    const resetTimer = () => {
+      clearTimeout(timeout);
+
+      timeout = setTimeout(
+        () => {
+          handleLogout();
+        },
+        30 * 60 * 1000,
+      );
+    };
+
+    const events = [
+      'mousemove',
+      'mousedown',
+      'keydown',
+      'scroll',
+      'touchstart',
+      'click',
+      'visibilitychange',
+    ];
+
+    events.forEach((event) => {
+      window.addEventListener(event, resetTimer);
+    });
+
+    resetTimer();
+
+    return () => {
+      clearTimeout(timeout);
+
+      events.forEach((event) => {
+        window.removeEventListener(event, resetTimer);
+      });
+    };
+  }, [user]);
+
   /**
    * Updates the current user's information and refreshes the user state.
    *
