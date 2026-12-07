@@ -15,6 +15,8 @@ const MENU_API = import.meta.env.VITE_MENU_API;
 
 const USER_API = import.meta.env.VITE_USER_API;
 
+const DISCOUNT_API = import.meta.env.VITE_DISCOUNT_API;
+
 /**
  * Custom hook containing authentication-related API operations.
  *
@@ -154,29 +156,51 @@ const useUser = () => {
  * Custom hook for for managing restaurant contact information.
  *
  * @returns {{
- *   restaurantArray: Array<Object>,
- *   putRestaurant: (id: Number, inputs: Object) => Promise<Object>
+ * restaurantArray: Array<Object>,
+ * restaurant: Object | null,
+ * putRestaurant: (id: Number, inputs: Object) => Promise<Object>
  * }}
  */
 
 const useRestaurant = () => {
   const [restaurantArray, setRestaurantArray] = useState([]);
+  const [restaurant, setRestaurant] = useState(null);
+
+  const {user} = useUserContext();
+  const restaurantId = user?.restaurant_id;
 
   useEffect(() => {
-    const getRestaurant = async () => {
+    const getRestaurants = async () => {
       try {
         const restaurantData = await fetchData(RESTAURANT_API);
-
         setRestaurantArray(restaurantData.data);
       } catch (error) {
         console.error('Ravintola datan haku epäonnistui');
       }
     };
 
-    getRestaurant();
+    getRestaurants();
   }, []);
 
-  const putRestaurant = async (id, inputs) => {
+  useEffect(() => {
+    if (!restaurantId) return;
+
+    const getRestaurant = async () => {
+      try {
+        const restaurantData = await fetchData(
+          RESTAURANT_API + '/' + restaurantId,
+        );
+
+        setRestaurant(restaurantData.data);
+      } catch (error) {
+        console.error('Ravintolan haku epäonnistui');
+      }
+    };
+
+    getRestaurant();
+  }, [restaurantId]);
+
+  const putRestaurant = async (restaurantId, inputs) => {
     const fetchOptions = {
       method: 'PUT',
       headers: {
@@ -185,10 +209,10 @@ const useRestaurant = () => {
       body: JSON.stringify(inputs),
     };
 
-    return await fetchData(RESTAURANT_API + '/' + id, fetchOptions);
+    return await fetchData(RESTAURANT_API + '/' + restaurantId, fetchOptions);
   };
 
-  return {restaurantArray, putRestaurant};
+  return {restaurantArray, restaurant, putRestaurant};
 };
 
 /**
@@ -212,7 +236,6 @@ const useAnnouncement = () => {
         const AnnouncementData = await fetchData(
           ANNOUNCEMENT_API + '/' + restaurantId,
         );
-
         setAnnouncementArray(AnnouncementData.data);
       } catch (error) {
         console.error('Tiedote datan haku epäonnistui');
@@ -220,7 +243,7 @@ const useAnnouncement = () => {
     };
 
     getAnnouncement();
-  }, []);
+  }, [restaurantId]);
 
   const deleteAnnouncement = async (id) => {
     const fetchOptions = {
@@ -245,7 +268,7 @@ const useAnnouncement = () => {
       body: JSON.stringify(inputs),
     };
 
-    await fetchData(ANNOUNCEMENT_API + '/1', fetchOptions);
+    await fetchData(ANNOUNCEMENT_API + '/' + restaurantId, fetchOptions);
 
     const announcements = await fetchData(
       ANNOUNCEMENT_API + '/' + restaurantId,
@@ -253,7 +276,6 @@ const useAnnouncement = () => {
 
     setAnnouncementArray(announcements.data);
   };
-  console.log(announcementArray);
   return {announcementArray, deleteAnnouncement, postAnnouncement};
 };
 
@@ -285,7 +307,7 @@ const useMenu = () => {
     };
 
     getMenu();
-  }, []);
+  }, [restaurantId]);
 
   const deleteMenu = async (foodId) => {
     const fetchOptions = {
@@ -321,8 +343,69 @@ const useMenu = () => {
 
     await fetchData(MENU_API + '/food/' + foodId, fetchOptions);
   };
-  console.log(menuArray);
   return {menuArray, deleteMenu, postMenu, putMenu};
 };
 
-export {useAuth, useUser, useRestaurant, useAnnouncement, useMenu};
+/**
+ * Custom hook for managing restaurant discounts.
+ *
+ * @returns {{
+ * discountArray: Array<Object>,
+ * deleteDiscount: (id: Number) => Promise<void>,
+ * postDiscount: (inputs: Object) => Promise<void>
+ * }}
+ */
+
+const useDiscount = () => {
+  const [discountArray, setDiscountArray] = useState([]);
+  const {user} = useUserContext();
+  const restaurantId = user?.restaurant_id;
+
+  useEffect(() => {
+    const getDiscount = async () => {
+      try {
+        const discountData = await fetchData(DISCOUNT_API + '/' + restaurantId);
+
+        setDiscountArray(discountData.data);
+      } catch (error) {
+        console.error('Alennus datan haku epäonnistui');
+      }
+    };
+
+    getDiscount();
+  }, [restaurantId]);
+
+  const deleteDiscount = async (id) => {
+    try {
+      await fetchData(DISCOUNT_API + '/' + id, {
+        method: 'DELETE',
+      });
+
+      setDiscountArray((prev) =>
+        prev.filter((discount) => discount.discount_id !== id),
+      );
+    } catch (error) {
+      console.error('Alennuksen poisto epäonnistui');
+    }
+  };
+
+  const postDiscount = async (inputs) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    await fetchData(DISCOUNT_API + '/' + restaurantId, fetchOptions);
+
+    const discounts = await fetchData(DISCOUNT_API + '/' + restaurantId);
+
+    setDiscountArray(discounts.data);
+  };
+
+  return {discountArray, deleteDiscount, postDiscount};
+};
+
+export {useAuth, useUser, useRestaurant, useAnnouncement, useMenu, useDiscount};
