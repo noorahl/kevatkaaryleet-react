@@ -26,7 +26,7 @@ const UpdateMenu = () => {
   return (
     <div className=" ">
       <div className="text-2xl font-bold text-[#ffffff]">
-        <ul className="flex justify-evenly w-full">
+        <ul className="flex flex-col sm:flex-row justify-evenly items-center w-full gap-2 sm:gap-0">
           <li>
             <button
               className="hover:underline font-bold p-1 text-xl"

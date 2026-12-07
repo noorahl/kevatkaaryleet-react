@@ -22,8 +22,8 @@ const Settings = () => {
   const {discountArray, deleteDiscount, postDiscount} = useDiscount();
 
   return (
-    <div className="m-10 bg-[#e7e6de] rounded-4xl max-w-[90%] mx-auto flex justify-center gap-16 p-10">
-      <div className="bg-[#9c9284] rounded-4xl p-8 w-1/4 max-w-[320px] min-h-[600px]">
+    <div className="m-10 bg-[#e7e6de] rounded-4xl max-w-[90%] mx-auto flex justify-center gap-16 p-10 flex-col md:flex-row">
+      <div className="bg-[#9c9284] rounded-3xl p-4 md:p-8 w-full md:w-1/4 md:max-w-[320px] min-h-0 md:min-h-[600px]">
         <ul>
           <li>
             <button
@@ -85,7 +85,7 @@ const Settings = () => {
           </li>
         </ul>
       </div>
-      <div className="bg-[#9c9284] rounded-4xl p-10 w-2/3 h-[600px] overflow-y-auto">
+      <div className="bg-[#9c9284] rounded-3xl p-5 md:p-10 w-full md:w-2/3 min-w-0 h-[600px] overflow-y-auto">
         <div className="flex-1">
           {activeView === 'menu' && (
             <div>
