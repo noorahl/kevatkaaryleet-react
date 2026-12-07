@@ -14,6 +14,21 @@ function getDiscountsUrl(restaurantId) {
   return `${apiRoot}/discounts/${restaurantId}`;
 }
 
+function formatDate(dateString) {
+  if (!dateString) return '';
+
+  const date = new Date(dateString);
+
+  if (Number.isNaN(date.getTime())) return dateString;
+
+  return new Intl.DateTimeFormat('fi-FI', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
+
 export default function DiscountsColumn({restaurantId, restaurantName}) {
   const [discounts, setDiscounts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -104,9 +119,9 @@ export default function DiscountsColumn({restaurantId, restaurantName}) {
             const title = item.title || item.title_fi || 'Tarjous';
             const detail =
               item.start_date && item.end_date
-                ? `Voimassa ${item.start_date} – ${item.end_date}`
+                ? `Voimassa ${formatDate(item.start_date)} – ${formatDate(item.end_date)}`
                 : item.end_date
-                  ? `Voimassa ${item.end_date} asti`
+                  ? `Voimassa ${formatDate(item.end_date)} asti`
                   : item.description_fi || item.description || '';
 
             return (
