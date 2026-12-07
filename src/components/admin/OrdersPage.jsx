@@ -47,27 +47,32 @@ const OrdersPage = ({selectedStatus}) => {
   console.log('selected status: ', selectedStatus);
 
   return (
-    <div className="">
+    <div
+      className={`p-5 mt-5 rounded-4xl ${orders.length > 0 ? 'bg-[#f4901a]' : ''}`}
+    >
       {orders.map((order) => (
-        <>
-          <div>
-            <h1>Tilaus #{order.order_id}</h1>
+        <div key={order.order_id}>
+          <div className="flex justify-between pt-2.5">
+            <h1 className="font-bold text-xl">Tilaus #{order.order_id}</h1>
             <p>{order.status_fi}</p>
           </div>
-          <p>{order.created_at}</p>
-          <h2>Asiakas</h2>
+          <p className="pb-2">{order.created_at}</p>
+
+          <h2 className="font-bold">Asiakas</h2>
           <p>{order.first_name}</p>
           <p> {order.last_name}</p>
           <p>{order.email}</p>
           <h2>Tilaus osoite</h2>
           <p>{order.delivery_address}</p>
-          <div>
-            <h2>Hinta</h2>
-            <p>{order.total_price}</p>
+
+          <div className="flex justify-between pt-2.5">
+            <h2 className="font-bold">Hinta</h2>
+            <p className="font-bold">{order.total_price}</p>
           </div>
-          <h2>Päivitä status</h2>
+
+          <h2 className="font-bold pt-2.5 pb-1">Päivitä status</h2>
           <UpdateStatus order={order} onStatusChange={handleUpdateStatus} />
-        </>
+        </div>
       ))}
     </div>
   );
