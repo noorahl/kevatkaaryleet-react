@@ -3,6 +3,13 @@ import {useOrder} from '../../hooks/apiHooks';
 import {useUserContext} from '../../hooks/contextHooks';
 import UpdateStatus from './UpdateStatus';
 
+/**
+ * Displays restaurant orders and allows the restaurant to update their status.
+ *
+ * @param {Object} props - Component props.
+ * @param {string} props.selectedStatus - Selected order status filter.
+ * @returns {JSX.Element} The restaurant orders page.
+ */
 const OrdersPage = ({selectedStatus}) => {
   const [orders, setOrders] = useState([]);
 
@@ -11,6 +18,10 @@ const OrdersPage = ({selectedStatus}) => {
   const {fetchAllOrdersOfRestaurant, fetchOrderByStatus, updateOrderStatus} =
     useOrder();
 
+  /**
+   * Fetches restaurant orders, optionally filtered by the selected status.
+   * Updates the orders state with the fetched data.
+   */
   const fetchDisplayRestaurants = async () => {
     try {
       const restaurantId = user.restaurant_id;
@@ -28,6 +39,12 @@ const OrdersPage = ({selectedStatus}) => {
     }
   };
 
+  /**
+   * Updates an order's status and refreshes the displayed orders.
+   *
+   * @param {number|string} orderId - The order ID.
+   * @param {number|string} statusId - The new status ID.
+   */
   const handleUpdateStatus = async (orderId, statusId) => {
     try {
       await updateOrderStatus(orderId, statusId);
@@ -38,6 +55,9 @@ const OrdersPage = ({selectedStatus}) => {
     }
   };
 
+  /**
+   * Fetches orders when the selected status or restaurant ID changes.
+   */
   useEffect(() => {
     if (user?.restaurant_id) {
       fetchDisplayRestaurants();
