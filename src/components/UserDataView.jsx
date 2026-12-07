@@ -1,5 +1,11 @@
 import {useUserContext} from '../hooks/contextHooks';
 
+/**
+ * Displays the logged-in user's information.
+ * Shows a loading message while user data is being fetched.
+ *
+ * @returns {JSX.Element} The user information component.
+ */
 const UserDataView = () => {
   const {user} = useUserContext();
 

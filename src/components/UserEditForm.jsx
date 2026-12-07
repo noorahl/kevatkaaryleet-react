@@ -3,6 +3,12 @@ import {useUserContext} from '../hooks/contextHooks';
 import {useValidate} from '../hooks/validation';
 import {useState} from 'react';
 
+/**
+ * Displays a form for editing the logged-in user's information.
+ * Validates the input and submits the updated user data.
+ *
+ * @returns {JSX.Element} The user edit form component.
+ */
 const UserEditForm = () => {
   const [errors, setErrors] = useState({});
   const [message, updateMessage] = useState();
@@ -21,6 +27,13 @@ const UserEditForm = () => {
 
   const {handleUpdateUser} = useUserContext();
 
+  /**
+   * Validates the updated user data and submits the changes.
+   * Removes empty fields before sending the update request.
+   * Updates the message state with the server response.
+   *
+   * @param {Object} formData - The form data containing the updated user information.
+   */
   const doPut = async (formData) => {
     try {
       const errorResponse = validateUpdateUser(formData);
