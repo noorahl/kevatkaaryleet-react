@@ -15,6 +15,10 @@ const MENU_API = import.meta.env.VITE_MENU_API;
 
 const USER_API = import.meta.env.VITE_USER_API;
 
+const ORDER_API = import.meta.env.VITE_ORDER_API;
+
+const STATUS_API = import.meta.env.VITE_STATUS_API;
+
 /**
  * Custom hook containing authentication-related API operations.
  *
@@ -326,9 +330,47 @@ const useMenu = () => {
 };
 
 const useOrder = () => {
-  const fetchOrderByStatus = (restauranId, statusId) => {};
+  const fetchOrderByStatus = async (restauranId, statusId) => {
+    const response = await fetchData(
+      ORDER_API + '/restaurant/' + restauranId + '/status/' + statusId,
+    );
 
-  return {fetchOrderByStatus};
+    return response.data;
+  };
+
+  const fetchAllOrdersOfRestaurant = async (restauranId) => {
+    const response = await fetchData(ORDER_API + '/restaurant/' + restauranId);
+
+    return response.data;
+  };
+
+  const updateOrderStatus = async (orderId, statusId) => {
+    const fetchOptions = {
+      method: 'PUT',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({statusId}),
+    };
+
+    await fetchData(ORDER_API + '/updateStatus/' + orderId, fetchOptions);
+  };
+
+  return {fetchOrderByStatus, fetchAllOrdersOfRestaurant, updateOrderStatus};
 };
 
-export {useAuth, useUser, useRestaurant, useAnnouncement, useMenu, useOrder};
+const useStatus = () => {
+  const fetchStatus = async () => {
+    return await fetchData(STATUS_API + '/');
+  };
+
+  return {fetchStatus};
+};
+
+export {
+  useAuth,
+  useUser,
+  useRestaurant,
+  useAnnouncement,
+  useMenu,
+  useOrder,
+  useStatus,
+};
