@@ -2,6 +2,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {Link} from 'react-router';
 import {useCart} from '../contexts/cartContext';
 import {useRestaurant} from '../contexts/restaurantContext';
+import {useUserContext} from '../hooks/contextHooks';
 
 const ORDERS_API_URL =
   import.meta.env.VITE_ORDERS_API || 'http://127.0.0.1:3000/api/v1/orders';
@@ -46,19 +47,8 @@ export default function CartView({
 }) {
   const {items, changeQuantity, clearCart} = useCart();
   const {selectedRestaurantId} = useRestaurant();
-
-  // Safely read logged-in user from localStorage/context if not passed as prop
-  const user = useMemo(() => {
-    if (propUser) return propUser;
-    try {
-      const storedUser =
-        localStorage.getItem('user') ||
-        localStorage.getItem('kevatkaaryle_user');
-      return storedUser ? JSON.parse(storedUser) : null;
-    } catch {
-      return null;
-    }
-  }, [propUser]);
+  const {user: contextUser} = useUserContext();
+  const user = propUser ?? contextUser;
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -141,7 +131,6 @@ export default function CartView({
     }));
 
     const payload = {
-      userId: user?.user_id ?? user?.id ?? null,
       restaurantId: Number(selectedRestaurantId || 1),
       items: mappedItems,
       totalPrice,
@@ -163,9 +152,21 @@ export default function CartView({
       if (onSubmitOrder) {
         createdOrder = await onSubmitOrder(payload);
       } else {
+        const token = localStorage.getItem('token');
+        if (user && !token) {
+          throw new Error(
+            'Kirjautuminen on vanhentunut. Kirjaudu uudelleen ennen tilaamista.',
+          );
+        }
+
+        const headers = {'Content-Type': 'application/json'};
+        if (token) {
+          headers.Authorization = `Bearer ${token}`;
+        }
+
         const res = await fetch(ORDERS_API_URL, {
           method: 'POST',
-          headers: {'Content-Type': 'application/json'},
+          headers,
           credentials: 'include',
           body: JSON.stringify(payload),
         });
