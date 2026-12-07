@@ -68,6 +68,8 @@ function Login() {
                   <img
                     src="/kirjaudu-sisaan.png"
                     alt="Kevätkääryleen raikas ruoka-annos"
+                    width="2576"
+                    height="1717"
                     className="mt-8 block h-auto w-full rounded-3xl"
                   />
                 </section>

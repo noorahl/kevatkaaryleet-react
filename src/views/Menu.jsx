@@ -213,6 +213,7 @@ export default function MenuView() {
     () => groupByCategory(visibleFoods),
     [visibleFoods],
   );
+  const priorityImageId = visibleFoods.find((food) => food.image_url)?.food_id;
 
   function toggleLikedFilter() {
     if (!user || !localStorage.getItem('token')) {
@@ -290,7 +291,7 @@ export default function MenuView() {
 
   return (
     <section
-      className="mx-auto my-6 box-content max-w-[1120px] rounded-[18px] bg-[#ece8e1] px-8 pt-6 pb-10 font-sans text-[#1d1b18]"
+      className="mx-auto my-6 box-content min-h-screen max-w-[1120px] rounded-[18px] bg-[#ece8e1] px-8 pt-6 pb-10 font-sans text-[#1d1b18]"
       aria-label="Ruokalista"
     >
       <nav
@@ -382,6 +383,8 @@ export default function MenuView() {
           <div className="grid grid-cols-1 gap-6 min-[601px]:grid-cols-2 min-[901px]:grid-cols-3">
             {cat.dishes.map((dish) => {
               const id = dish.food_id;
+              const isPriorityImage =
+                Boolean(dish.image_url) && id === priorityImageId;
               const qty = quantities.get(Number(id)) || 0;
               const normalizedId = Number(id);
               const isFav = favorites.has(normalizedId);
@@ -402,6 +405,9 @@ export default function MenuView() {
                             : `${IMAGE_BASE_URL}${dish.image_url}`
                         }
                         alt={title}
+                        loading={isPriorityImage ? 'eager' : 'lazy'}
+                        fetchPriority={isPriorityImage ? 'high' : undefined}
+                        decoding="async"
                         className="block h-full w-full object-cover"
                       />
                     )}

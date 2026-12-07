@@ -104,6 +104,8 @@ const Header = () => {
                 <img
                   src="/kevatkaaryle-logo.svg"
                   alt="Kevätkääryle"
+                  width="943"
+                  height="144"
                   className="h-auto w-[min(32rem,40vw)] max-[1023px]:w-[min(32rem,85vw)]"
                 />
               </h1>
