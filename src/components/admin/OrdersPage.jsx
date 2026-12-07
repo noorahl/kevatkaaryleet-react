@@ -56,7 +56,13 @@ const OrdersPage = ({selectedStatus}) => {
             <h1 className="font-bold text-xl">Tilaus #{order.order_id}</h1>
             <p>{order.status_fi}</p>
           </div>
-          <p className="pb-2">{order.created_at}</p>
+          <p className="pb-2">
+            {new Date(order.created_at).toLocaleDateString('fi-FI')}{' '}
+            {new Date(order.created_at).toLocaleTimeString('fi-FI', {
+              hour: '2-digit',
+              minute: '2-digit',
+            })}
+          </p>
 
           <h2 className="font-bold">Asiakas</h2>
           <p>{order.first_name}</p>
