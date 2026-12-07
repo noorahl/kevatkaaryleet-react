@@ -14,8 +14,6 @@ import {Trash2} from 'lucide-react';
  */
 
 const Announcement = ({item, onDelete}) => {
-  console.log(item.title);
-
   return (
     <div className="relative w-full p-2 mt-4 mb-7 font-bold text-[#ffffff]">
       <h3 className="text-xl pb-2">
