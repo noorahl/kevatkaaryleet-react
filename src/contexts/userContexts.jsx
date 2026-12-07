@@ -38,7 +38,7 @@ const UserProvider = ({children}) => {
       } else {
         userData = await postLogin(credentials);
         setUserRole('user');
-        navigate('/user');
+        navigate('/');
       }
       setUser(userData.user);
     } catch (e) {
@@ -47,7 +47,7 @@ const UserProvider = ({children}) => {
   };
 
   /**
-   * Registers a new user, retrieves their information, and navigates to the user page.
+   * Registers a new user, retrieves their information, and opens profile editing.
    *
    * @param {Object} registerData - New user registration data.
    * @returns {Promise<Object>} Registration response.
@@ -64,7 +64,7 @@ const UserProvider = ({children}) => {
 
       setUser(currentUser);
 
-      navigate('/user');
+      navigate('/user', {state: {openEditForm: true}});
 
       return registerResults;
     } catch (e) {

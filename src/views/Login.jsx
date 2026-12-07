@@ -58,15 +58,18 @@ function Login() {
                   <h2 className="font-bold text-2xl text-white">Jäsenedut</h2>
 
                   <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Integer ipsum ipsum, tempor non nisi ac, tristique bibendum
-                    ipsum.
+                    Etkö ole vielä jäsen? Liittymällä Kevätkääryleen jäseneksi
+                    voit nopeuttaa tilaamista tallentamalla suosikkiruokasi ja
+                    osoitetietosi. Saat myös sähköpostiisi kuukausittaisen
+                    kirjeen, joka on täynnä herkullisia uutisia ja maukkaita
+                    tarjouksia!
                   </p>
 
-                  <div className="grid grid-cols-2 gap-4 mt-8 max-[1200px]:grid-cols-none">
-                    <div className="bg-[#e7e6de] rounded-3xl h-44"></div>
-                    <div className="bg-[#e7e6de] rounded-3xl h-44"></div>
-                  </div>
+                  <img
+                    src="/kirjaudu-sisaan.png"
+                    alt="Kevätkääryleen raikas ruoka-annos"
+                    className="mt-8 block h-auto w-full rounded-3xl"
+                  />
                 </section>
               </>
             )}

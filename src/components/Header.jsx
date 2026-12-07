@@ -7,6 +7,8 @@ import {useCart} from '../contexts/cartContext';
 
 const CART_ICON_SRC = '/shopping-cart.svg';
 const USER_ICON_SRC = '/user.svg';
+const NAV_LINK_CLASS =
+  "relative inline-block after:absolute after:bottom-[-0.3rem] after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-current after:content-[''] after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none";
 
 /**
  * Displays the number of items in the shopping cart.
@@ -36,6 +38,7 @@ function CartBadge({count}) {
  */
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [language, setLanguage] = useState('fi');
   const navigation = useNavigate();
   const {handleLogout, user} = useUserContext();
   const {userRole} = useUserRoleContext();
@@ -61,28 +64,30 @@ const Header = () => {
   return (
     <>
       <header>
-        <div className="bg-[#f4901a] grid grid-cols-[1fr_auto_1fr] items-start max-[750px]:flex max-[750px]:flex-col max-[750px]:items-center *:text-white font-bold">
-          <div className="header-left flex flex-wrap items-center justify-self-start max-[750px]:justify-center">
-            <div className="relative m-2.5">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-3 bg-[#f4901a] px-4 py-3 font-bold *:text-white max-[1023px]:flex max-[1023px]:flex-col max-[1023px]:gap-2 max-[1023px]:px-3">
+          <div className="header-left flex min-w-0 flex-wrap items-center justify-self-start max-[1023px]:order-2 max-[1023px]:w-full max-[1023px]:justify-center">
+            <div className="relative m-1.5 max-[1023px]:hidden">
               <select
                 name="languages"
-                id="languages"
-                defaultValue="fi"
-                className="custom-select rounded-4xl bg-[#b86d14] py-1.5 pl-3 cursor-pointer"
+                id="desktop-language"
+                aria-label="Kieli"
+                value={language}
+                onChange={(e) => setLanguage(e.target.value)}
+                className="custom-select max-w-20 cursor-pointer rounded-4xl bg-[#b86d14] py-1.5 pl-3"
               >
                 <option value="fi">fi</option>
                 <option value="eng">eng</option>
               </select>
             </div>
 
-            <div className="relative m-2.5">
+            <div className="relative m-1.5 min-w-0">
               <select
                 name="restaurant"
                 id="restaurant"
                 aria-label="Valitse ravintola"
                 value={selectedRestaurantId}
                 onChange={handleRestaurantChange}
-                className="custom-select rounded-4xl bg-[#b86d14] py-1.5 pl-3 cursor-pointer"
+                className="custom-select max-w-[min(16rem,60vw)] cursor-pointer truncate rounded-4xl bg-[#b86d14] py-1.5 pl-3"
               >
                 {restaurants.map((r) => (
                   <option key={r.restaurant_id} value={r.restaurant_id}>
@@ -93,49 +98,88 @@ const Header = () => {
             </div>
           </div>
 
-          <div className="header-center flex flex-col items-center justify-self-center">
-            <div className="center-top m-2.5">
+          <div className="header-center flex min-w-0 flex-col items-center justify-self-center max-[1023px]:order-1 max-[1023px]:w-full">
+            <div className="center-top my-1">
               <h1>
                 <img
                   src="/kevatkaaryle-logo.svg"
                   alt="Kevätkääryle"
-                  className="h-auto w-[32rem] max-w-[90vw]"
+                  className="h-auto w-[min(32rem,40vw)] max-[1023px]:w-[min(32rem,85vw)]"
                 />
               </h1>
             </div>
             <nav>
-              <div className="hidden center-bottom m-2.5 text-2xl min-[751px]:flex justify-center gap-8">
-                <Link to="/">Koti</Link>
-                <Link to="/menu">Menu</Link>
-                <Link to="/order-status">Seuraa tilausta</Link>
-                <Link to="/contactInformation">Yhteystiedot</Link>
+              <div className="center-bottom m-2 hidden justify-center gap-[clamp(0.75rem,1.5vw,2rem)] text-[clamp(1rem,1.6vw,1.5rem)] min-[1024px]:flex">
+                <Link to="/" className={NAV_LINK_CLASS}>
+                  Koti
+                </Link>
+                <Link to="/menu" className={NAV_LINK_CLASS}>
+                  Menu
+                </Link>
+                <Link to="/order-status" className={NAV_LINK_CLASS}>
+                  Seuraa tilausta
+                </Link>
+                <Link to="/contactInformation" className={NAV_LINK_CLASS}>
+                  Yhteystiedot
+                </Link>
               </div>
 
-              <div className="min-[751px]:hidden flex flex-col items-center">
-                <button
-                  onClick={() => setIsOpen(!isOpen)}
-                  className="bg-[#b86d14] rounded-xl mb-2.5 px-4 py-1 cursor-pointer"
-                >
-                  {isOpen ? '✕' : '☰'}
-                </button>
+              <div className="flex flex-col items-center min-[1024px]:hidden">
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    aria-expanded={isOpen}
+                    aria-label={isOpen ? 'Sulje valikko' : 'Avaa valikko'}
+                    className="cursor-pointer rounded-xl bg-[#b86d14] px-4 py-1 text-xl"
+                  >
+                    {isOpen ? '✕' : '☰'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigation('/cart')}
+                    aria-label="Ostoskori"
+                    className="inline-flex cursor-pointer items-center rounded-xl bg-[#b86d14] p-2"
+                  >
+                    <img
+                      src={CART_ICON_SRC}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-5 w-5 brightness-0 invert"
+                    />
+                    <CartBadge count={totalItems} />
+                  </button>
+                </div>
 
                 {isOpen && (
-                  <div className="flex flex-col items-center gap-4 mt-4 font-bold text-2xl">
-                    <Link to="/" onClick={() => setIsOpen(false)}>
+                  <div className="mt-2 flex w-full flex-col items-center gap-3 pb-2 text-center text-lg font-bold sm:text-xl">
+                    <Link
+                      to="/"
+                      onClick={() => setIsOpen(false)}
+                      className={NAV_LINK_CLASS}
+                    >
                       Koti
                     </Link>
 
-                    <Link to="/menu" onClick={() => setIsOpen(false)}>
+                    <Link
+                      to="/menu"
+                      onClick={() => setIsOpen(false)}
+                      className={NAV_LINK_CLASS}
+                    >
                       Menu
                     </Link>
 
-                    <Link to="/order-status" onClick={() => setIsOpen(false)}>
+                    <Link
+                      to="/order-status"
+                      onClick={() => setIsOpen(false)}
+                      className={NAV_LINK_CLASS}
+                    >
                       Seuraa tilausta
                     </Link>
 
                     <Link
                       to="/contactInformation"
                       onClick={() => setIsOpen(false)}
+                      className={NAV_LINK_CLASS}
                     >
                       Yhteystiedot
                     </Link>
@@ -186,31 +230,30 @@ const Header = () => {
                       </Link>
                     )}
 
-                    <Link
-                      to="/cart"
-                      onClick={() => setIsOpen(false)}
-                      className="mb-2.5 inline-flex items-center gap-1.5"
-                    >
-                      <img
-                        src={CART_ICON_SRC}
-                        alt=""
-                        aria-hidden="true"
-                        className="h-5 w-5 brightness-0 invert"
-                      />
-                      <span>Ostoskori</span>
-                      <CartBadge count={totalItems} />
-                    </Link>
+                    <div className="flex items-center gap-2 text-base">
+                      <label htmlFor="mobile-language">Kieli:</label>
+                      <select
+                        name="languages"
+                        id="mobile-language"
+                        value={language}
+                        onChange={(e) => setLanguage(e.target.value)}
+                        className="custom-select cursor-pointer rounded-4xl bg-[#b86d14] py-1.5 pl-3"
+                      >
+                        <option value="fi">fi</option>
+                        <option value="eng">eng</option>
+                      </select>
+                    </div>
                   </div>
                 )}
               </div>
             </nav>
           </div>
 
-          <div className="header-right flex flex-col items-end justify-between">
+          <div className="header-right flex flex-wrap items-center justify-end gap-2 max-[1023px]:hidden">
             {token && name && (
               <Link
                 to="/user"
-                className="inline-flex items-center gap-1.5 p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-4xl bg-[#b86d14] px-2.5 py-1.5 transition-colors duration-300 hover:bg-[#96580f]"
               >
                 <img
                   src={USER_ICON_SRC}
@@ -225,7 +268,7 @@ const Header = () => {
             {!token && (
               <Link
                 to="/login"
-                className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+                className="cursor-pointer rounded-4xl bg-[#b86d14] px-2.5 py-1.5 transition-colors duration-300 hover:bg-[#96580f]"
               >
                 Kirjaudu sisään
               </Link>
@@ -235,7 +278,7 @@ const Header = () => {
               <Link
                 to="/"
                 onClick={handleLogout}
-                className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
+                className="cursor-pointer rounded-4xl bg-[#b86d14] px-2.5 py-1.5"
               >
                 Kirjaudu ulos
               </Link>
@@ -245,7 +288,7 @@ const Header = () => {
               <Link
                 to="/admin/login"
                 onClick={handleLogout}
-                className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
+                className="cursor-pointer rounded-4xl bg-[#b86d14] px-2.5 py-1.5"
               >
                 Kirjaudu ulos
               </Link>
@@ -255,7 +298,7 @@ const Header = () => {
               type="button"
               onClick={() => navigation('/cart')}
               aria-label="Ostoskori"
-              className="inline-flex items-center p-2 m-2.5 rounded-4xl bg-[#b86d14] hover:bg-[#96580f] transition-colors duration-300 cursor-pointer max-[600px]:hidden"
+              className="inline-flex cursor-pointer items-center rounded-4xl bg-[#b86d14] p-2 transition-colors duration-300 hover:bg-[#96580f]"
             >
               <img
                 src={CART_ICON_SRC}
