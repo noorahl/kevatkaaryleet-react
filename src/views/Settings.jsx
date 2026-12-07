@@ -5,6 +5,7 @@ import AddAnnouncement from '../components/admin/AddAnnouncement';
 import UpdateContactInfo from '../components/admin/UpdateContactInfo';
 import AddMenu from '../components/admin/AddMenu';
 import UpdateMenu from '../components/admin/UpdateMenu';
+import OrdersView from './OrdersView';
 
 /**
  * Admin page for managing and updating restaurant settings.
@@ -64,6 +65,15 @@ const Settings = () => {
               Yhteystiedot
             </button>
           </li>
+
+          <li>
+            <button
+              className="hover:underline font-bold p-1 text-xl"
+              onClick={() => setActiveView('orders')}
+            >
+              Tilaukset
+            </button>
+          </li>
         </ul>
       </div>
       <div className="bg-[#9c9284] rounded-4xl p-10 w-2/3 h-[600px] overflow-y-auto">
@@ -111,6 +121,13 @@ const Settings = () => {
             <div>
               <h2 className="text-2xl font-bold">Yhteystiedot</h2>
               <UpdateContactInfo />
+            </div>
+          )}
+
+          {activeView === 'orders' && (
+            <div>
+              <h2 className="text-2xl font-bold">Tilaukset</h2>
+              <OrdersView />
             </div>
           )}
         </div>
