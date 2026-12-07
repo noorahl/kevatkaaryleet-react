@@ -14,7 +14,7 @@ import ChangeUserView from './views/ChangeUserView';
 import {RestaurantProvider} from './contexts/restaurantContext';
 import CartView from './views/CartView';
 import OrderStatusView from './views/OrderStatusView';
-import { CartProvider } from './contexts/cartContext';
+import {CartProvider} from './contexts/cartContext';
 
 const App = () => {
   return (
@@ -39,7 +39,7 @@ const App = () => {
                   <Route path="/admin">
                     <Route path="login" element={<Login />} />
                     <Route path="settings" element={<Settings />} />
-                </Route>
+                  </Route>
                 </Route>
               </Routes>
             </CartProvider>
