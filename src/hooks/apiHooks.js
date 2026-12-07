@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData.js';
-import {data, useNavigate} from 'react-router';
+import {useNavigate} from 'react-router';
 import {useUserContext} from './contextHooks';
 
 const AUTH_API = import.meta.env.VITE_AUTH_API;
@@ -22,13 +22,9 @@ const STATUS_API = import.meta.env.VITE_STATUS_API;
 const DISCOUNT_API = import.meta.env.VITE_DISCOUNT_API;
 
 /**
- * Custom hook containing authentication-related API operations.
+ * Custom hook for authentication API operations.
  *
- * @returns {{
- * postUsernameCheck: (username: String) => Promise<Boolean>,
- * postLogin: (inputs: object) => Promise<Object>,
- * postRegister: (inputs: object) => Promise<object>,
- * }}
+ * @returns {Object} Authentication-related functions.
  */
 const useAuth = () => {
   const navigation = useNavigate();
@@ -110,12 +106,9 @@ const useAuth = () => {
 };
 
 /**
- * Custom hook containing user and admin-related API operations.
+ * Custom hook for user and admin API operations.
  *
- * @returns {{
- * getUserByToken: (token: String) => promise<Object>
- * getAdminByToken: (token: String) => promise<Object>
- * }}
+ * @returns {Object} User and admin-related functions.
  */
 const useUser = () => {
   const getUserByToken = async (token) => {
@@ -157,15 +150,10 @@ const useUser = () => {
 };
 
 /**
- * Custom hook for for managing restaurant contact information.
+ * Custom hook for managing restaurant information.
  *
- * @returns {{
- * restaurantArray: Array<Object>,
- * restaurant: Object | null,
- * putRestaurant: (id: Number, inputs: Object) => Promise<Object>
- * }}
+ * @returns {Object} Restaurant data and related functions.
  */
-
 const useRestaurant = () => {
   const [restaurantArray, setRestaurantArray] = useState([]);
   const [restaurant, setRestaurant] = useState(null);
@@ -222,13 +210,8 @@ const useRestaurant = () => {
 /**
  * Custom hook for managing restaurant announcements.
  *
- * @returns {{
- *   announcementArray: Array<Object>,
- *   deleteAnnouncement: (id: Number) => Promise<void>,
- *   postAnnouncement: (inputs: Object) => Promise<void>
- * }}
+ * @returns {Object} Announcement data and related functions.
  */
-
 const useAnnouncement = () => {
   const [announcementArray, setAnnouncementArray] = useState([]);
   const {user} = useUserContext();
@@ -288,14 +271,8 @@ const useAnnouncement = () => {
 /**
  * Custom hook for managing restaurant menu items.
  *
- * @returns {{
- *   menuArray: Array<Object>,
- *   deleteMenu: (foodId: Number) => Promise<void>,
- *   postMenu: (formData: FormData) => Promise<void>,
- *   putMenu: (foodId: Number, formData: FormData) => Promise<void>
- * }}
+ * @returns {Object} Menu data and related functions.
  */
-
 const useMenu = () => {
   const [menuArray, setMenuArray] = useState([]);
   const {user} = useUserContext();
@@ -357,13 +334,8 @@ const useMenu = () => {
 /**
  * Custom hook for managing restaurant discounts.
  *
- * @returns {{
- * discountArray: Array<Object>,
- * deleteDiscount: (id: Number) => Promise<void>,
- * postDiscount: (inputs: Object) => Promise<void>
- * }}
+ * @returns {Object} Discount data and related functions.
  */
-
 const useDiscount = () => {
   const [discountArray, setDiscountArray] = useState([]);
   const {user} = useUserContext();
@@ -418,6 +390,11 @@ const useDiscount = () => {
   return {discountArray, deleteDiscount, postDiscount};
 };
 
+/**
+ * Custom hook for managing restaurant orders.
+ *
+ * @returns {Object} Order-related functions.
+ */
 const useOrder = () => {
   const fetchOrderByStatus = async (restauranId, statusId) => {
     const response = await fetchData(
@@ -446,6 +423,11 @@ const useOrder = () => {
   return {fetchOrderByStatus, fetchAllOrdersOfRestaurant, updateOrderStatus};
 };
 
+/**
+ * Custom hook for fetching order statuses.
+ *
+ * @returns {Object} Status-related functions.
+ */
 const useStatus = () => {
   const fetchStatus = async () => {
     return await fetchData(STATUS_API + '/');
