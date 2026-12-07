@@ -5,6 +5,14 @@ import {useUserRoleContext} from '../hooks/contextHooks.js';
 
 const UserContext = createContext(null);
 
+/**
+ * Provides user authentication and account management functionality
+ * through context, including login, registration, logout, and user updates.
+ *
+ * @param {Object} props - Component props.
+ * @param {React.ReactNode} props.children - Child components.
+ * @returns {JSX.Element} The user context provider.
+ */
 const UserProvider = ({children}) => {
   const {userRole, setUserRole} = useUserRoleContext();
 
@@ -15,6 +23,11 @@ const UserProvider = ({children}) => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  /**
+   * Handles user or admin login and navigates to the appropriate page.
+   *
+   * @param {Object} credentials - Login credentials.
+   */
   const handleLogin = async (credentials) => {
     try {
       let userData;
@@ -33,6 +46,12 @@ const UserProvider = ({children}) => {
     }
   };
 
+  /**
+   * Registers a new user, retrieves their information, and navigates to the user page.
+   *
+   * @param {Object} registerData - New user registration data.
+   * @returns {Promise<Object>} Registration response.
+   */
   const handleRegister = async (registerData) => {
     try {
       const registerResults = await postRegister(registerData);
@@ -53,6 +72,9 @@ const UserProvider = ({children}) => {
     }
   };
 
+  /**
+   * Logs out the current user, clears local storage, and navigates to the home page.
+   */
   const handleLogout = () => {
     try {
       localStorage.clear();
@@ -64,6 +86,10 @@ const UserProvider = ({children}) => {
     }
   };
 
+  /**
+   * Automatically logs in the user using the stored authentication token.
+   * Retrieves user or admin information based on the current user role.
+   */
   const handleAutoLogin = async () => {
     try {
       const token = localStorage.getItem('token');
@@ -90,6 +116,10 @@ const UserProvider = ({children}) => {
     }
   };
 
+  /**
+   * Checks for an existing authentication token and attempts automatic login
+   * when the provider is mounted.
+   */
   useEffect(() => {
     const autoLogin = async () => {
       handleAutoLogin();
@@ -98,6 +128,12 @@ const UserProvider = ({children}) => {
     autoLogin();
   }, []);
 
+  /**
+   * Updates the current user's information and refreshes the user state.
+   *
+   * @param {Object} userData - The updated user information.
+   * @returns {Promise<Object>} The server response.
+   */
   const handleUpdateUser = async (userData) => {
     try {
       const token = localStorage.getItem('token');
