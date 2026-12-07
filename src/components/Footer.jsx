@@ -1,9 +1,20 @@
 import {Link} from 'react-router';
 import {useState} from 'react';
 
+/**
+ * Displays the website footer with navigation links and social media links.
+ * Shows a responsive layout with expandable sections on mobile screens.
+ *
+ * @returns {JSX.Element} The footer component.
+ */
 const Footer = () => {
   const [openSection, setOpenSection] = useState(null);
 
+  /**
+   * Toggles the visibility of a footer section.
+   *
+   * @param {string} section - The section to open or close.
+   */
   const toggleSection = (section) => {
     setOpenSection(openSection === section ? null : section);
   };
