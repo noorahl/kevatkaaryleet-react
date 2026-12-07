@@ -24,7 +24,10 @@ const StatusOrderFilter = ({onStatusChange}) => {
 
   return (
     <>
-      <select onChange={(event) => onStatusChange(event.target.value)}>
+      <select
+        onChange={(event) => onStatusChange(event.target.value)}
+        className="font-bold border rounded p-2 mt-2.5"
+      >
         <option value="">Kaikki tilaukset</option>
         {statuses.map((status) => (
           <option key={status.order_status_id} value={status.order_status_id}>
