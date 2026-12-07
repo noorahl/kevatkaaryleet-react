@@ -3,6 +3,12 @@ import {useForm} from '../hooks/formHooks.js';
 import {useUserContext} from '../hooks/contextHooks.js';
 import {useValidate} from '../hooks/validation.js';
 
+/**
+ * Displays the login form and handles user authentication.
+ * Validates the input fields before attempting to log in.
+ *
+ * @returns {JSX.Element} The login form component.
+ */
 const Login = () => {
   const [errors, setErrors] = useState();
 
@@ -15,6 +21,14 @@ const Login = () => {
 
   const {validateLogin} = useValidate();
 
+  /**
+   * Validates the login form data and attempts to log in the user.
+   * Updates the error state if validation fails.
+   *
+   * @param {Object} formData - The login form data.
+   * @param {string} formData.loginUsername - The entered username.
+   * @param {string} formData.loginPassword - The entered password.
+   */
   const doLogin = async (formData) => {
     const errorResponse = validateLogin(formData);
 
