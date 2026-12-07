@@ -235,6 +235,8 @@ const useAnnouncement = () => {
   const restaurantId = user?.restaurant_id;
 
   useEffect(() => {
+    if (!restaurantId) return;
+
     const getAnnouncement = async () => {
       try {
         const AnnouncementData = await fetchData(
@@ -300,6 +302,8 @@ const useMenu = () => {
   const restaurantId = user?.restaurant_id;
 
   useEffect(() => {
+    if (!restaurantId) return;
+
     const getMenu = async () => {
       try {
         const menuData = await fetchData(MENU_API + '/' + restaurantId);
@@ -366,6 +370,8 @@ const useDiscount = () => {
   const restaurantId = user?.restaurant_id;
 
   useEffect(() => {
+    if (!restaurantId) return;
+
     const getDiscount = async () => {
       try {
         const discountData = await fetchData(DISCOUNT_API + '/' + restaurantId);

@@ -109,6 +109,7 @@ const AddDiscount = ({postDiscount}) => {
           name="start_date"
           id="start_date"
           type="datetime-local"
+          required
           value={inputs.start_date}
           onChange={handleInputChange}
         />
@@ -120,6 +121,7 @@ const AddDiscount = ({postDiscount}) => {
           className="w-full p-2 rounded-4xl bg-[#e7e6de] border border-gray-400 mt-2 mb-7 "
           name="end_date"
           id="end_date"
+          required
           type="datetime-local"
           value={inputs.end_date}
           onChange={handleInputChange}
