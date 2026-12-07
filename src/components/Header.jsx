@@ -1,6 +1,7 @@
 import {useNavigate, Link} from 'react-router';
 import {useState} from 'react';
 import {useUserContext} from '../hooks/contextHooks.js';
+import {useUserRoleContext} from '../hooks/contextHooks.js';
 import {useRestaurant} from '../contexts/restaurantContext';
 import {useCart} from '../contexts/cartContext';
 
@@ -24,6 +25,7 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigation = useNavigate();
   const {handleLogout, user} = useUserContext();
+  const {userRole} = useUserRoleContext();
   const {restaurants, selectedRestaurantId, setSelectedRestaurantId} =
     useRestaurant();
   const {totalItems} = useCart();
@@ -135,9 +137,21 @@ const Header = () => {
                       </Link>
                     )}
 
-                    {token && (
+                    {token && userRole === 'user' && (
                       <Link
                         to="/"
+                        onClick={() => {
+                          setIsOpen(false);
+                          handleLogout();
+                        }}
+                      >
+                        Kirjaudu ulos
+                      </Link>
+                    )}
+
+                    {token && userRole === 'admin' && (
+                      <Link
+                        to="/admin/logout"
                         onClick={() => {
                           setIsOpen(false);
                           handleLogout();
@@ -192,9 +206,19 @@ const Header = () => {
               </Link>
             )}
 
-            {token && (
+            {token && userRole === 'user' && (
               <Link
                 to="/"
+                onClick={handleLogout}
+                className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
+              >
+                Kirjaudu ulos
+              </Link>
+            )}
+
+            {token && userRole === 'admin' && (
+              <Link
+                to="/admin/login"
                 onClick={handleLogout}
                 className="p-1.5 pl-2.5 pr-2.5 m-2.5 rounded-4xl bg-[#b86d14] cursor-pointer max-[600px]:hidden"
               >
