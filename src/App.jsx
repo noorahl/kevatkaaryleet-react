@@ -8,7 +8,7 @@ import {UserRoleProvider} from './contexts/userRoleContexts';
 import {RestaurantProvider} from './contexts/restaurantContext';
 import {CartProvider} from './contexts/cartContext';
 
-import Layout from './components/Layout';
+import Layout from './components/layout/Layout';
 
 // Lazy-loaded pages
 const Login = lazy(() => import('./views/login'));
