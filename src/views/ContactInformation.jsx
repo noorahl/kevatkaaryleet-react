@@ -18,6 +18,11 @@ const ContactInformation = () => {
         {restaurantArray.map((item) => (
           <ContactInfoCard key={item.restaurant_id} item={item} />
         ))}
+        <img
+          src="/kevatkaaryle-logo-card.svg"
+          alt="Kevätkääryle"
+          className="block h-auto w-full"
+        />
       </div>
     </div>
   );
