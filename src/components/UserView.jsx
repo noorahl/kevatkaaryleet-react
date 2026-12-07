@@ -5,6 +5,12 @@ import UserEditForm from './UserEditForm';
 import ShowLiked from './ShowLiked';
 import UserDataView from './UserDataView';
 
+/**
+ * Displays the user account page with navigation to personal information,
+ * editing user details, liked foods, and logout functionality.
+ *
+ * @returns {JSX.Element} The user account view component.
+ */
 const UserView = () => {
   const {user, handleLogout} = useUserContext();
   const [showForm, setShowForm] = useState(false);
