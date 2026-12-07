@@ -66,6 +66,8 @@ const UpdateFood = ({food, onClose}) => {
         formData.append('restrictions', restriction);
       });
 
+      formData.append('image_url', food.image_url);
+
       if (file) {
         formData.append('image', file);
       }
