@@ -1,20 +1,24 @@
 import './App.css';
 
+import {lazy, Suspense} from 'react';
 import {Route, BrowserRouter, Routes} from 'react-router';
+
 import {UserProvider} from './contexts/userContexts';
 import {UserRoleProvider} from './contexts/userRoleContexts';
-import Login from './views/login';
-import Layout from './components/Layout';
-import Home from './views/Home';
-import Menu from './views/Menu';
-import ContactInformation from './views/ContactInformation';
-
-import Settings from './views/Settings';
-import ChangeUserView from './views/ChangeUserView';
 import {RestaurantProvider} from './contexts/restaurantContext';
-import CartView from './views/CartView';
-import OrderStatusView from './views/OrderStatusView';
 import {CartProvider} from './contexts/cartContext';
+
+import Layout from './components/Layout';
+
+// Lazy-loaded pages
+const Login = lazy(() => import('./views/login'));
+const Home = lazy(() => import('./views/Home'));
+const Menu = lazy(() => import('./views/Menu'));
+const ContactInformation = lazy(() => import('./views/ContactInformation'));
+const Settings = lazy(() => import('./views/Settings'));
+const ChangeUserView = lazy(() => import('./views/ChangeUserView'));
+const CartView = lazy(() => import('./views/CartView'));
+const OrderStatusView = lazy(() => import('./views/OrderStatusView'));
 
 const App = () => {
   return (
@@ -23,25 +27,33 @@ const App = () => {
         <UserProvider>
           <RestaurantProvider>
             <CartProvider>
-              <Routes>
-                <Route element={<Layout />}>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/login" element={<Login />} />
-                  <Route path="/menu" element={<Menu />} />
-                  <Route
-                    path="/contactInformation"
-                    element={<ContactInformation />}
-                  />
-                  <Route path="/user" element={<ChangeUserView />} />
-                  <Route path="/cart" element={<CartView />} />
-                  <Route path="/order-status" element={<OrderStatusView />} />
+              <Suspense
+                fallback={
+                  <div className="flex min-h-screen items-center justify-center">
+                    <p>Loading...</p>
+                  </div>
+                }
+              >
+                <Routes>
+                  <Route element={<Layout />}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/menu" element={<Menu />} />
+                    <Route
+                      path="/contactInformation"
+                      element={<ContactInformation />}
+                    />
+                    <Route path="/user" element={<ChangeUserView />} />
+                    <Route path="/cart" element={<CartView />} />
+                    <Route path="/order-status" element={<OrderStatusView />} />
 
-                  <Route path="/admin">
-                    <Route path="login" element={<Login />} />
-                    <Route path="settings" element={<Settings />} />
+                    <Route path="/admin">
+                      <Route path="login" element={<Login />} />
+                      <Route path="settings" element={<Settings />} />
+                    </Route>
                   </Route>
-                </Route>
-              </Routes>
+                </Routes>
+              </Suspense>
             </CartProvider>
           </RestaurantProvider>
         </UserProvider>
