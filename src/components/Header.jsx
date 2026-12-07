@@ -73,8 +73,14 @@ const Header = () => {
           </div>
 
           <div className="header-center flex flex-col items-center justify-self-center">
-            <div className="center-top m-2.5 text-4xl max-[750px]:text-3xl">
-              <h1>Kevätkääryle</h1>
+            <div className="center-top m-2.5">
+              <h1>
+                <img
+                  src="/kevatkaaryle-logo.svg"
+                  alt="Kevätkääryle"
+                  className="h-auto w-[32rem] max-w-[90vw]"
+                />
+              </h1>
             </div>
             <nav>
               <div className="hidden center-bottom m-2.5 text-2xl min-[751px]:flex justify-center gap-8">
