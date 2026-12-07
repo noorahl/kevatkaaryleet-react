@@ -104,7 +104,7 @@ const Settings = () => {
 
           {activeView === 'discount' && (
             <div>
-              <h2 className="text-2xl font-bold text-[#ffffff]">Alennukset</h2>
+              <h2 className="text-2xl font-bold text-[#ffffff]">Tarjoukset</h2>
               <Discount />
             </div>
           )}
@@ -112,7 +112,7 @@ const Settings = () => {
           {activeView === 'addDiscount' && (
             <div>
               <h2 className="text-2xl font-bold text-[#ffffff']">
-                Lisää alennus
+                Lisää tarjous
               </h2>
               <AddDiscount postDiscount={postDiscount} />
             </div>
