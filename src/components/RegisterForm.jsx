@@ -4,6 +4,12 @@ import {useValidate} from '../hooks/validation.js';
 import {useUserContext} from '../hooks/contextHooks.js';
 import {useAuth} from '../hooks/apiHooks.js';
 
+/**
+ * Displays the registration form and handles new user registration.
+ * Validates the form data and checks username availability before registering.
+ *
+ * @returns {JSX.Element} The registration form component.
+ */
 const Register = () => {
   const {handleRegister} = useUserContext();
 
@@ -21,6 +27,15 @@ const Register = () => {
 
   const {validateRegister} = useValidate();
 
+  /**
+   * Validates the registration form data, checks username availability,
+   * and registers a new user.
+   *
+   * @param {Object} formData - The registration form data.
+   * @param {string} formData.registerUsername - The entered username.
+   * @param {string} formData.registerEmail - The entered email address.
+   * @param {string} formData.registerPassword - The entered password.
+   */
   const doRegister = async (formData) => {
     const errorResponse = validateRegister(formData);
 
