@@ -29,7 +29,7 @@ const UpdateMenu = () => {
         <ul className="flex justify-evenly w-full">
           <li>
             <button
-              className="hover:underline font-bold p-1 text-xl"
+              className="hover:underline font-bold p-1 text-2xl"
               onClick={() => setActiveView('appetizer')}
             >
               Alkupalat
@@ -37,7 +37,7 @@ const UpdateMenu = () => {
           </li>
           <li>
             <button
-              className="hover:underline font-bold p-1 text-xl"
+              className="hover:underline font-bold p-1 text-2xl"
               onClick={() => setActiveView('mainCourse')}
             >
               Pääruuat
@@ -46,7 +46,7 @@ const UpdateMenu = () => {
 
           <li>
             <button
-              className="hover:underline font-bold p-1 text-xl"
+              className="hover:underline font-bold p-1 text-2xl"
               onClick={() => setActiveView('dessert')}
             >
               Jälkiruuat
@@ -54,7 +54,7 @@ const UpdateMenu = () => {
           </li>
           <li>
             <button
-              className="hover:underline font-bold p-1 text-xl"
+              className="hover:underline font-bold p-1 text-2xl"
               onClick={() => setActiveView('drink')}
             >
               Juomat
