@@ -112,12 +112,16 @@ export default function Home() {
             <img
               src="/tilaa-nyt.jpg"
               alt="Tilaa nyt – siirry ruokalistaan"
+              width="2576"
+              height="1718"
               className="block h-auto w-full"
             />
           </Link>
           <img
             src="/ravintola.jpg"
             alt="Ruoka Ravintola Kevätkääryleessä"
+            width="2576"
+            height="1718"
             className="block h-auto w-full rounded-xl"
           />
         </div>
@@ -129,4 +133,3 @@ export default function Home() {
     </section>
   );
 }
-
