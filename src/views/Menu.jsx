@@ -1,6 +1,7 @@
 import {useEffect, useMemo, useState} from 'react';
 import {useRestaurant} from '../contexts/restaurantContext';
 import {useCart} from '../contexts/cartContext';
+import {useUserContext} from '../hooks/contextHooks';
 
 const DEFAULT_MENU_API_URL = 'http://127.0.0.1:3000/api/v1/menu/1';
 const RAW_MENU_API = import.meta.env.VITE_MENU_API || DEFAULT_MENU_API_URL;
@@ -83,11 +84,14 @@ function getRestrictionCodes(dish) {
 export default function MenuView() {
   const {selectedRestaurantId} = useRestaurant();
   const {items, changeQuantity, removeItem} = useCart();
+  const {user} = useUserContext();
 
   const [restriction, setRestriction] = useState('');
   const [foods, setFoods] = useState([]);
   const [status, setStatus] = useState('Ladataan ruokalistaa...');
   const [favorites, setFavorites] = useState(() => new Set());
+  const [pendingFavorites, setPendingFavorites] = useState(() => new Set());
+  const [favoriteError, setFavoriteError] = useState('');
 
   const quantities = useMemo(() => {
     const map = new Map();
@@ -147,18 +151,103 @@ export default function MenuView() {
     };
   }, [selectedRestaurantId, restriction]);
 
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadFavorites() {
+      const token = localStorage.getItem('token');
+      if (!user || !token) {
+        setFavorites(new Set());
+        setFavoriteError('');
+        return;
+      }
+
+      try {
+        const res = await fetch(`${MENU_BASE_URL}/favorites`, {
+          headers: {Authorization: `Bearer ${token}`},
+        });
+        const payload = await res.json();
+
+        if (!res.ok) {
+          throw new Error(payload.message || 'Suosikkeja ei voitu ladata.');
+        }
+        if (!Array.isArray(payload.data)) {
+          throw new Error('Palvelin palautti virheelliset suosikkitiedot.');
+        }
+        if (ignore) return;
+
+        setFavorites(
+          new Set(payload.data.map((food) => Number(food.food_id))),
+        );
+        setFavoriteError('');
+      } catch (error) {
+        if (!ignore) {
+          setFavoriteError(error.message || 'Suosikkeja ei voitu ladata.');
+        }
+      }
+    }
+
+    loadFavorites();
+    return () => {
+      ignore = true;
+    };
+  }, [user]);
+
   const categories = useMemo(() => groupByCategory(foods), [foods]);
 
-  function toggleFavorite(foodId) {
-    setFavorites((prev) => {
-      const next = new Set(prev);
-      if (next.has(foodId)) {
-        next.delete(foodId);
-      } else {
-        next.add(foodId);
+  async function toggleFavorite(foodId) {
+    if (!user) {
+      window.alert('Kirjaudu tai rekisteröidy tallentaaksesi suosikit.');
+      return;
+    }
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+      setFavoriteError('Kirjaudu uudelleen tallentaaksesi suosikit.');
+      return;
+    }
+
+    const normalizedFoodId = Number(foodId);
+    if (pendingFavorites.has(normalizedFoodId)) return;
+
+    const isFavorite = favorites.has(normalizedFoodId);
+    setPendingFavorites((previous) =>
+      new Set(previous).add(normalizedFoodId),
+    );
+    setFavoriteError('');
+
+    try {
+      const res = await fetch(
+        `${MENU_BASE_URL}/like/${encodeURIComponent(normalizedFoodId)}`,
+        {
+          method: isFavorite ? 'DELETE' : 'POST',
+          headers: {Authorization: `Bearer ${token}`},
+        },
+      );
+      const payload = await res.json();
+
+      if (!res.ok) {
+        throw new Error(payload.message || 'Suosikkia ei voitu päivittää.');
       }
-      return next;
-    });
+
+      setFavorites((previous) => {
+        const next = new Set(previous);
+        if (isFavorite) {
+          next.delete(normalizedFoodId);
+        } else {
+          next.add(normalizedFoodId);
+        }
+        return next;
+      });
+    } catch (error) {
+      setFavoriteError(error.message || 'Suosikkia ei voitu päivittää.');
+    } finally {
+      setPendingFavorites((previous) => {
+        const next = new Set(previous);
+        next.delete(normalizedFoodId);
+        return next;
+      });
+    }
   }
 
   return (
@@ -197,6 +286,11 @@ export default function MenuView() {
       </div>
 
       {status && <p className="menu-status">{status}</p>}
+      {favoriteError && (
+        <p className="menu-status" role="alert">
+          {favoriteError}
+        </p>
+      )}
 
       {categories.map((cat) => (
         <div
@@ -210,7 +304,8 @@ export default function MenuView() {
             {cat.dishes.map((dish) => {
               const id = dish.food_id;
               const qty = quantities.get(Number(id)) || 0;
-              const isFav = favorites.has(id);
+              const normalizedId = Number(id);
+              const isFav = favorites.has(normalizedId);
               const title =
                 dish.name_fi || dish.name_eng || dish.name || 'Ruoka';
               const desc =
@@ -234,11 +329,17 @@ export default function MenuView() {
 
                     <button
                       type="button"
+                      disabled={pendingFavorites.has(normalizedId)}
                       className={`absolute top-[0.7rem] left-3 cursor-pointer border-0 bg-transparent p-0 text-[1.35rem] leading-none ${
                         isFav ? 'text-[#f39c12]' : 'text-white'
                       }`}
                       onClick={() => toggleFavorite(id)}
-                      aria-label="Suosikki"
+                      aria-label={
+                        isFav
+                          ? `${title} pois suosikeista`
+                          : `${title} suosikkeihin`
+                      }
+                      aria-pressed={isFav}
                     >
                       ★
                     </button>
