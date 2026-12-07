@@ -62,8 +62,8 @@ const Header = () => {
   return (
     <>
       <header>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 bg-[#f4901a] px-4 py-3 font-bold *:text-white max-[1023px]:flex max-[1023px]:flex-col max-[1023px]:gap-2 max-[1023px]:px-3">
-          <div className="header-left flex min-w-0 flex-wrap items-center justify-self-start max-[1023px]:order-2 max-[1023px]:justify-center">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-3 bg-[#f4901a] px-4 py-3 font-bold *:text-white max-[1023px]:flex max-[1023px]:flex-col max-[1023px]:gap-2 max-[1023px]:px-3">
+          <div className="header-left flex min-w-0 flex-wrap items-center justify-self-start max-[1023px]:order-2 max-[1023px]:w-full max-[1023px]:justify-center">
             <div className="relative m-1.5 max-[1023px]:hidden">
               <select
                 name="languages"

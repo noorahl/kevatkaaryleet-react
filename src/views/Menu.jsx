@@ -92,6 +92,9 @@ export default function MenuView() {
   const [favorites, setFavorites] = useState(() => new Set());
   const [pendingFavorites, setPendingFavorites] = useState(() => new Set());
   const [favoriteError, setFavoriteError] = useState('');
+  const [favoriteLoading, setFavoriteLoading] = useState(false);
+  const [showLikedOnly, setShowLikedOnly] = useState(false);
+  const [favoriteViewMessage, setFavoriteViewMessage] = useState('');
 
   const quantities = useMemo(() => {
     const map = new Map();
@@ -159,9 +162,11 @@ export default function MenuView() {
       if (!user || !token) {
         setFavorites(new Set());
         setFavoriteError('');
+        setFavoriteLoading(false);
         return;
       }
 
+      setFavoriteLoading(true);
       try {
         const res = await fetch(`${MENU_BASE_URL}/favorites`, {
           headers: {Authorization: `Bearer ${token}`},
@@ -184,6 +189,10 @@ export default function MenuView() {
         if (!ignore) {
           setFavoriteError(error.message || 'Suosikkeja ei voitu ladata.');
         }
+      } finally {
+        if (!ignore) {
+          setFavoriteLoading(false);
+        }
       }
     }
 
@@ -193,7 +202,36 @@ export default function MenuView() {
     };
   }, [user]);
 
-  const categories = useMemo(() => groupByCategory(foods), [foods]);
+  const visibleFoods = useMemo(
+    () =>
+      showLikedOnly
+        ? foods.filter((food) => favorites.has(Number(food.food_id)))
+        : foods,
+    [foods, favorites, showLikedOnly],
+  );
+  const categories = useMemo(
+    () => groupByCategory(visibleFoods),
+    [visibleFoods],
+  );
+
+  function toggleLikedFilter() {
+    if (!user || !localStorage.getItem('token')) {
+      if (showLikedOnly) {
+        setShowLikedOnly(false);
+        setFavoriteViewMessage('');
+        return;
+      }
+
+      setShowLikedOnly(true);
+      setFavoriteViewMessage(
+        'Sinun täytyy kirjautua sisään nähdäksesi tykkäämäsi ruoat.',
+      );
+      return;
+    }
+
+    setFavoriteViewMessage('');
+    setShowLikedOnly((previous) => !previous);
+  }
 
   async function toggleFavorite(foodId) {
     if (!user) {
@@ -270,25 +308,66 @@ export default function MenuView() {
         ))}
       </nav>
 
-      <div className="mb-5 flex items-center justify-end gap-2 text-[0.9rem]">
-        <label htmlFor="restriction-select">Ruokavalio:</label>
-        <select
-          id="restriction-select"
-          value={restriction}
-          onChange={(e) => setRestriction(e.target.value)}
-          className="rounded-md border border-[#c5beb4] bg-white px-[0.6rem] py-[0.35rem]"
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 text-[0.9rem]">
+        <button
+          type="button"
+          onClick={toggleLikedFilter}
+          aria-pressed={showLikedOnly}
+          className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 font-bold text-white shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1b18] ${
+            showLikedOnly
+              ? 'bg-[#b86d14] hover:bg-[#96580f]'
+              : 'bg-[#f4901a] hover:bg-[#d9790d]'
+          }`}
         >
-          <option value="">Kaikki</option>
-          <option value="L">Laktoositon (L)</option>
-          <option value="G">Gluteeniton (G)</option>
-          <option value="V">Vegaaninen (V)</option>
-        </select>
+          <span aria-hidden="true">
+            {showLikedOnly && (!user || !localStorage.getItem('token'))
+              ? '←'
+              : '★'}
+          </span>
+          {showLikedOnly && (!user || !localStorage.getItem('token'))
+            ? 'Takaisin ruokalistaan'
+            : 'Suosikkiruoat'}
+        </button>
+        <div className="flex items-center gap-2">
+          <label htmlFor="restriction-select">Ruokavalio:</label>
+          <select
+            id="restriction-select"
+            value={restriction}
+            onChange={(e) => setRestriction(e.target.value)}
+            className="rounded-md border border-[#c5beb4] bg-white px-[0.6rem] py-[0.35rem]"
+          >
+            <option value="">Kaikki</option>
+            <option value="L">Laktoositon (L)</option>
+            <option value="G">Gluteeniton (G)</option>
+            <option value="V">Vegaaninen (V)</option>
+          </select>
+        </div>
       </div>
 
       {status && <p className="menu-status">{status}</p>}
+      {favoriteViewMessage && (
+        <p className="menu-status" role="status">
+          {favoriteViewMessage}
+        </p>
+      )}
       {favoriteError && (
         <p className="menu-status" role="alert">
           {favoriteError}
+        </p>
+      )}
+      {showLikedOnly &&
+        user &&
+        !status &&
+        !favoriteLoading &&
+        !favoriteError &&
+        visibleFoods.length === 0 && (
+          <p className="menu-status" role="status">
+            Et ole vielä lisännyt suosikkeja.
+          </p>
+        )}
+      {showLikedOnly && favoriteLoading && (
+        <p className="menu-status" role="status">
+          Ladataan suosikkeja...
         </p>
       )}
 

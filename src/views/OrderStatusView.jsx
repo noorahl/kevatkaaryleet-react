@@ -64,7 +64,7 @@ export default function OrderStatusView({initialOrderId = ''}) {
   }
 
   return (
-    <section className="mx-auto my-6 max-w-lg rounded-2xl bg-[#9c8f82] p-6 text-white">
+    <section className="mx-auto my-6 w-[calc(100%_-_2rem)] max-w-lg rounded-2xl bg-[#9c8f82] p-4 text-white sm:p-6">
       <h1 className="mb-1 text-xl font-semibold">Seuraa tilausta</h1>
       <p className="mb-4 text-xs text-white/85">
         Syötä tilausnumero, jonka sait tilausvahvistuksen yhteydessä.
@@ -77,7 +77,7 @@ export default function OrderStatusView({initialOrderId = ''}) {
           placeholder="Tilausnumero (esim. 1)"
           value={orderIdInput}
           onChange={(e) => setOrderIdInput(e.target.value)}
-          className="flex-1 rounded-lg bg-[#dedad3] px-3 py-2 text-[#222222] placeholder-[#555555]"
+          className="min-w-0 flex-1 rounded-lg bg-[#dedad3] px-3 py-2 text-[#222222] placeholder-[#555555]"
         />
         <button
           type="submit"

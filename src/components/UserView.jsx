@@ -55,7 +55,7 @@ const UserView = () => {
                     setShowUserData(false));
                 }}
               >
-                Tykätyt ruuat
+                Suosikkiruoat
               </button>
               <Link to="/" onClick={handleLogout} className="text-center">
                 Kirjaudu ulos

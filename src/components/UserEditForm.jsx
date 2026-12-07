@@ -20,6 +20,8 @@ const UserEditForm = () => {
     updateName: '',
     updateLastname: '',
     updateAddress: '',
+    updatePostalCode: '',
+    updateCity: '',
     updatePhone: '',
   };
 
@@ -52,6 +54,8 @@ const UserEditForm = () => {
         address: formData.updateAddress,
         lastname: formData.updateLastname,
         name: formData.updateName,
+        postal_code: formData.updatePostalCode,
+        city: formData.updateCity,
         phone_number: formData.updatePhone,
       };
 
@@ -173,6 +177,30 @@ const UserEditForm = () => {
             <p className="text-red-600">{errors.updateAddress}</p>
           </>
         )}
+
+        <label htmlFor="updatePostalCode" className="font-bold p-1.5">
+          Postinumero
+        </label>
+        <input
+          type="text"
+          name="updatePostalCode"
+          id="updatePostalCode"
+          autoComplete="postal-code"
+          onChange={handleInputChange}
+          className="bg-[#9c9284] rounded-2xl p-1.5"
+        />
+
+        <label htmlFor="updateCity" className="font-bold p-1.5">
+          Kaupunki
+        </label>
+        <input
+          type="text"
+          name="updateCity"
+          id="updateCity"
+          autoComplete="address-level2"
+          onChange={handleInputChange}
+          className="bg-[#9c9284] rounded-2xl p-1.5"
+        />
 
         <label htmlFor="updatePhone" className="font-bold p-1.5">
           Puhelinnumero
