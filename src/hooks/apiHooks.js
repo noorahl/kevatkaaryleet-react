@@ -325,4 +325,10 @@ const useMenu = () => {
   return {menuArray, deleteMenu, postMenu, putMenu};
 };
 
-export {useAuth, useUser, useRestaurant, useAnnouncement, useMenu};
+const useOrder = () => {
+  const fetchOrderByStatus = (restauranId, statusId) => {};
+
+  return {fetchOrderByStatus};
+};
+
+export {useAuth, useUser, useRestaurant, useAnnouncement, useMenu, useOrder};
