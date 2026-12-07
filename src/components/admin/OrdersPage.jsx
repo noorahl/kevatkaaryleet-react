@@ -86,6 +86,7 @@ const OrdersPage = ({selectedStatus}) => {
             </p>
 
             <h2 className="font-bold">Asiakas</h2>
+            <p>{order.user_id && 'User ID:' + order?.user_id}</p>
             <p>{order.first_name}</p>
             <p> {order.last_name}</p>
             <p>{order.email}</p>
