@@ -7,7 +7,6 @@ const OrdersView = () => {
 
   return (
     <>
-      <h1>Tilaukset</h1>
       <StatusOrderFilter onStatusChange={setSelectedStatus} />
       <OrdersPage selectedStatus={selectedStatus} />
     </>
