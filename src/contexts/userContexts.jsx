@@ -128,7 +128,6 @@ const UserProvider = ({children}) => {
     autoLogin();
   }, []);
 
-  // Automaattinen kirjautuminen
   useEffect(() => {
     const autoLogin = async () => {
       handleAutoLogin();
@@ -137,7 +136,9 @@ const UserProvider = ({children}) => {
     autoLogin();
   }, []);
 
-  // Automaattinen uloskirjautuminen 30 minuutin käyttämättömyyden jälkeen
+  /**
+   * Automatic logout after 30 min idle time.
+   */
   useEffect(() => {
     if (!user) return;
 
@@ -161,7 +162,6 @@ const UserProvider = ({children}) => {
       'scroll',
       'touchstart',
       'click',
-      'visibilitychange',
     ];
 
     events.forEach((event) => {
@@ -179,10 +179,12 @@ const UserProvider = ({children}) => {
     };
   }, [user]);
 
+  /**
+   * Automatic storage Authentication token clearing after closing website.
+   */
   useEffect(() => {
     const handleBeforeUnload = () => {
-      localStorage.clear();
-      handleLogout();
+      localStorage.removeItem('token');
     };
 
     window.addEventListener('beforeunload', handleBeforeUnload);
