@@ -346,6 +346,7 @@ const useMenu = () => {
   return {menuArray, deleteMenu, postMenu, putMenu};
 };
 
+
 /**
  * Custom hook for managing restaurant discounts.
  *
@@ -408,4 +409,12 @@ const useDiscount = () => {
   return {discountArray, deleteDiscount, postDiscount};
 };
 
-export {useAuth, useUser, useRestaurant, useAnnouncement, useMenu, useDiscount};
+
+const useOrder = () => {
+  const fetchOrderByStatus = (restauranId, statusId) => {};
+
+  return {fetchOrderByStatus};
+};
+
+export {useAuth, useUser, useRestaurant, useAnnouncement, useMenu, useOrder, useDiscount};
+
