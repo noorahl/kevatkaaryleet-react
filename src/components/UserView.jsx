@@ -3,11 +3,13 @@ import {useState} from 'react';
 import {Link} from 'react-router';
 import UserEditForm from './UserEditForm';
 import ShowLiked from './ShowLiked';
+import UserDataView from './UserDataView';
 
 const UserView = () => {
   const {user, handleLogout} = useUserContext();
   const [showForm, setShowForm] = useState(false);
   const [showLiked, setShowLiked] = useState(false);
+  const [showUserData, setShowUserData] = useState(true);
 
   return (
     <>
@@ -15,7 +17,7 @@ const UserView = () => {
         <div className="w-1/6 max-[1000px]:w-1/4 max-[800px]:w-1/3 max-[600px]:w-full max-[600px]:pb-5 max-[600px]:text-center *:text-white">
           <div className="bg-[#f4901a] rounded-2xl p-2.5">
             <div className="pb-2 border-b border-solid">
-              <h1 className="font-bold">Käyttäjä tili</h1>
+              <h1 className="font-bold">Käyttäjätili</h1>
               <h2>{user?.username}</h2>
               <h2>{user?.email}</h2>
             </div>
@@ -23,15 +25,28 @@ const UserView = () => {
             <div className="flex flex-col">
               <button
                 onClick={() => {
-                  (setShowForm(!showForm), setShowLiked(false));
+                  (setShowUserData(!showUserData),
+                    setShowForm(false),
+                    setShowLiked(false));
                 }}
                 className="pt-1.5"
               >
-                Muokka tietoja
+                Omat tiedot
               </button>
               <button
                 onClick={() => {
-                  (setShowLiked(!showLiked), setShowForm(false));
+                  (setShowForm(!showForm),
+                    setShowLiked(false),
+                    setShowUserData(false));
+                }}
+              >
+                Muokkaa tietoja
+              </button>
+              <button
+                onClick={() => {
+                  (setShowLiked(!showLiked),
+                    setShowForm(false),
+                    setShowUserData(false));
                 }}
               >
                 Tykätyt ruuat
@@ -44,6 +59,7 @@ const UserView = () => {
         </div>
 
         <section className="w-1/2 mx-auto max-[600px]:w-full">
+          {showUserData && <UserDataView />}
           {showForm && <UserEditForm />}
           {showLiked && <ShowLiked />}
         </section>
