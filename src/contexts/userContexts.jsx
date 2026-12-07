@@ -179,6 +179,19 @@ const UserProvider = ({children}) => {
     };
   }, [user]);
 
+  useEffect(() => {
+    const handleBeforeUnload = () => {
+      localStorage.clear();
+      handleLogout();
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, []);
+
   /**
    * Updates the current user's information and refreshes the user state.
    *
