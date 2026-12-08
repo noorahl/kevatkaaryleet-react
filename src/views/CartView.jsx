@@ -212,7 +212,7 @@ export default function CartView({
 
   if (orderSubmitted) {
     return (
-      <section className="mx-auto my-6 max-w-xl rounded-2xl bg-[#9c8f82] p-6 text-white">
+      <section className="mx-auto my-6 w-[90%] rounded-2xl bg-[#9c8f82] p-6 text-white">
         <h1 className="mb-2 text-2xl font-semibold">Kiitos tilauksesta!</h1>
         <p className="mb-5 text-sm leading-relaxed text-white/95">
         Tilaustiedot on lähetetty sähköpostiisi tai viestillä puhelinnumeroosi.
@@ -245,7 +245,7 @@ export default function CartView({
   }
 
   return (
-    <div className="mx-auto my-6 grid max-w-4xl gap-6 md:grid-cols-2">
+    <div className="mx-auto my-6 grid w-[90%] gap-6 md:grid-cols-2">
       {/* Left column: Cart items */}
       <section className="rounded-2xl bg-[#9c8f82] p-5 text-white">
         <h1 className="mb-3 text-xl font-semibold">Ostoskori</h1>

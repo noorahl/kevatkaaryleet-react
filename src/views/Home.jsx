@@ -94,7 +94,7 @@ export default function Home() {
 
   return (
     <section
-      className="mx-auto my-6 max-w-6xl rounded-2xl bg-[#dfdcd5] p-6"
+      className="mx-auto my-6 w-[90%] rounded-2xl bg-[#dfdcd5] p-6"
       aria-label="Etusivu"
     >
       <h1 className="mb-5 text-center text-2xl font-bold text-[#222222]">
