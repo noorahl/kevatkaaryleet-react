@@ -1,9 +1,10 @@
-import {useNavigate, Link} from 'react-router';
+import {useNavigate, Link, useLocation} from 'react-router';
 import {useState} from 'react';
 import {useUserContext} from '../../hooks/contextHooks.js';
 import {useUserRoleContext} from '../../hooks/contextHooks.js';
 import {useRestaurant} from '../../contexts/restaurantContext.jsx';
 import {useCart} from '../../contexts/cartContext.jsx';
+import AdminHeader from '../admin/adminHeader.jsx';
 
 const CART_ICON_SRC = '/shopping-cart.svg';
 const USER_ICON_SRC = '/user.svg';
@@ -60,6 +61,11 @@ const Header = () => {
   }
 
   const name = user?.username;
+  const location = useLocation();
+
+  if (location.pathname.startsWith('/admin')) {
+    return <AdminHeader />;
+  }
 
   return (
     <>
