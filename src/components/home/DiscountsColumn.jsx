@@ -127,9 +127,9 @@ export default function DiscountsColumn({
   return (
     <section
       className="rounded-2xl bg-[#9c8f82] p-4 text-white"
-      aria-label="Tarjouskampanjat"
+      aria-label="Tarjoukset"
     >
-      <h2 className="mb-1 text-xl font-semibold">Tarjoukset</h2>
+      <h2 className="mb-1 text-xl font-semibold">Tarjouskampanjat</h2>
       <p className="mb-3 text-xs text-white/85">
         Tarjoukset voimassa kaikissa ravintoloissa.
       </p>
