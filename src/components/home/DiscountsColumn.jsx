@@ -29,7 +29,11 @@ function formatDate(dateString) {
   }).format(date);
 }
 
-export default function DiscountsColumn({restaurantId, restaurantName}) {
+export default function DiscountsColumn({
+  restaurantId,
+  restaurantName,
+  limit = Infinity,
+}) {
   const [discounts, setDiscounts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -114,7 +118,7 @@ export default function DiscountsColumn({restaurantId, restaurantName}) {
 
       {!loading && !error && discounts.length > 0 && (
         <div className="flex flex-col gap-3">
-          {discounts.map((item, idx) => {
+          {discounts.slice(0, limit).map((item, idx) => {
             const id = item.discount_id ?? item.id ?? idx;
             const title = item.title || item.title_fi || 'Tarjous';
             const detail =
