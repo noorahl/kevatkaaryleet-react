@@ -128,14 +128,6 @@ const UserProvider = ({children}) => {
     autoLogin();
   }, []);
 
-  useEffect(() => {
-    const autoLogin = async () => {
-      handleAutoLogin();
-    };
-
-    autoLogin();
-  }, []);
-
   /**
    * Automatic logout after 30 min idle time.
    */
@@ -178,21 +170,6 @@ const UserProvider = ({children}) => {
       });
     };
   }, [user]);
-
-  /**
-   * Automatic storage Authentication token clearing after closing website.
-   */
-  useEffect(() => {
-    const handleBeforeUnload = () => {
-      localStorage.removeItem('token');
-    };
-
-    window.addEventListener('beforeunload', handleBeforeUnload);
-
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-    };
-  }, []);
 
   /**
    * Updates the current user's information and refreshes the user state.
