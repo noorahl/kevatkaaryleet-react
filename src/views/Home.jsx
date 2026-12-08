@@ -116,27 +116,33 @@ export default function Home() {
             to="/menu"
             className="block w-full overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4901a]"
           >
-            <img
-              src="/tilaa-nyt.webp"
-              alt="Tilaa nyt – siirry ruokalistaan"
-              width="2576"
-              height="1718"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="block h-auto w-full object-contain"
-            />
+            <picture>
+              <source media="(max-width: 600px)" srcSet="/tilaa-nyt-480.webp" />
+              <img
+                src="/tilaa-nyt.webp"
+                alt="Tilaa nyt – siirry ruokalistaan"
+                width="2576"
+                height="1718"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="block h-auto w-full object-contain"
+              />
+            </picture>
           </Link>
           <div className="w-full overflow-hidden rounded-xl">
-            <img
-              src="/ravintola.webp"
-              alt="Ruoka Ravintola Kevätkääryleessä"
-              width="2576"
-              height="1718"
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full object-contain"
-            />
+            <picture>
+              <source media="(max-width: 600px)" srcSet="/ravintola-480.webp" />
+              <img
+                src="/ravintola.webp"
+                alt="Ruoka Ravintola Kevätkääryleessä"
+                width="2576"
+                height="1718"
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full object-contain"
+              />
+            </picture>
           </div>
         </div>
         <AnnouncementsColumn
