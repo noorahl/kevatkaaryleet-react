@@ -9,6 +9,13 @@ import ProtectedRoute from './components/protectedRoute/ProtectedRoute';
 
 import Layout from './components/layout/Layout';
 
+/**
+ * Root application component that configures providers, routing and page
+ * loading for the restaurant application.
+ *
+ * @component
+ * @returns {JSX.Element} Application route tree.
+ */
 // Lazy-loaded pages
 const Login = lazy(() => import('./views/login'));
 const Home = lazy(() => import('./views/Home'));

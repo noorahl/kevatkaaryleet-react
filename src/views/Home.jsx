@@ -20,6 +20,13 @@ const FALLBACK_RESTAURANTS = [
   },
 ];
 
+/**
+ * Displays the restaurant home page, including details, discounts and
+ * announcements for the selected restaurant.
+ *
+ * @component
+ * @returns {JSX.Element} Home page.
+ */
 export default function Home() {
   const {selectedRestaurantId, setSelectedRestaurantId} = useRestaurant();
   const [restaurants, setRestaurants] = useState(FALLBACK_RESTAURANTS);

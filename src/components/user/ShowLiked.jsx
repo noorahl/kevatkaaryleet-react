@@ -6,6 +6,12 @@ const MENU_BASE_URL = (
   import.meta.env.VITE_MENU_API || DEFAULT_MENU_API_URL
 ).replace(/\/\d+\/?$/, '');
 
+/**
+ * Displays the dishes that the signed-in user has added to favorites.
+ *
+ * @component
+ * @returns {JSX.Element} Favorite dishes list.
+ */
 const ShowLiked = () => {
   const {user} = useUserContext();
   const [foods, setFoods] = useState([]);

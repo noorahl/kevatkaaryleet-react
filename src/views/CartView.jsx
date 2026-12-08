@@ -40,6 +40,16 @@ function getItemName(item) {
   );
 }
 
+/**
+ * Displays cart contents and collects delivery and payment details for an order.
+ *
+ * @component
+ * @param {Object} props - Component props.
+ * @param {Object|null} [props.user=null] - Optional user override.
+ * @param {Function} [props.onSubmitOrder] - Optional order submission callback.
+ * @param {Function} [props.onGoToOrderHistory] - Optional navigation callback.
+ * @returns {JSX.Element} Shopping cart and order form.
+ */
 export default function CartView({
   user: propUser = null,
   onSubmitOrder,

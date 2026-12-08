@@ -5,11 +5,25 @@ const CART_STORAGE_KEY = 'kevatkaaryle_cart';
 
 const CartContext = createContext(null);
 
+/**
+ * Normalizes a food or restaurant identifier.
+ *
+ * @param {*} value - Identifier to normalize.
+ * @returns {number|null} Positive integer identifier or null.
+ */
 function normalizeId(value) {
   const num = Number(value);
   return Number.isInteger(num) && num > 0 ? num : null;
 }
 
+/**
+ * Provides cart state and item-management actions to descendant components.
+ *
+ * @component
+ * @param {Object} props - Component props.
+ * @param {React.ReactNode} props.children - Descendant components.
+ * @returns {JSX.Element} Cart context provider.
+ */
 export const CartProvider = ({children}) => {
   const {selectedRestaurantId} = useRestaurant();
   const normalizedRestaurantId = normalizeId(selectedRestaurantId);
@@ -194,6 +208,12 @@ export const CartProvider = ({children}) => {
   );
 };
 
+/**
+ * Reads the cart context.
+ *
+ * @returns {Object} Cart items and management functions.
+ * @throws {Error} When used outside CartProvider.
+ */
 export const useCart = () => {
   const ctx = useContext(CartContext);
   if (!ctx) {

@@ -17,6 +17,12 @@ function getImageBaseUrl(menuApiUrl) {
 
 const IMAGE_BASE_URL = getImageBaseUrl(MENU_BASE_URL);
 
+/**
+ * Groups menu dishes by category.
+ *
+ * @param {Array<Object>} foods - Dishes returned by the menu API.
+ * @returns {Array<Object>} Category groups containing their dishes.
+ */
 function groupByCategory(foods) {
   const categories = new Map();
 
@@ -38,6 +44,12 @@ function groupByCategory(foods) {
   return Array.from(categories.values());
 }
 
+/**
+ * Extracts dietary restriction codes from a dish.
+ *
+ * @param {Object} dish - Dish data.
+ * @returns {Array<string>} Unique restriction codes.
+ */
 function getRestrictionCodes(dish) {
   const found = new Set();
 
@@ -81,6 +93,12 @@ function getRestrictionCodes(dish) {
   return Array.from(found);
 }
 
+/**
+ * Displays the restaurant menu with filtering, favorites and cart controls.
+ *
+ * @component
+ * @returns {JSX.Element} Menu page.
+ */
 export default function MenuView() {
   const {selectedRestaurantId} = useRestaurant();
   const {items, changeQuantity, removeItem} = useCart();

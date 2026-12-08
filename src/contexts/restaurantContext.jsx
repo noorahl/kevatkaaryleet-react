@@ -17,6 +17,14 @@ const FALLBACK_RESTAURANTS = [
 
 const RestaurantContext = createContext(null);
 
+/**
+ * Loads restaurants and provides the selected restaurant to descendants.
+ *
+ * @component
+ * @param {Object} props - Component props.
+ * @param {React.ReactNode} props.children - Descendant components.
+ * @returns {JSX.Element} Restaurant context provider.
+ */
 export const RestaurantProvider = ({children}) => {
   const [restaurants, setRestaurants] = useState(FALLBACK_RESTAURANTS);
   const [selectedRestaurantId, setSelectedRestaurantId] = useState(1);
@@ -92,6 +100,12 @@ export const RestaurantProvider = ({children}) => {
   );
 };
 
+/**
+ * Reads the restaurant context.
+ *
+ * @returns {Object} Restaurant data, selection state and loading status.
+ * @throws {Error} When used outside RestaurantProvider.
+ */
 export const useRestaurant = () => {
   const ctx = useContext(RestaurantContext);
   if (!ctx) {

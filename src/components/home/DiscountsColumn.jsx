@@ -2,6 +2,12 @@ import {useEffect, useState} from 'react';
 
 const DEFAULT_API_BASE = 'http://127.0.0.1:3000/api/v1';
 
+/**
+ * Builds the discount API URL for the selected restaurant.
+ *
+ * @param {number|string} restaurantId - Selected restaurant identifier.
+ * @returns {string} Discount endpoint URL.
+ */
 function getDiscountsUrl(restaurantId) {
   if (import.meta.env.VITE_DISCOUNTS_API) {
     const base = import.meta.env.VITE_DISCOUNTS_API.replace(/\/$/, '');
@@ -29,6 +35,16 @@ function formatDate(dateString) {
   }).format(date);
 }
 
+/**
+ * Displays available discounts for a selected restaurant.
+ *
+ * @component
+ * @param {Object} props - Component props.
+ * @param {number|string} props.restaurantId - Selected restaurant identifier.
+ * @param {string} [props.restaurantName] - Name shown with the discount list.
+ * @param {number} [props.limit=Infinity] - Maximum number of discounts to show.
+ * @returns {JSX.Element} Restaurant discount column.
+ */
 export default function DiscountsColumn({
   restaurantId,
   restaurantName,

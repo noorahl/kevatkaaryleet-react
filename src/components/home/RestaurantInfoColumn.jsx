@@ -11,6 +11,12 @@ const geocodeCache = new Map();
 let geocodeQueue = Promise.resolve();
 let lastGeocodeRequestAt = 0;
 
+/**
+ * Custom Leaflet icon configured for the restaurant marker.
+ *
+ * @constant
+ * @type {Icon}
+ */
 const restaurantMarkerIcon = new Icon({
   iconUrl: markerIcon,
   iconRetinaUrl: markerIconRetina,
@@ -119,6 +125,16 @@ function geocodeAddress(address, signal) {
   return request;
 }
 
+/**
+ * Displays restaurant contact details, opening hours and a mapped location.
+ *
+ * @component
+ * @param {Object} props - Component props.
+ * @param {Object|null} props.activeRestaurant - Selected restaurant data.
+ * @param {boolean} [props.loading=false] - Whether restaurant data is loading.
+ * @param {string} [props.error=''] - Restaurant loading error message.
+ * @returns {JSX.Element} Restaurant information column.
+ */
 export default function RestaurantInfoColumn({
   activeRestaurant,
   loading = false,

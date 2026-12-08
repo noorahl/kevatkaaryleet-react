@@ -2,6 +2,12 @@ import {useEffect, useState} from 'react';
 
 const DEFAULT_API_BASE = 'http://127.0.0.1:3000/api/v1';
 
+/**
+ * Builds the announcement API URL for the selected restaurant.
+ *
+ * @param {number|string} restaurantId - Selected restaurant identifier.
+ * @returns {string} Announcement endpoint URL.
+ */
 function getAnnouncementsUrl(restaurantId) {
   if (import.meta.env.VITE_ANNOUNCEMENTS_API) {
     const base = import.meta.env.VITE_ANNOUNCEMENTS_API.replace(/\/$/, '');
@@ -21,6 +27,14 @@ function formatFinnishDate(rawDate) {
   return parsed.toLocaleDateString('fi-FI');
 }
 
+/**
+ * Displays active announcements for a selected restaurant.
+ *
+ * @component
+ * @param {Object} props - Component props.
+ * @param {number|string} props.restaurantId - Selected restaurant identifier.
+ * @returns {JSX.Element} Restaurant announcement column.
+ */
 export default function AnnouncementsColumn({restaurantId}) {
   const [announcements, setAnnouncements] = useState([]);
   const [loading, setLoading] = useState(true);
