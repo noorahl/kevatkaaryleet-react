@@ -71,6 +71,10 @@ const UpdateMenu = () => {
                   food={selectedFood}
                   onClose={() => setSelectedFood(null)}
                 />
+              ) : appetizers.length === 0 ? (
+                <p className="text-white text-xl text-center mt-10">
+                  Alkupaloja ei ole saatavilla.
+                </p>
               ) : (
                 appetizers.map((item) => (
                   <MenuCard
@@ -91,6 +95,10 @@ const UpdateMenu = () => {
                   food={selectedFood}
                   onClose={() => setSelectedFood(null)}
                 />
+              ) : mainCourses.length === 0 ? (
+                <p className="text-white text-xl text-center mt-10">
+                  Pääruokia ei ole saatavilla.
+                </p>
               ) : (
                 mainCourses.map((item) => (
                   <MenuCard
@@ -111,6 +119,10 @@ const UpdateMenu = () => {
                   food={selectedFood}
                   onClose={() => setSelectedFood(null)}
                 />
+              ) : desserts.length === 0 ? (
+                <p className="text-white text-xl text-center mt-10">
+                  Jälkiruokia ei ole saatavilla.
+                </p>
               ) : (
                 desserts.map((item) => (
                   <MenuCard
@@ -131,6 +143,10 @@ const UpdateMenu = () => {
                   food={selectedFood}
                   onClose={() => setSelectedFood(null)}
                 />
+              ) : drinks.length === 0 ? (
+                <p className="text-white text-xl text-center mt-10">
+                  Juomia ei ole saatavilla.
+                </p>
               ) : (
                 drinks.map((item) => (
                   <MenuCard
