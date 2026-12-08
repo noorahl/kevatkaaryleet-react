@@ -12,15 +12,19 @@ const Discount = () => {
 
   return (
     <div>
-      <div>
-        {discountArray.map((item) => (
+      {discountArray.length === 0 ? (
+        <p className="text-white text-xl text-center mt-10">
+          Tarjouksia ei ole saatavilla.
+        </p>
+      ) : (
+        discountArray.map((item) => (
           <DiscountCard
             key={item.discount_id}
             item={item}
             onDelete={deleteDiscount}
           />
-        ))}
-      </div>
+        ))
+      )}
     </div>
   );
 };
