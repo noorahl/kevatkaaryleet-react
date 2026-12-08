@@ -114,7 +114,7 @@ export default function Home() {
           />
           <Link
             to="/menu"
-            className="block h-52 w-full overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4901a]"
+            className="block w-full overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4901a]"
           >
             <img
               src="/tilaa-nyt.webp"
@@ -124,10 +124,10 @@ export default function Home() {
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              className="block h-full w-full object-cover"
+              className="block h-auto w-full object-contain"
             />
           </Link>
-          <div className="h-52 w-full overflow-hidden rounded-xl">
+          <div className="w-full overflow-hidden rounded-xl">
             <img
               src="/ravintola.webp"
               alt="Ruoka Ravintola Kevätkääryleessä"
@@ -135,7 +135,7 @@ export default function Home() {
               height="1718"
               loading="lazy"
               decoding="async"
-              className="block h-full w-full object-cover"
+              className="block h-auto w-full object-contain"
             />
           </div>
         </div>
