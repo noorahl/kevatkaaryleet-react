@@ -320,7 +320,7 @@ export default function MenuView() {
           <a
             key={cat.categoryId}
             href={`#category-${cat.categoryId}`}
-            className="text-[1.15rem] font-bold text-[#1d1b18] underline underline-offset-[5px]"
+            className="relative inline-block text-[1.15rem] font-bold text-[#1d1b18] after:absolute after:bottom-[-0.3rem] after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-current after:content-[''] after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
           >
             {cat.name}
           </a>
