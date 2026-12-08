@@ -16,7 +16,7 @@ const ContactInformation = () => {
     <div className="m-6 p-7 bg-[#e7e6de] rounded-4xl max-w-[80%] mx-auto">
       <h2 className="font-bold text-2xl mb-5">Yhteystiedot</h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-3 pt-3">
+      <div className="grid grid-cols-1 items-stretch md:grid-cols-2 lg:grid-cols-3 gap-10 pb-3 pt-3">
         {loading
           ? Array.from({length: 5}).map((_, index) => (
               <div
@@ -28,16 +28,18 @@ const ContactInformation = () => {
               <ContactInfoCard key={item.restaurant_id} item={item} />
             ))}
 
-        <img
-          src="/kevatkaaryle-logo-card.svg"
-          alt="Kevätkääryle"
-          width="501"
-          height="330"
-          fetchPriority="high"
-          loading="eager"
-          decoding="async"
-          className="block h-auto w-full"
-        />
+        <div className="relative min-h-full overflow-hidden rounded-[2rem] bg-[#f4901a]">
+          <img
+            src="/kevatkaaryle-logo-card.svg"
+            alt="Kevätkääryle"
+            width="501"
+            height="330"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-fill"
+          />
+        </div>
       </div>
     </div>
   );

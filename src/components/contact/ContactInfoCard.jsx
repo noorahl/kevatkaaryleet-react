@@ -13,7 +13,7 @@
 
 const ContactInfoCard = ({item}) => {
   return (
-    <div className="bg-[#9c9284] text-[#ffffff] rounded-4xl p-5 font-bold ">
+    <div className="h-full bg-[#9c9284] text-[#ffffff] rounded-4xl p-5 font-bold">
       <h3 className="text-xl pb-2">{item.name}</h3>
       <p className="p-0.3">Osoite: {item.address}</p>
       <p className="p-0.3 ">Puhelinnumero: {item.phone_number}</p>
