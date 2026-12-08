@@ -31,8 +31,6 @@ const OrdersPage = ({selectedStatus}) => {
           ? await fetchAllOrdersOfRestaurant(restaurantId)
           : await fetchOrderByStatus(restaurantId, selectedStatus);
 
-      console.log('orders: ', data);
-
       setOrders(data);
     } catch (error) {
       console.log('Error fetching orders: ', error);

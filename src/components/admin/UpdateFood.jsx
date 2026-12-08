@@ -57,7 +57,6 @@ const UpdateFood = ({food, onClose}) => {
 
   const handleSubmit = async (evt) => {
     evt.preventDefault();
-    console.log(inputs);
 
     try {
       const formData = new FormData();
@@ -103,7 +102,6 @@ const UpdateFood = ({food, onClose}) => {
 
   const handleFileChange = (evt) => {
     if (evt.target.files) {
-      console.log(evt.target.files[0]);
       setFile(evt.target.files[0]);
     }
   };

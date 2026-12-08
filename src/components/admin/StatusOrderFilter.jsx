@@ -20,8 +20,6 @@ const StatusOrderFilter = ({onStatusChange}) => {
     try {
       const data = await fetchStatus();
 
-      console.log('fetched statuses: ', data);
-
       setStatuses(data);
     } catch (error) {
       console.log('Error fetching status: ', error);

@@ -8,11 +8,6 @@ const ProtectedRoute = ({children, allowedRole}) => {
 
   const isAdminRoute = location.pathname.includes('/admin');
 
-  console.log('User:', user);
-  console.log('User role:', userRole);
-  console.log('Allowed role:', allowedRole);
-  console.log('Token:', localStorage.getItem('token'));
-
   if (!user) {
     return <Navigate to={isAdminRoute ? '/admin/login' : '/login'} replace />;
   }
