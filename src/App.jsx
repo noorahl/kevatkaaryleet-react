@@ -7,6 +7,7 @@ import {UserProvider} from './contexts/userContexts';
 import {UserRoleProvider} from './contexts/userRoleContexts';
 import {RestaurantProvider} from './contexts/restaurantContext';
 import {CartProvider} from './contexts/cartContext';
+import ProtectedRoute from './components/protectedRoute/ProtectedRoute';
 
 import Layout from './components/layout/Layout';
 
@@ -43,13 +44,17 @@ const App = () => {
                       path="/contactInformation"
                       element={<ContactInformation />}
                     />
-                    <Route path="/user" element={<ChangeUserView />} />
+                    <Route element={<ProtectedRoute allowedRole={'user'} />}>
+                      <Route path="/user" element={<ChangeUserView />} />
+                    </Route>
                     <Route path="/cart" element={<CartView />} />
                     <Route path="/order-status" element={<OrderStatusView />} />
 
                     <Route path="/admin">
                       <Route path="login" element={<Login />} />
-                      <Route path="settings" element={<Settings />} />
+                      <Route element={<ProtectedRoute allowedRole={'admin'} />}>
+                        <Route path="settings" element={<Settings />} />
+                      </Route>
                     </Route>
                   </Route>
                 </Routes>
