@@ -22,6 +22,9 @@ const UserDataView = () => {
     lastname: 'Sukunimi',
     username: 'Käyttäjänimi',
     role: 'Rooli',
+    city: 'Kaupunki',
+    postal_code: 'Posti osoite',
+    address: 'Osoite',
   };
 
   return (
