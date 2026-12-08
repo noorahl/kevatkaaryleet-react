@@ -1,6 +1,8 @@
 import {useState} from 'react';
 import LoginForm from '../components/auth/LoginForm.jsx';
 import RegisterForm from '../components/auth/RegisterForm.jsx';
+import DiscountsColumn from '../components/home/DiscountsColumn.jsx';
+import {useRestaurant} from '../contexts/restaurantContext.jsx';
 
 /**
  * Displays the login and registration forms based on the user's role.
@@ -11,6 +13,13 @@ function Login() {
   const userRole = location.pathname.includes('/admin') ? 'admin' : 'user';
 
   const [showForm, changeShowForm] = useState('login');
+
+  const {restaurants, selectedRestaurantId} = useRestaurant();
+
+  const selectedRestaurant = restaurants.find(
+    (restaurant) =>
+      Number(restaurant.restaurant_id) === Number(selectedRestaurantId),
+  );
 
   const changeForm = () => {
     showForm === 'login' ? changeShowForm('register') : changeShowForm('login');
@@ -64,6 +73,14 @@ function Login() {
                     kirjeen, joka on täynnä herkullisia uutisia ja maukkaita
                     tarjouksia!
                   </p>
+
+                  {selectedRestaurant && (
+                    <DiscountsColumn
+                      restaurantId={selectedRestaurant.restaurant_id}
+                      restaurantName={selectedRestaurant.name}
+                      limit={2}
+                    />
+                  )}
 
                   <img
                     src="/kirjaudu-sisaan.png"
