@@ -69,12 +69,36 @@ const ShowLiked = () => {
             key={food.food_id}
             className="flex items-center justify-between rounded-xl bg-[#dedad3] p-3 text-[#222222]"
           >
-            <span className="font-semibold">
-              {food.name_fi || food.name_eng || `Ruoka #${food.food_id}`}
-            </span>
-            {food.price != null && (
-              <span>{Number(food.price).toFixed(2)} €</span>
-            )}
+            <div className="flex items-center gap-2">
+              <span className="font-semibold">
+                {food.name_fi || food.name_eng || `Ruoka #${food.food_id}`}
+              </span>
+              {food.is_discounted && (
+                <span className="rounded-full bg-[#b71c1c] px-2 py-1 text-xs font-bold text-white">
+                  {food.discount_badge ||
+                    food.discount_title ||
+                    'Alennus'}
+                </span>
+              )}
+            </div>
+            <div className="flex items-baseline gap-2">
+              {food.is_discounted && food.original_price != null && (
+                <span className="text-xs text-[#777068] line-through">
+                  {Number(food.original_price).toFixed(2)} €
+                </span>
+              )}
+              {(food.effective_price ?? food.price) != null && (
+                <span
+                  className={`font-semibold ${
+                    food.is_discounted ? 'text-[#b71c1c]' : ''
+                  }`}
+                >
+                  {Number(
+                    food.effective_price ?? food.price,
+                  ).toFixed(2)} €
+                </span>
+              )}
+            </div>
           </li>
         ))}
       </ul>

@@ -109,8 +109,7 @@ export default function Home() {
         />
         <div className="flex flex-col gap-5">
           <DiscountsColumn
-            restaurantId={selectedRestaurantId}
-            restaurantName={activeRestaurant?.name}
+            restaurants={restaurants}
           />
           <Link
             to="/menu"
