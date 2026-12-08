@@ -60,9 +60,17 @@ function getRestrictionCodes(dish) {
 
     if (str === 'l' || str.includes('lactose') || str.includes('laktoosi')) {
       found.add('l');
-    } else if (str === 'g' || str.includes('gluten') || str.includes('gluteeni')) {
+    } else if (
+      str === 'g' ||
+      str.includes('gluten') ||
+      str.includes('gluteeni')
+    ) {
       found.add('g');
-    } else if (str === 'v' || str.includes('vegan') || str.includes('vegaani')) {
+    } else if (
+      str === 'v' ||
+      str.includes('vegan') ||
+      str.includes('vegaani')
+    ) {
       found.add('v');
     } else if (/^[lgv]+$/i.test(str)) {
       for (const ch of str) found.add(ch);
@@ -199,9 +207,7 @@ export default function MenuView() {
         }
         if (ignore) return;
 
-        setFavorites(
-          new Set(payload.data.map((food) => Number(food.food_id))),
-        );
+        setFavorites(new Set(payload.data.map((food) => Number(food.food_id))));
         setFavoriteError('');
       } catch (error) {
         if (!ignore) {
@@ -268,9 +274,7 @@ export default function MenuView() {
     if (pendingFavorites.has(normalizedFoodId)) return;
 
     const isFavorite = favorites.has(normalizedFoodId);
-    setPendingFavorites((previous) =>
-      new Set(previous).add(normalizedFoodId),
-    );
+    setPendingFavorites((previous) => new Set(previous).add(normalizedFoodId));
     setFavoriteError('');
 
     try {
@@ -413,8 +417,7 @@ export default function MenuView() {
               const codes = getRestrictionCodes(dish);
               const effectivePrice =
                 dish.effective_price ?? dish.discounted_price ?? dish.price;
-              const originalPrice =
-                dish.original_price ?? dish.price;
+              const originalPrice = dish.original_price ?? dish.price;
               const isDiscounted =
                 dish.is_discounted === true ||
                 dish.is_discounted === 1 ||
@@ -448,7 +451,7 @@ export default function MenuView() {
                     <button
                       type="button"
                       disabled={pendingFavorites.has(normalizedId)}
-                      className={`absolute top-[0.7rem] left-3 cursor-pointer border-0 bg-transparent p-0 text-[1.35rem] leading-none ${
+                      className={`absolute top-[0.7rem] left-3 cursor-pointer border-0 bg-transparent p-0 text-[1.35rem] leading-none  [-webkit-text-stroke:1px_#f39c12] ${
                         isFav ? 'text-[#f39c12]' : 'text-white'
                       }`}
                       onClick={() => toggleFavorite(id)}
