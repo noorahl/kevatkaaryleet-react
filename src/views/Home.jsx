@@ -107,23 +107,25 @@ export default function Home() {
           />
           <Link
             to="/menu"
-            className="block w-full overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4901a]"
+            className="block h-52 w-full overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4901a]"
           >
             <img
-              src="/tilaa-nyt.jpg"
+              src="/tilaa-nyt.webp"
               alt="Tilaa nyt – siirry ruokalistaan"
               width="2576"
               height="1718"
-              className="block h-auto w-full"
+              className="block h-full w-full object-cover"
             />
           </Link>
-          <img
-            src="/ravintola.jpg"
-            alt="Ruoka Ravintola Kevätkääryleessä"
-            width="2576"
-            height="1718"
-            className="block h-auto w-full rounded-xl"
-          />
+          <div className="h-52 w-full overflow-hidden rounded-xl">
+            <img
+              src="/ravintola.webp"
+              alt="Ruoka Ravintola Kevätkääryleessä"
+              width="2576"
+              height="1718"
+              className="block h-full w-full object-cover"
+            />
+          </div>
         </div>
         <AnnouncementsColumn
           restaurantId={selectedRestaurantId}

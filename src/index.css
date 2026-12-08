@@ -9,3 +9,13 @@
   background-size: 10px 6px;
   padding-right: 2.25rem;
 }
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.leaflet-container svg {
+  max-width: none;
+}

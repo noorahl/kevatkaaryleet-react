@@ -208,7 +208,7 @@ export default function RestaurantInfoColumn({
                 'Haetaan ravintolan sijaintia kartalle...'}
           </div>
         ) : currentGeocodeResult.coordinates ? (
-          <div className="h-52 overflow-hidden rounded-xl">
+          <div className="relative h-52 w-full overflow-hidden rounded-xl bg-[#dedad3]">
             <MapContainer
               center={[
                 currentGeocodeResult.coordinates.latitude,
