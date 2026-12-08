@@ -309,7 +309,7 @@ export default function MenuView() {
 
   return (
     <section
-      className="mx-auto my-6 box-content min-h-screen max-w-[1120px] rounded-[18px] bg-[#ece8e1] px-8 pt-6 pb-10 font-sans text-[#1d1b18]"
+      className="mx-auto my-6 box-content min-h-screen max-w-[90%] rounded-[18px] bg-[#ece8e1] px-8 pt-6 pb-10 font-sans text-[#1d1b18]"
       aria-label="Ruokalista"
     >
       <nav
