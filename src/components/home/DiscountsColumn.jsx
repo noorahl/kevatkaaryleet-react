@@ -3,10 +3,10 @@ import {useEffect, useState} from 'react';
 const DEFAULT_API_BASE = 'http://127.0.0.1:3000/api/v1';
 
 /**
- * Builds the discount API URL for the selected restaurant.
+ * Builds the discount API URL for a restaurant.
  *
- * @param {number|string} restaurantId - Selected restaurant identifier.
- * @returns {string} Discount endpoint URL.
+ * @param {number|string} restaurantId - Restaurant identifier.
+ * @returns {string} Campaign endpoint URL.
  */
 function getDiscountsUrl(restaurantId) {
   if (import.meta.env.VITE_DISCOUNTS_API) {
@@ -18,6 +18,14 @@ function getDiscountsUrl(restaurantId) {
     import.meta.env.VITE_RESTAURANT_API || `${DEFAULT_API_BASE}/restaurants`;
   const apiRoot = rawRestaurantApi.replace(/\/restaurants\/?$/, '');
   return `${apiRoot}/discounts/${restaurantId}`;
+}
+
+function parsePayload(rawText) {
+  try {
+    return rawText ? JSON.parse(rawText) : null;
+  } catch {
+    return null;
+  }
 }
 
 function formatDate(dateString) {
@@ -36,18 +44,16 @@ function formatDate(dateString) {
 }
 
 /**
- * Displays available discounts for a selected restaurant.
+ * Displays active discounts across all restaurants.
  *
  * @component
  * @param {Object} props - Component props.
- * @param {number|string} props.restaurantId - Selected restaurant identifier.
- * @param {string} [props.restaurantName] - Name shown with the discount list.
- * @param {number} [props.limit=Infinity] - Maximum number of discounts to show.
- * @returns {JSX.Element} Restaurant discount column.
+ * @param {Array<Object>} props.restaurants - Restaurants whose campaigns are shown.
+ * @param {number} [props.limit=Infinity] - Maximum number of campaign discounts to show.
+ * @returns {JSX.Element} Restaurant campaign column.
  */
 export default function DiscountsColumn({
-  restaurantId,
-  restaurantName,
+  restaurants,
   limit = Infinity,
 }) {
   const [discounts, setDiscounts] = useState([]);
@@ -55,8 +61,6 @@ export default function DiscountsColumn({
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (!restaurantId) return;
-
     let ignore = false;
 
     async function loadDiscounts() {
@@ -64,37 +68,42 @@ export default function DiscountsColumn({
       setError('');
 
       try {
-        const res = await fetch(getDiscountsUrl(restaurantId));
-        const rawText = await res.text();
-        let payload = null;
-        try {
-          payload = rawText ? JSON.parse(rawText) : null;
-        } catch {
-          payload = null;
-        }
+        const lists = await Promise.all(
+          restaurants.map(async (restaurant) => {
+            const res = await fetch(
+              getDiscountsUrl(restaurant.restaurant_id),
+            );
+            const rawText = await res.text();
+            const payload = parsePayload(rawText);
+
+            if (!res.ok) {
+              throw new Error(
+                payload?.message ||
+                  `Kampanjoiden lataus epäonnistui (HTTP ${res.status}).`,
+              );
+            }
+
+            const list = Array.isArray(payload)
+              ? payload
+              : Array.isArray(payload?.data)
+                ? payload.data
+                : [];
+
+            return list;
+          }),
+        );
 
         if (ignore) return;
-
-        if (!res.ok) {
-          setError(
-            payload?.message ||
-              `Tarjousten lataus epäonnistui (HTTP ${res.status}).`,
-          );
-          setDiscounts([]);
-          return;
-        }
-
-        const list = Array.isArray(payload)
-          ? payload
-          : Array.isArray(payload?.data)
-            ? payload.data
-            : [];
-
+        const list = lists.flat();
         setDiscounts(list);
       } catch (err) {
         if (!ignore) {
-          console.error('Failed to fetch discounts:', err);
-          setError('Yhteysvirhe tarjousten palvelimeen.');
+          console.error('Failed to fetch campaigns:', err);
+          setError(
+            err instanceof TypeError
+              ? 'Yhteysvirhe kampanjoiden palvelimeen.'
+              : err.message || 'Kampanjoiden lataus epäonnistui.',
+          );
           setDiscounts([]);
         }
       } finally {
@@ -108,7 +117,7 @@ export default function DiscountsColumn({
     return () => {
       ignore = true;
     };
-  }, [restaurantId]);
+  }, [restaurants]);
 
   const activeDiscounts = discounts.filter(
     (discount) =>
@@ -118,11 +127,11 @@ export default function DiscountsColumn({
   return (
     <section
       className="rounded-2xl bg-[#9c8f82] p-4 text-white"
-      aria-label="Tarjoukset"
+      aria-label="Tarjouskampanjat"
     >
       <h2 className="mb-1 text-xl font-semibold">Tarjoukset</h2>
       <p className="mb-3 text-xs text-white/85">
-        Voimassa vain ravintolassa {restaurantName || ''}
+        Tarjoukset voimassa kaikissa ravintoloissa.
       </p>
 
       {loading && (

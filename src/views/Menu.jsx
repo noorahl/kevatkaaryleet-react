@@ -411,6 +411,21 @@ export default function MenuView() {
               const desc =
                 dish.description_fi || dish.description_eng || dish.description;
               const codes = getRestrictionCodes(dish);
+              const effectivePrice =
+                dish.effective_price ?? dish.discounted_price ?? dish.price;
+              const originalPrice =
+                dish.original_price ?? dish.price;
+              const isDiscounted =
+                dish.is_discounted === true ||
+                dish.is_discounted === 1 ||
+                (effectivePrice != null &&
+                  originalPrice != null &&
+                  Number(effectivePrice) < Number(originalPrice));
+              const discountBadge =
+                dish.discount_badge ||
+                (dish.discount_title
+                  ? `Alennus - ${dish.discount_title}`
+                  : 'Alennettu');
 
               return (
                 <article key={id ?? title} data-food-id={id}>
@@ -446,6 +461,15 @@ export default function MenuView() {
                     >
                       ★
                     </button>
+
+                    {isDiscounted && (
+                      <span
+                        className="absolute top-[0.7rem] right-3 rounded-full bg-[#b71c1c] px-3 py-1 text-xs font-bold text-white shadow-sm"
+                        aria-label={discountBadge}
+                      >
+                        {discountBadge}
+                      </span>
+                    )}
 
                     <div className="absolute bottom-[0.7rem] left-3 inline-flex items-center gap-[0.45rem]">
                       {qty === 0 ? (
@@ -523,10 +547,21 @@ export default function MenuView() {
 
                   <div className="mt-[0.65rem] mb-1 flex items-baseline justify-between gap-2">
                     <h3 className="text-base font-bold">{title}</h3>
-                    {dish.price != null && (
-                      <span className="shrink-0 text-sm font-bold">
-                        {Number(dish.price).toFixed(2)} €
-                      </span>
+                    {effectivePrice != null && (
+                      <div className="flex shrink-0 items-baseline gap-2">
+                        {isDiscounted && originalPrice != null && (
+                          <span className="text-xs text-[#777068] line-through">
+                            {Number(originalPrice).toFixed(2)} €
+                          </span>
+                        )}
+                        <span
+                          className={`text-sm font-bold ${
+                            isDiscounted ? 'text-[#b71c1c]' : ''
+                          }`}
+                        >
+                          {Number(effectivePrice).toFixed(2)} €
+                        </span>
+                      </div>
                     )}
                   </div>
                   {desc && (
