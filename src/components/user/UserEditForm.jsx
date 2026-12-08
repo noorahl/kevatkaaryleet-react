@@ -1,6 +1,6 @@
-import {useForm} from '../hooks/formHooks';
-import {useUserContext} from '../hooks/contextHooks';
-import {useValidate} from '../hooks/validation';
+import {useForm} from '../../hooks/formHooks';
+import {useUserContext} from '../../hooks/contextHooks';
+import {useValidate} from '../../hooks/validation';
 import {useState} from 'react';
 
 const editSteps = [
@@ -95,10 +95,7 @@ const UserEditForm = () => {
     }
   };
 
-  const {handleInputChange, handleSubmit, inputs} = useForm(
-    doPut,
-    initValues,
-  );
+  const {handleInputChange, handleSubmit, inputs} = useForm(doPut, initValues);
 
   const handleEditInputChange = (event) => {
     const {name} = event.target;
@@ -158,7 +155,8 @@ const UserEditForm = () => {
       </nav>
 
       <p aria-live="polite" className="text-center text-sm font-semibold">
-        Vaihe {currentStep + 1} / {editSteps.length}: {editSteps[currentStep].title}
+        Vaihe {currentStep + 1} / {editSteps.length}:{' '}
+        {editSteps[currentStep].title}
       </p>
 
       {currentStep === 0 && (

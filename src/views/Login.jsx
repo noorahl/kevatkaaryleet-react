@@ -1,6 +1,6 @@
 import {useState} from 'react';
-import LoginForm from '../components/LoginForm.jsx';
-import RegisterForm from '../components/RegisterForm.jsx';
+import LoginForm from '../components/auth/LoginForm.jsx';
+import RegisterForm from '../components/auth/RegisterForm.jsx';
 
 /**
  * Displays the login and registration forms based on the user's role.

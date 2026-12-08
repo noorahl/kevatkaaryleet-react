@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {useUserContext} from '../hooks/contextHooks';
+import {useUserContext} from '../../hooks/contextHooks';
 
 const DEFAULT_MENU_API_URL = 'http://127.0.0.1:3000/api/v1/menu/1';
 const MENU_BASE_URL = (

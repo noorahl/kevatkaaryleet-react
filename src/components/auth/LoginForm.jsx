@@ -1,7 +1,7 @@
 import {useState} from 'react';
-import {useForm} from '../hooks/formHooks.js';
-import {useUserContext} from '../hooks/contextHooks.js';
-import {useValidate} from '../hooks/validation.js';
+import {useForm} from '../../hooks/formHooks.js';
+import {useUserContext} from '../../hooks/contextHooks.js';
+import {useValidate} from '../../hooks/validation.js';
 
 /**
  * Displays the login form and handles user authentication.

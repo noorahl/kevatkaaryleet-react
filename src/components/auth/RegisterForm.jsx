@@ -1,8 +1,8 @@
 import {useState} from 'react';
-import {useForm} from '../hooks/formHooks.js';
-import {useValidate} from '../hooks/validation.js';
-import {useUserContext} from '../hooks/contextHooks.js';
-import {useAuth} from '../hooks/apiHooks.js';
+import {useForm} from '../../hooks/formHooks.js';
+import {useValidate} from '../../hooks/validation.js';
+import {useUserContext} from '../../hooks/contextHooks.js';
+import {useAuth} from '../../hooks/apiHooks.js';
 
 /**
  * Displays the registration form and handles new user registration.

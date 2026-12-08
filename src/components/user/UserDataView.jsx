@@ -1,4 +1,4 @@
-import {useUserContext} from '../hooks/contextHooks';
+import {useUserContext} from '../../hooks/contextHooks';
 
 /**
  * Displays the logged-in user's information.

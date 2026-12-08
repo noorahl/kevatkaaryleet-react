@@ -1,4 +1,4 @@
-import {useUserContext} from '../hooks/contextHooks';
+import {useUserContext} from '../../hooks/contextHooks';
 import {useState} from 'react';
 import {Link, useLocation} from 'react-router';
 import UserEditForm from './UserEditForm';

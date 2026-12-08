@@ -1,5 +1,5 @@
 import {useRestaurant} from '../hooks/apiHooks';
-import ContactInfoCard from '../components/ContactInfoCard';
+import ContactInfoCard from '../components/contact/ContactInfoCard';
 
 /**
  * Displays contact information for all restaurants.

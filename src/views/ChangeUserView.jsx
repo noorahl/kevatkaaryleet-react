@@ -1,7 +1,7 @@
 import {Navigate} from 'react-router';
 import {useUserRoleContext} from '../hooks/contextHooks.js';
 
-import UserView from '../components/UserView.jsx';
+import UserView from '../components/user/UserView.jsx';
 
 /**
  * Displays the appropriate view based on the user's role.
