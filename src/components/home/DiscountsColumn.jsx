@@ -110,6 +110,11 @@ export default function DiscountsColumn({
     };
   }, [restaurantId]);
 
+  const activeDiscounts = discounts.filter(
+    (discount) =>
+      discount.is_active !== 0 && discount.is_active !== '0' && discount.is_active !== false,
+
+  );
   return (
     <section
       className="rounded-2xl bg-[#9c8f82] p-4 text-white"
@@ -126,15 +131,15 @@ export default function DiscountsColumn({
 
       {!loading && error && <p className="text-sm text-amber-200">{error}</p>}
 
-      {!loading && !error && discounts.length === 0 && (
+      {!loading && !error && activeDiscounts.length === 0 && (
         <p className="text-sm text-white/85">
           Ei voimassa olevia tarjouksia tällä hetkellä.
         </p>
       )}
 
-      {!loading && !error && discounts.length > 0 && (
+      {!loading && !error && activeDiscounts.length > 0 && (
         <div className="flex flex-col gap-3">
-          {discounts.slice(0, limit).map((item, idx) => {
+          {activeDiscounts.slice(0, limit).map((item, idx) => {
             const id = item.discount_id ?? item.id ?? idx;
             const title = item.title || item.title_fi || 'Tarjous';
             const detail =
