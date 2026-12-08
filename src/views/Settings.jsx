@@ -23,7 +23,7 @@ const Settings = () => {
   const {postDiscount} = useDiscount();
 
   return (
-    <div className="m-6 bg-[#e7e6de] rounded-4xl max-w-[80%] mx-auto flex justify-center gap-16 p-10 flex-col md:flex-row">
+    <div className="m-6 bg-[#e7e6de] rounded-4xl max-w-[90%] mx-auto flex justify-center gap-16 p-10 flex-col md:flex-row">
       <div className="bg-[#9c9284] rounded-3xl p-4 md:p-8 w-full md:w-1/4 md:max-w-[320px] min-h-0 md:min-h-[600px]">
         <ul>
           <li>
