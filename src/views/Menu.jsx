@@ -3,20 +3,20 @@ import {useRestaurant} from '../contexts/restaurantContext';
 import {useCart} from '../contexts/cartContext';
 import {useUserContext} from '../hooks/contextHooks';
 
-const DEFAULT_MENU_API_URL = 'http://127.0.0.1:3000/api/v1/menu/1';
-const RAW_MENU_API = import.meta.env.VITE_MENU_API || DEFAULT_MENU_API_URL;
+const RAW_MENU_API = import.meta.env.VITE_MENU_API || '/api/v1/menu/1';
 const MENU_BASE_URL = RAW_MENU_API.replace(/\/\d+\/?$/, '');
 
+// Images are served from the same origin as the site unless the API
+// URL is absolute, in which case use that API's origin.
 function getImageBaseUrl(menuApiUrl) {
   try {
     return new URL(menuApiUrl).origin;
   } catch {
-    return new URL(DEFAULT_MENU_API_URL).origin;
+    return '';
   }
 }
 
 const IMAGE_BASE_URL = getImageBaseUrl(MENU_BASE_URL);
-
 /**
  * Groups menu dishes by category.
  *
@@ -137,7 +137,10 @@ export default function MenuView() {
       setStatus('Ladataan ruokalistaa...');
       setFoods([]);
 
-      const url = new URL(`${MENU_BASE_URL}/${selectedRestaurantId}`);
+      const url = new URL(
+        `${MENU_BASE_URL}/${selectedRestaurantId}`,
+        window.location.origin,
+      );
       if (restriction) {
         url.searchParams.set('restriction', restriction);
       }

@@ -4,8 +4,7 @@ import {useCart} from '../contexts/cartContext';
 import {useRestaurant} from '../contexts/restaurantContext';
 import {useUserContext} from '../hooks/contextHooks';
 
-const ORDERS_API_URL =
-  import.meta.env.VITE_ORDERS_API || 'http://127.0.0.1:3000/api/v1/orders';
+const ORDERS_API_URL = import.meta.env.VITE_ORDERS_API || '/api/v1/orders';
 
 const PAYMENT_METHODS = [
   {
