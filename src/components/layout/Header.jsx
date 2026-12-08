@@ -191,7 +191,7 @@ const Header = () => {
 
                     {token && name && (
                       <Link
-                        to="/user"
+                        to={userRole === 'admin' ? '/admin/settings' : '/user'}
                         onClick={() => setIsOpen(false)}
                         className="inline-flex items-center gap-1.5"
                       >
@@ -257,7 +257,7 @@ const Header = () => {
           <div className="header-right flex flex-wrap items-center justify-end gap-2 max-[1023px]:hidden">
             {token && name && (
               <Link
-                to="/user"
+                to={userRole === 'admin' ? '/admin/settings' : '/user'}
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-4xl bg-[#b86d14] px-2.5 py-1.5 transition-colors duration-300 hover:bg-[#96580f]"
               >
                 <img
