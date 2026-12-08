@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import {defineConfig, loadEnv} from 'vite';
 
-const DEFAULT_MENU_API_URL = 'http://127.0.0.1:3000/api/v1/menu/1';
+const DEFAULT_MENU_API_URL = '/api/v1/menu';
 const MENU_LCP_IMAGE_PATH = '/images/kasvis_kevatkaaryle.jpg';
 
 export default defineConfig(({mode}) => {

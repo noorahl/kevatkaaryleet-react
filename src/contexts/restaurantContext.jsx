@@ -1,6 +1,6 @@
 import {createContext, useContext, useEffect, useState} from 'react';
 
-const DEFAULT_RESTAURANT_API = 'http://127.0.0.1:3000/api/v1/restaurants';
+const DEFAULT_RESTAURANT_API = '/api/v1/restaurants';
 const RESTAURANT_API_URL =
   import.meta.env.VITE_RESTAURANT_API || DEFAULT_RESTAURANT_API;
 

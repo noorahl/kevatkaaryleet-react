@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 
-const DEFAULT_API_BASE = 'http://127.0.0.1:3000/api/v1';
+const DEFAULT_API_BASE = '/api/v1';
 
 /**
  * Builds the discount API URL for a restaurant.
