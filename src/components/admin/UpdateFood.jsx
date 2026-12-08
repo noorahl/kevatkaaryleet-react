@@ -94,7 +94,7 @@ const UpdateFood = ({food, onClose}) => {
 
       setFile(null);
 
-      alert('Ruoka lisätty');
+      alert('Ruoka päivitetty');
     } catch (error) {
       console.error(error);
     }
