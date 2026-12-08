@@ -14,12 +14,7 @@ function Login() {
 
   const [showForm, changeShowForm] = useState('login');
 
-  const {restaurants, selectedRestaurantId} = useRestaurant();
-
-  const selectedRestaurant = restaurants.find(
-    (restaurant) =>
-      Number(restaurant.restaurant_id) === Number(selectedRestaurantId),
-  );
+  const {restaurants} = useRestaurant();
 
   const changeForm = () => {
     showForm === 'login' ? changeShowForm('register') : changeShowForm('login');
@@ -74,13 +69,7 @@ function Login() {
                     tarjouksia!
                   </p>
 
-                  {selectedRestaurant && (
-                    <DiscountsColumn
-                      restaurantId={selectedRestaurant.restaurant_id}
-                      restaurantName={selectedRestaurant.name}
-                      limit={2}
-                    />
-                  )}
+                  <DiscountsColumn restaurants={restaurants} limit={2} />
 
                   <img
                     src="/kirjaudu-sisaan.png"
