@@ -73,7 +73,7 @@ const Header = () => {
                 aria-label="Kieli"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                className="custom-select max-w-20 cursor-pointer rounded-4xl bg-[#b86d14] py-1.5 pl-3"
+                className="custom-select max-w-20 cursor-pointer rounded-4xl bg-[#b86d14] py-1.5 pl-3 hover:bg-[#96580f]"
               >
                 <option value="fi">fi</option>
                 <option value="eng">eng</option>
@@ -87,7 +87,7 @@ const Header = () => {
                 aria-label="Valitse ravintola"
                 value={selectedRestaurantId}
                 onChange={handleRestaurantChange}
-                className="custom-select max-w-[min(16rem,60vw)] cursor-pointer truncate rounded-4xl bg-[#b86d14] py-1.5 pl-3"
+                className="custom-select max-w-[min(16rem,60vw)] cursor-pointer truncate rounded-4xl bg-[#b86d14] py-1.5 pl-3 hover:bg-[#96580f]"
               >
                 {restaurants.map((r) => (
                   <option key={r.restaurant_id} value={r.restaurant_id}>
@@ -283,7 +283,7 @@ const Header = () => {
               <Link
                 to="/"
                 onClick={handleLogout}
-                className="cursor-pointer rounded-4xl bg-[#b86d14] px-2.5 py-1.5"
+                className="cursor-pointer rounded-4xl bg-[#b86d14] px-2.5 py-1.5 hover:bg-[#96580f]"
               >
                 Kirjaudu ulos
               </Link>
