@@ -121,6 +121,9 @@ export default function Home() {
               alt="Tilaa nyt – siirry ruokalistaan"
               width="2576"
               height="1718"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="block h-full w-full object-cover"
             />
           </Link>
@@ -130,6 +133,8 @@ export default function Home() {
               alt="Ruoka Ravintola Kevätkääryleessä"
               width="2576"
               height="1718"
+              loading="lazy"
+              decoding="async"
               className="block h-full w-full object-cover"
             />
           </div>
