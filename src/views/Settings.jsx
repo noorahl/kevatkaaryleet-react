@@ -47,7 +47,7 @@ const Settings = () => {
               className="hover:underline font-bold p-1 text-xl"
               onClick={() => setActiveView('discount')}
             >
-              Tarjoukset
+              Kampanjat
             </button>
           </li>
           <li>
@@ -55,7 +55,7 @@ const Settings = () => {
               className="hover:underline font-bold p-1 text-xl"
               onClick={() => setActiveView('addDiscount')}
             >
-              Lisää tarjous
+              Lisää kampanja
             </button>
           </li>
 
@@ -114,7 +114,7 @@ const Settings = () => {
 
           {activeView === 'discount' && (
             <div>
-              <h2 className="text-2xl font-bold text-[#ffffff]">Tarjoukset</h2>
+              <h2 className="text-2xl font-bold text-[#ffffff]">Kampanjat</h2>
               <Discount />
             </div>
           )}
@@ -122,7 +122,7 @@ const Settings = () => {
           {activeView === 'addDiscount' && (
             <div>
               <h2 className="text-2xl font-bold text-[#ffffff']">
-                Lisää tarjous
+                Lisää kampanja
               </h2>
               <AddDiscount postDiscount={postDiscount} />
             </div>
