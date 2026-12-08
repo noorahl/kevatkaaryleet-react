@@ -13,7 +13,7 @@ const ContactInformation = () => {
   const loading = restaurantArray.length === 0;
 
   return (
-    <div className="m-10 p-7 bg-[#e7e6de] rounded-4xl max-w-[90%] mx-auto">
+    <div className="m-6 p-7 bg-[#e7e6de] rounded-4xl max-w-[80%] mx-auto">
       <h2 className="font-bold text-2xl mb-5">Yhteystiedot</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-3 pt-3">
