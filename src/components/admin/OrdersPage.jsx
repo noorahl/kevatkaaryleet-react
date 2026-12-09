@@ -62,8 +62,6 @@ const OrdersPage = ({selectedStatus}) => {
     }
   }, [selectedStatus, user?.restaurant_id]);
 
-  console.log('selected status: ', selectedStatus);
-
   return (
     <>
       {orders.map((order) => (
