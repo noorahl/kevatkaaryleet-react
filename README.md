@@ -2,8 +2,8 @@
 
 ## Ryhmän jäsenet
 
-Noora Lappi
-Unna Haitto
+Noora Lappi,
+Unna Haitto,
 Maisa Liimatta
 
 ## Sovelluksen idea
@@ -78,7 +78,7 @@ osoite?
 1. Paina valikon oikeasta yläkulmasta Kirjaudu sisään painiketta.
 2. Paina Rekisteröidy painiketta.
 3. Kirjoita haluamasi käyttäjänimi, sähköposti ja salasana.
-4. Paina Rekisteröidy painiketta.
+4. Paina Rekisteröidy painiketta ja sinut ohjataan automaattisesti käyttäjän omille sivuille.
 
 ### Kirjautuminen
 
@@ -118,7 +118,7 @@ osoite?
 
 ### Kirjautuminen
 
-1. Syötä käyttäjänimeksi ja salasanaksi valmiiksi annetuilla tunnuksilla.
+1. Syötä käyttäjänimeksi ja salasanaksi valmiiksi annetut tunnukset.
 2. Paina Kirjaudu painiketta
 
 ### Ruokalistan muokkaus
